@@ -1,0 +1,48 @@
+// Terran Legacy — Rank Progression Ladder
+// Anchored to verified live screenshots & forum HUD dumps (Specialist, Staff Sgt, Master Sgt,
+// Warrant Officer, Commander, Captain, Major, General, Diety, SCF).
+// Intermediate ranks are smoothly interpolated and fully editable here.
+// Post-SCF overflow bug is PATCHED: SCF is max rank with safe 64-bit numbers.
+window.TL_DATA = window.TL_DATA || {};
+
+window.TL_DATA.ranks = [
+  // index 0
+  // VERIFIED (Dec 2026): new marines start with 45 HP; Buy Life raises it to 65; promotion at 750 exp
+  { name: "Recruit",             maxHpCap: 65,  startHp: 45, expNext: 750,  enemyTier: 0,  creditBase: 30,    creditSpread: 25,  verified: true  },
+  // VERIFIED (Dec 2026): HP cap 75 (Buy Life at 4 cr/HP), promotion at 1,670 exp; experience is kept when promoted
+  { name: "Private",             maxHpCap: 75,       expNext: 1670,         enemyTier: 1,  creditBase: 60,    creditSpread: 45,  verified: true  },
+  // VERIFIED (Dec 2026): HP cap 95 (Buy Life at 5 cr/HP), promotion at 7,008 exp
+  { name: "Private First Class", maxHpCap: 95,       expNext: 7008,         enemyTier: 2,  creditBase: 100,   creditSpread: 60,  verified: true  },
+  // VERIFIED: Specialist had 95 HP with 60 buyable HP left (cap 155), expNext 28227
+  { name: "Specialist",          maxHpCap: 155,      expNext: 28227,        enemyTier: 3,  creditBase: 145,   creditSpread: 90,  verified: true  },
+  { name: "Corpral",             maxHpCap: 320,      expNext: 95000,        enemyTier: 4,  creditBase: 260,   creditSpread: 140, verified: false },
+  { name: "Sergeant",            maxHpCap: 600,      expNext: 350000,       enemyTier: 5,  creditBase: 420,   creditSpread: 200, verified: false },
+  // VERIFIED: Staff Sergeant = 1000 HP
+  { name: "Staff Sergeant",      maxHpCap: 1000,     expNext: 1200000,      enemyTier: 6,  creditBase: 680,   creditSpread: 280, verified: true  },
+  // VERIFIED: Master Sergeant = 2000 HP
+  { name: "Master Sergeant",     maxHpCap: 2000,     expNext: 4500000,      enemyTier: 7,  creditBase: 1050,  creditSpread: 400, verified: true  },
+  { name: "Sergeant Major",      maxHpCap: 4200,     expNext: 15000000,     enemyTier: 8,  creditBase: 1550,  creditSpread: 550, verified: false },
+  // VERIFIED: Warrant Officer = 7620 HP, expNext 47304728
+  { name: "Warrant Officer",     maxHpCap: 7620,     expNext: 47304728,     enemyTier: 9,  creditBase: 2200,  creditSpread: 700, verified: true  },
+  { name: "Lieutenant",          maxHpCap: 16500,    expNext: 125000000,    enemyTier: 10, creditBase: 3100,  creditSpread: 900, verified: false },
+  // VERIFIED: Commander = 34550 HP, expNext 265698345
+  { name: "Commander",           maxHpCap: 34550,    expNext: 265698345,    enemyTier: 11, creditBase: 4200,  creditSpread: 1100, verified: true },
+  // VERIFIED: Captain expNext 565357823
+  { name: "Captain",             maxHpCap: 68000,    expNext: 565357823,    enemyTier: 12, creditBase: 5400,  creditSpread: 1300, verified: true },
+  // VERIFIED: Major = 124504 HP, expNext 938954378
+  { name: "Major",               maxHpCap: 124504,   expNext: 938954378,    enemyTier: 13, creditBase: 6600,  creditSpread: 1500, verified: true },
+  { name: "Lieutenant Colonel",  maxHpCap: 240000,   expNext: 1850000000,   enemyTier: 14, creditBase: 8000,  creditSpread: 1700, verified: false },
+  { name: "Colonel",             maxHpCap: 420000,   expNext: 3600000000,   enemyTier: 15, creditBase: 9500,  creditSpread: 1900, verified: false },
+  { name: "Brigadier General",   maxHpCap: 650000,   expNext: 6200000000,   enemyTier: 16, creditBase: 11200, creditSpread: 2100, verified: false },
+  // VERIFIED: General = 889534 HP, expNext 9163294561
+  { name: "General",             maxHpCap: 889534,   expNext: 9163294561,   enemyTier: 17, creditBase: 12800, creditSpread: 2200, verified: true },
+  { name: "Commodore",           maxHpCap: 1350000,  expNext: 22000000000,  enemyTier: 18, creditBase: 14200, creditSpread: 2200, verified: false },
+  { name: "Admiral",             maxHpCap: 1950000,  expNext: 55000000000,  enemyTier: 19, creditBase: 15500, creditSpread: 2200, verified: false },
+  { name: "Prince",              maxHpCap: 2750000,  expNext: 130000000000, enemyTier: 20, creditBase: 16600, creditSpread: 2200, verified: false },
+  { name: "Emperor",             maxHpCap: 3600000,  expNext: 280000000000, enemyTier: 21, creditBase: 17400, creditSpread: 2200, verified: false },
+  { name: "Lesser Deity",        maxHpCap: 4450000,  expNext: 510000000000, enemyTier: 22, creditBase: 18100, creditSpread: 2200, verified: false },
+  // VERIFIED: Diety = 5264325 HP, expNext 789435287654 (~18-19k credits/kill)
+  { name: "Diety",               maxHpCap: 5264325,  expNext: 789435287654, enemyTier: 23, creditBase: 18500, creditSpread: 1600, verified: true },
+  // VERIFIED: SCF (~20-21k credits/kill; patched so promotion stops cleanly at SCF with no negative overflow)
+  { name: "SCF",                 maxHpCap: 10528650, expNext: 0,            enemyTier: 24, creditBase: 20500, creditSpread: 1200, verified: true }
+];

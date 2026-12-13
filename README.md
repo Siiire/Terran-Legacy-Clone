@@ -13,10 +13,14 @@ version is checked against the latest data.
 
 ## What's here
 
-- clone/   the playable clone (HTML and JavaScript, no dependencies)
-- bot/     the recorder and autoplayer userscript used to gather data
-- tools/   the log analyzer and check-in scripts
+- clone/   the playable clone (HTML and JavaScript, no dependencies). See clone/README.txt for the change history.
+- bot/     the recorder and autoplayer userscript used to gather data, and a Tampermonkey loader for it
+- tools/   the log analyzer (tl_analyze.py) and the check-in scripts
 - logs/    summaries of each data-gathering session
+
+## Play the clone
+
+Download the repository and open `clone/index.html` in a browser.
 
 ## Status
 
@@ -25,3 +29,9 @@ added as the recorded character reaches them.
 
 This is a fan preservation project and is not affiliated with NetNexus or
 Blizzard Entertainment.
+
+## License
+
+The MIT license in this repository covers the project's own code. The game's
+images, text, names and the xenotron font belong to their respective owners
+and are included only so the clone looks and reads like the original.

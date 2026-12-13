@@ -1,0 +1,138 @@
+// Terran Legacy — Complete Dropped Items List (14 Items — VERIFIED 1:1 FROM FORUM ARCHIVES)
+window.TL_DATA = window.TL_DATA || {};
+
+window.TL_DATA.items = [
+  // Usable consumables
+  {
+    id: "lottory_ticket",
+    name: "Lottory Ticket", // Exact original spelling
+    usable: true,
+    effect: "lottery",
+    value: 0,
+    weight: 22,
+    description: "Earn random credits $$$ amount"
+  },
+  {
+    id: "light_stimpak",
+    name: "Light Stimpak",
+    usable: true,
+    effect: "heal",
+    value: 250,
+    weight: 22,
+    description: "Restores 250 HP"
+  },
+  {
+    id: "medium_stimpak",
+    name: "Medium Stimpak",
+    usable: true,
+    effect: "heal",
+    value: 500,
+    weight: 16,
+    description: "Restores 500 HP"
+  },
+  {
+    id: "turkey_dinner",
+    name: "Turkey Dinner w/ Potatoes",
+    usable: true,
+    effect: "heal",
+    value: 750,
+    weight: 12,
+    description: "Restores 750 HP"
+  },
+  {
+    id: "nuke_cola",
+    name: "Can of Nuke Cola",
+    usable: true,
+    effect: "heal",
+    value: 1000,
+    weight: 9,
+    description: "Restores 1000 HP"
+  },
+
+  // Passive Regeneration (HP per second)
+  {
+    id: "poor_rejuvenator",
+    name: "Poor Rejuvenator",
+    usable: false,
+    effect: "regen",
+    value: 100,
+    weight: 5,
+    description: "Restores 100 HP per second"
+  },
+  {
+    id: "rejuvenator",
+    name: "Rejuvenator",
+    usable: false,
+    effect: "regen",
+    value: 300,
+    weight: 3,
+    description: "Restores 300 HP per second"
+  },
+  {
+    id: "biological_reassembler",
+    name: "Biological Reassembler",
+    usable: false,
+    effect: "regen",
+    value: 800,
+    weight: 1.5,
+    description: "Restores 800 HP per second"
+  },
+  {
+    id: "microcellular_restorator",
+    name: "Microcellular Restorator",
+    usable: false,
+    effect: "regen",
+    value: 2000,
+    weight: 0.6,
+    description: "Restores 2000HP per second"
+  },
+
+  // Passive Damage Boost
+  {
+    id: "targetting_scope",
+    name: "Targetting Scope", // Exact original spelling
+    usable: false,
+    effect: "damage",
+    value: 1,
+    weight: 7,
+    description: "Increases damage you do by 1"
+  },
+  {
+    id: "assisted_aim",
+    name: "Assisted Aim",
+    usable: false,
+    effect: "damage",
+    value: 5,
+    weight: 4,
+    description: "Increases damage you do by 5"
+  },
+
+  // Passive Damage Reduction
+  {
+    id: "small_shield_gen",
+    name: "Small Shield Generator",
+    usable: false,
+    effect: "defense",
+    value: 5,
+    weight: 4.5,
+    description: "Lowers damage done to you by 5"
+  },
+  {
+    id: "shield_gen",
+    name: "Shield Generator",
+    usable: false,
+    effect: "defense",
+    value: 20,
+    weight: 1.6,
+    description: "Lowers damage done to you by 20"
+  },
+  {
+    id: "enhanced_ion_shield",
+    name: "Enhanced Ion Shield",
+    usable: false,
+    effect: "defense",
+    value: 35,
+    weight: 0.7,
+    description: "Lowers damage done to you by 35"
+  }
+];

@@ -1,0 +1,1022 @@
+/* Terran Legacy Classic — 1:1 Retro NetNexus Visual Theme (v3) */
+@font-face {
+  font-family: "Xenotron";
+  src: url("../fonts/xenotron.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Terran Legacy — 1:1 Retro NetNexus Visual Theme */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: #000000;
+  color: #ffffff;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: 16px;
+}
+
+/* Signature horizontal blue scanline background fading into pure black */
+body {
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 380px, rgba(0, 0, 0, 0.85) 560px, #000000 660px),
+    repeating-linear-gradient(
+      to bottom,
+      #000f4c 0px,
+      #000f4c 1px,
+      #000420 1px,
+      #000420 3px
+    );
+  background-attachment: fixed;
+  background-color: #000000;
+}
+
+.tl-shell {
+  display: flex;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 4px 12px 24px 4px;
+  gap: 36px;
+}
+
+/* === LEFT SIDEBAR === */
+.tl-sidebar {
+  width: 248px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 28px);
+}
+
+.tl-location-title {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  font-weight: normal;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  margin: 2px 0 6px 4px;
+  text-transform: uppercase;
+}
+
+.tl-nav-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 1px solid #1236b8;
+  padding: 2px;
+  background: rgba(0, 4, 24, 0.55);
+}
+
+.tl-nav-stack:empty {
+  display: none;
+}
+
+/* Futuristic glowing green sidebar buttons (matching original PNG buttons) */
+.tl-nav-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 3px 12px;
+  background: linear-gradient(to bottom, #00081e 0%, #00030d 55%, #000a24 100%);
+  border: 1px solid #1640d8;
+  border-radius: 6px;
+  color: #00ff11;
+  font-family: "Courier New", "Arial Black", Impact, sans-serif;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-shadow: 0 0 4px rgba(0, 255, 17, 0.55);
+  transition: background 0.08s, border-color 0.08s, color 0.08s;
+  transform: scaleX(1.0);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tl-nav-btn:hover {
+  background: linear-gradient(to bottom, #041b4e 0%, #010a24 100%);
+  border-color: #3a75ff;
+  color: #66ff77;
+  text-shadow: 0 0 8px rgba(0, 255, 68, 0.85);
+}
+
+.tl-nav-btn:active {
+  background: #002010;
+  color: #ffffff;
+}
+
+/* Text Sidebar mode (authentic checkbox toggle) */
+body.text-sidebars .tl-nav-stack {
+  border: none;
+  background: transparent;
+  padding: 2px 4px;
+  gap: 4px;
+}
+
+body.text-sidebars .tl-nav-btn {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 2px 4px;
+  font-family: "Times New Roman", Times, serif;
+  font-weight: bold;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  text-shadow: none;
+  text-decoration: underline;
+  color: #00ee22;
+}
+
+body.text-sidebars .tl-nav-btn:hover {
+  color: #aaffaa;
+  background: transparent;
+}
+
+/* Location Thumbnail Box below sidebar buttons */
+.tl-scene-art {
+  width: 156px;
+  height: 156px;
+  margin: 18px auto 12px auto;
+  border: 1px solid #2b2248;
+  box-shadow: 0 0 12px rgba(20, 30, 120, 0.45);
+  background: #0c0c18;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tl-scene-art.hidden {
+  display: none;
+}
+
+/* Bottom sidebar footer matching Screenshot 16 */
+.tl-sidebar-footer {
+  margin-top: auto;
+  padding-top: 28px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  color: #d0d0d0;
+}
+
+.tl-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 6px;
+  cursor: pointer;
+}
+
+.tl-checkbox-row .xenotron-hint {
+  color: #00cc00;
+  font-size: 10px;
+}
+
+.tl-local-tools {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid #0c2366;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tl-mini-btn {
+  background: #040c24;
+  border: 1px solid #183a99;
+  color: #8ab4ff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+
+.tl-mini-btn:hover {
+  background: #0b1c4d;
+  color: #ffffff;
+}
+
+/* === MAIN RIGHT COLUMN === */
+.tl-main {
+  flex: 1;
+  max-width: 780px;
+  padding-top: 2px;
+}
+
+/* Dark green status terminal with blue outer / green inner border */
+.tl-terminal-frame {
+  width: 492px;
+  max-width: 100%;
+  border: 2px solid #1734d6;
+  background: #001f00;
+  padding: 2px;
+  margin-bottom: 6px;
+}
+
+.tl-terminal {
+  height: 158px;
+  border: 1px solid #009c00;
+  border-radius: 7px;
+  background: #002100;
+  padding: 6px 10px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: 15px;
+  line-height: 1.28;
+}
+
+.tl-terminal-inner {
+  display: flex;
+  flex-direction: column;
+}
+
+.tl-log-line {
+  margin: 0;
+  padding: 0;
+  word-wrap: break-word;
+}
+
+.tl-log-white { color: #ffffff; }
+.tl-log-red   { color: #dd0000; } /* VERIFIED colours from the original HTML */
+.tl-log-blue  { color: #9999ff; }
+.tl-log-green { color: #99ff99; }
+.tl-log-news  { color: #999900; }
+.tl-log-yellow { color: #dddd00; }
+.tl-log-gold  { color: #ffd644; }
+
+/* HUD + Inline Right Action Area */
+.tl-hud-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+/* Classic white-bordered Navy-header HUD Table */
+.tl-hud-table {
+  width: 318px;
+  border-collapse: collapse;
+  background: #000000;
+  border: 2px solid #dcdcdc;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: 16px;
+}
+
+.tl-hud-table th {
+  background: #00005e;
+  color: #ffffff;
+  text-align: left;
+  font-weight: normal;
+  font-size: 17px;
+  padding: 3px 5px;
+  border-bottom: 2px solid #dcdcdc;
+}
+
+.tl-hud-table td {
+  padding: 1px 4px;
+  border: 1px solid #dcdcdc;
+  vertical-align: middle;
+}
+
+.tl-hud-table td.label-col {
+  width: 72px;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.tl-hud-table td.value-col {
+  color: #ffffff;
+}
+
+.tl-hp-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tl-hp-bar-track {
+  flex: 1;
+  height: 7px;
+  background: #0b240b;
+  overflow: hidden;
+  min-width: 70px;
+}
+
+.tl-hp-bar-fill {
+  height: 100%;
+  background: linear-gradient(to bottom, #33ff33, #00aa00);
+  transition: width 0.12s linear;
+}
+
+.tl-hp-text {
+  white-space: nowrap;
+  font-size: 15px;
+}
+
+.tl-item-link {
+  color: #77aaff;
+  text-decoration: underline;
+  cursor: pointer;
+  margin-left: 3px;
+  font-size: 14px;
+}
+
+.tl-item-link:hover {
+  color: #ffffff;
+}
+
+/* Stasis collapsed HUD box */
+.tl-stasis-box {
+  width: 318px;
+  border: 2px solid #dcdcdc;
+  background: #000000;
+  margin-bottom: 6px;
+}
+
+.tl-stasis-header {
+  background: #00005e;
+  color: #ffffff;
+  padding: 3px 5px;
+  font-size: 17px;
+  border-bottom: 2px solid #dcdcdc;
+}
+
+.tl-stasis-body {
+  padding: 6px 6px 52px 6px;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+/* Inline Controls (Shop buy, Hospital heal, Flirt, Casino) */
+.tl-inline-panel {
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: 16px;
+  color: #ffffff;
+  padding-top: 6px;
+}
+
+.tl-inline-panel label {
+  display: block;
+  margin-bottom: 3px;
+}
+
+.tl-inline-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tl-select, .tl-input {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  padding: 2px 4px;
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #888888;
+  border-radius: 2px;
+}
+
+.tl-btn {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  padding: 2px 8px;
+  background: #ececec;
+  color: #000000;
+  border: 1px solid #777777;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.tl-btn:hover {
+  background: #ffffff;
+}
+
+.tl-btn:active {
+  background: #cccccc;
+}
+
+/* Enemy Card below HUD in Combat */
+.tl-enemy-card {
+  width: 318px;
+  margin-top: 14px;
+}
+
+/* Shop 2-Column Catalog Grid matching Bob's Guns & Armor Shop screenshots */
+.tl-shop-note {
+  margin: 4px 0 6px 0;
+  font-size: 15px;
+  color: #ffffff;
+}
+
+.tl-shop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 246px);
+  gap: 6px;
+  margin-top: 4px;
+}
+
+@media (max-width: 780px) {
+  .tl-shell {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .tl-sidebar {
+    width: 100%;
+    min-height: auto;
+  }
+  .tl-shop-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tl-shop-card {
+  border: 2px solid #dcdcdc;
+  background: #000000;
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 15px;
+}
+
+.tl-shop-card th {
+  background: #000066;
+  color: #ffffff;
+  text-align: left;
+  font-weight: normal;
+  font-size: 16px;
+  padding: 2px 5px;
+  border-bottom: 1px solid #dcdcdc;
+}
+
+.tl-shop-card td {
+  padding: 2px 5px;
+  border: 1px solid #dcdcdc;
+  color: #ffffff;
+}
+
+.tl-shop-card .vip-locked {
+  color: #ffaa44;
+  font-size: 12px;
+}
+
+/* Bank Forms & Transfer Fee Table matching Screenshot 11 */
+.tl-bank-panel {
+  margin-top: 6px;
+  width: 340px;
+}
+
+.tl-bank-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+  gap: 8px;
+}
+
+.tl-bank-row label {
+  width: 126px;
+  font-size: 16px;
+}
+
+.tl-bank-buttons {
+  display: flex;
+  gap: 6px;
+  margin: 6px 0 14px 0;
+}
+
+.tl-fee-table {
+  width: 196px;
+  border-collapse: collapse;
+  border: 2px solid #dcdcdc;
+  background: #000000;
+  font-size: 15px;
+}
+
+.tl-fee-table th {
+  background: #00005e;
+  color: #ffffff;
+  text-align: center;
+  padding: 3px 6px;
+  border-bottom: 2px solid #dcdcdc;
+}
+
+.tl-fee-table td {
+  border: 1px solid #dcdcdc;
+  padding: 2px 6px;
+}
+
+.tl-fee-table td:last-child {
+  text-align: right;
+  width: 52px;
+}
+
+/* Dropped item banner in Wastelands */
+.tl-drop-banner {
+  width: 492px;
+  max-width: 100%;
+  border: 2px solid #00cc44;
+  background: #021d08;
+  padding: 8px 10px;
+  margin: 8px 0;
+  font-size: 15px;
+}
+
+.tl-drop-banner strong {
+  color: #66ff77;
+}
+
+.tl-drop-actions {
+  margin-top: 6px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Simple Modal for New Character / Save Import-Export / News / Top Marines */
+.tl-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 12, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.tl-modal-backdrop.hidden {
+  display: none;
+}
+
+.tl-modal {
+  width: 420px;
+  max-width: 92vw;
+  background: #000414;
+  border: 2px solid #dcdcdc;
+  padding: 0;
+}
+
+.tl-modal-header {
+  background: #000066;
+  padding: 6px 10px;
+  font-size: 17px;
+  border-bottom: 2px solid #dcdcdc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tl-modal-body {
+  padding: 12px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.tl-modal-body textarea {
+  width: 100%;
+  height: 110px;
+  background: #000000;
+  color: #44ff44;
+  border: 1px solid #555555;
+  font-family: monospace;
+  font-size: 12px;
+  padding: 6px;
+}
+
+
+/* === v2 ADDITIONS: MUTED GREY STASIS EASTER EGGS === */
+.tl-log-grey {
+  color: #bbbbcc; /* VERIFIED */
+}
+
+/* === v2 ADDITIONS: TITLE / LOGIN SCREEN (1:1 NetNexus Classic) === */
+body.login-mode {
+  background-image: none;
+  background-color: #000000;
+}
+
+.tl-login-screen {
+  max-width: 660px;
+  margin: 14px auto 40px auto;
+  padding: 0 12px;
+  text-align: center;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.tl-login-screen.hidden,
+.tl-shell.hidden,
+.tl-captcha-screen.hidden {
+  display: none;
+}
+
+.tl-title-banner {
+  width: 520px;
+  max-width: 100%;
+  margin: 0 auto 18px auto;
+  border: 2px solid #1637c8;
+  padding: 4px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #00125a 0px,
+    #00125a 1px,
+    #000522 1px,
+    #000522 3px
+  );
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tl-banner-art {
+  width: 326px;
+  height: 224px;
+  flex-shrink: 0;
+  border: 1px solid #1c2d70;
+  overflow: hidden;
+  background: #140814;
+}
+
+.tl-banner-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tl-banner-decor-btns {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px 6px 0 4px;
+}
+
+.tl-decor-btn {
+  padding: 4px 10px;
+  background: linear-gradient(to bottom, #00081e 0%, #00030d 55%, #000a24 100%);
+  border: 1px solid #1640d8;
+  border-radius: 6px;
+  color: #00ff11;
+  font-family: "Courier New", "Arial Black", sans-serif;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-align: left;
+  text-shadow: 0 0 4px rgba(0, 255, 17, 0.55);
+  user-select: none;
+}
+
+.tl-welcome-h1 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 27px;
+  font-weight: normal;
+  color: #ffffff;
+  margin: 0 0 4px 0;
+}
+
+.tl-welcome-sub {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  color: #e6e6e6;
+  margin: 0 0 18px 0;
+}
+
+.tl-login-outer {
+  width: 540px;
+  max-width: 100%;
+  margin: 0 auto 18px auto;
+  border: 1px solid #dcdcdc;
+  padding: 4px;
+  background: #02021a;
+}
+
+.tl-login-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 5px;
+}
+
+@media (max-width: 560px) {
+  .tl-title-banner {
+    flex-direction: column;
+    align-items: center;
+  }
+  .tl-banner-art {
+    width: 100%;
+    height: auto;
+  }
+  .tl-banner-decor-btns {
+    width: 100%;
+    flex-direction: row;
+    justify-content: center;
+  }
+  .tl-login-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tl-login-pane {
+  border: 1px solid #dcdcdc;
+  background: #050526;
+  padding: 8px 10px 10px 10px;
+  text-align: left;
+}
+
+.tl-login-pane-title {
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 3px;
+}
+
+.tl-login-online {
+  text-align: center;
+  font-size: 13px;
+  color: #8899dd;
+  margin-bottom: 10px;
+}
+
+.tl-login-form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #ffffff;
+}
+
+.tl-login-form-row input[type="text"],
+.tl-login-form-row input[type="password"] {
+  width: 132px;
+  padding: 2px 4px;
+  font-size: 13px;
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #888888;
+  border-radius: 2px;
+}
+
+.tl-login-submit-row {
+  text-align: center;
+  margin-top: 8px;
+}
+
+.tl-login-msg {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #ff6666;
+  text-align: center;
+  min-height: 15px;
+}
+
+.tl-login-msg.ok {
+  color: #55ff66;
+}
+
+.tl-login-links {
+  border: 1px solid #dcdcdc;
+  background: #050526;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: 14px;
+}
+
+.tl-login-links a {
+  color: #8a78ff;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.tl-login-links a:hover {
+  color: #c2b8ff;
+}
+
+.tl-news-pill {
+  width: 250px;
+  margin: 0 auto 24px auto;
+  padding: 4px 16px;
+  background: linear-gradient(to bottom, #00081e 0%, #00030d 55%, #000a24 100%);
+  border: 1px solid #1640d8;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #00ff11;
+  font-family: "Courier New", "Arial Black", sans-serif;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  cursor: pointer;
+  text-shadow: 0 0 4px rgba(0, 255, 17, 0.55);
+}
+
+.tl-news-block {
+  width: 540px;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.tl-news-bar {
+  background: #000080;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 16px;
+  padding: 3px 6px;
+  margin-bottom: 6px;
+}
+
+.tl-news-body {
+  font-size: 14px;
+  line-height: 1.4;
+  color: #f0f0f0;
+  padding: 0 2px;
+}
+
+/* === v2 ADDITIONS: ANTI-BOT CAPTCHA SCREEN (1:1 Screenshot 56) === */
+.tl-captcha-screen {
+  min-height: 100vh;
+  padding: 8px 12px 24px 120px;
+}
+
+@media (max-width: 680px) {
+  .tl-captcha-screen {
+    padding: 8px 12px;
+  }
+}
+
+.tl-captcha-terminal-title {
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: 24px;
+  color: #ffffff;
+  margin: 6px 0 4px 6px;
+}
+
+.tl-captcha-canvas {
+  display: block;
+  margin: 14px 0 6px 0;
+  border: 1px solid #ffffff;
+  background: #484a5e;
+  image-rendering: pixelated;
+}
+
+.tl-captcha-prompt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: 17px;
+  color: #ffffff;
+}
+
+.tl-captcha-input {
+  width: 104px;
+  padding: 2px 5px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #888888;
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+
+
+/* === v3.1 OVERRIDES: XENOTRON 1:1 MENU SIZING, ORIGINAL GIF ART, YELLOW (VIP) HEADERS & FAQ MODAL === */
+.tl-sidebar {
+  width: 262px;
+}
+
+.tl-nav-btn {
+  font-family: "Xenotron", "Courier New", "Arial Black", sans-serif;
+  font-weight: normal;
+  font-size: 23px;
+  line-height: 1.15;
+  letter-spacing: 0px;
+  padding: 5px 10px;
+}
+
+body.text-sidebars .tl-nav-btn {
+  font-family: "Xenotron", "Times New Roman", serif;
+  font-weight: normal;
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: 0px;
+}
+
+.tl-news-pill {
+  font-family: "Xenotron", "Courier New", sans-serif;
+  font-weight: normal;
+  font-size: 22px;
+  letter-spacing: 1px;
+}
+
+/* Native original building GIFs — centered with authentic dimensions & no stretching */
+.tl-scene-art {
+  width: auto;
+  height: auto;
+  margin: 16px auto 12px auto;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  overflow: visible;
+}
+
+.tl-scene-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  image-rendering: auto;
+}
+
+/* Native original logo.gif on Login Screen (450x200 with baked-in decorative buttons) */
+.tl-title-banner-img-wrap {
+  margin: 0 auto 18px auto;
+  text-align: center;
+}
+
+.tl-logo-img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Contraband yellow (VIP) tag inside navy card header */
+.tl-vip-tag {
+  color: #ffff00;
+  font-weight: normal;
+}
+
+/* Wider, scrollable modal for verbatim Official FAQ & VIP settings */
+.tl-modal {
+  width: 560px;
+  max-width: 94vw;
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.tl-modal-body {
+  overflow-y: auto;
+}
+
+.tl-faq h3 {
+  font-size: 17px;
+  color: #99bbff;
+  margin: 14px 0 4px 0;
+}
+
+.tl-faq p {
+  margin: 4px 0 8px 0;
+}
+
+.tl-faq ul, .tl-faq ol {
+  margin: 4px 0 10px 20px;
+  padding: 0;
+}
+
+.tl-faq a {
+  color: #8a78ff;
+}
+
+.tl-faq-code {
+  display: block;
+  background: #000a1f;
+  border: 1px solid #223377;
+  padding: 6px 8px;
+  margin: 6px 0;
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+}
+
+.tl-vip-section {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #223377;
+}
+
+.tl-vip-preview {
+  font-size: 15px;
+  padding: 3px 6px;
+  background: #00005e;
+  border: 1px solid #dcdcdc;
+  display: inline-block;
+  margin-top: 4px;
+}

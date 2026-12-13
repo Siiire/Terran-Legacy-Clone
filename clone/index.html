@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terran Legacy Classic</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-mode">
+  <!-- 1. TITLE / LOGIN SCREEN (1:1 NetNexus Classic) -->
+  <section class="tl-login-screen" id="tl-login-screen"></section>
+
+  <!-- 2. ANTI-BOT CAPTCHA SCREEN (on login & every ~800 turns) -->
+  <section class="tl-captcha-screen hidden" id="tl-captcha-screen"></section>
+
+  <!-- 3. MAIN GAME SHELL -->
+  <div class="tl-shell hidden" id="tl-game-shell">
+    <aside class="tl-sidebar">
+      <div class="tl-location-title" id="tl-location-title">MAIN BASE</div>
+      <nav class="tl-nav-stack" id="tl-nav-stack"></nav>
+      <div class="tl-scene-art" id="tl-scene-art"></div>
+
+      <div class="tl-sidebar-footer" id="tl-sidebar-footer">
+        <label class="tl-checkbox-row">
+          <input type="checkbox" id="tl-text-sidebars-cb">
+          <span>Text Sidebars <span class="xenotron-hint">(Use xenotron font)</span></span>
+        </label>
+        <div class="tl-local-tools">
+          <button type="button" class="tl-mini-btn" id="tl-open-settings">Marine / Save / VIP</button>
+          <button type="button" class="tl-mini-btn" id="tl-logout-btn">LOG OUT</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="tl-main">
+      <div class="tl-terminal-frame">
+        <div class="tl-terminal" id="tl-terminal">
+          <div class="tl-terminal-inner" id="tl-terminal-inner"></div>
+        </div>
+      </div>
+
+      <div id="tl-workspace"></div>
+    </main>
+  </div>
+
+  <!-- Local Utility Modal -->
+  <div class="tl-modal-backdrop hidden" id="tl-modal-backdrop">
+    <div class="tl-modal">
+      <div class="tl-modal-header">
+        <span id="tl-modal-title">Info</span>
+        <button type="button" class="tl-btn" id="tl-modal-close">X</button>
+      </div>
+      <div class="tl-modal-body" id="tl-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Editable Data Modules (zero-Node, zero-CORS; works directly via file://) -->
+  <script src="data/config.js"></script>
+  <script src="data/weapons.js"></script>
+  <script src="data/armor.js"></script>
+  <script src="data/items.js"></script>
+  <script src="data/ranks.js"></script>
+  <script src="data/enemies.js"></script>
+
+  <!-- Art & Engine -->
+  <script src="js/art.js"></script>
+  <script src="js/engine.js"></script>
+</body>
+</html>
