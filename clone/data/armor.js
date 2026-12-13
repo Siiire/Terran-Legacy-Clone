@@ -134,8 +134,9 @@ window.TL_DATA.armors = [
     name: "Seige Tank Armor",
     shop: "forbidden",
     cost: 12500,
-    armor: 45,
-    halvesDamage: false, // GUESS
+    armor: 45, // VERIFIED live: bought in the locker for 12500, worn name "Seige Tank Armor";
+               // 0 of 330 Specialist attacks got through (enemies roll 44 at most)
+    halvesDamage: false, // still a GUESS: nothing gets through, so halving can't be seen
     vip: false,
     note: "It rocks!"
   },

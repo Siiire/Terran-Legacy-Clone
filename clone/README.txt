@@ -1,4 +1,4 @@
-TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.15, ZERO NODE)
+TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.16, ZERO NODE)
 ==========================================================================
 
 HOW TO RUN
@@ -7,6 +7,13 @@ Extract this ZIP and double-click `index.html` in any browser.
 No Node, Python, or web server required!
 Default account: User ID `marine` (blank password), or click "Create a new character".
 Any v1 or v2 localStorage saves are migrated automatically.
+
+WHAT'S NEW IN v3.16 (first purchase in the Forbidden Armor Locker)
+-------------------------------------------------
+- Confirmed on the live game, no behaviour change needed: in the locker you can SELL the armor
+  you wear (same 50% as the armor shop) and stay in the locker, then BUY. Seige Tank Armor costs
+  12500 and is worn as "Seige Tank Armor". Messages are the armor shop's.
+- With armor 45, no Specialist enemy got a hit through in 330 attacks.
 
 WHAT'S NEW IN v3.15 (Specialist, Firebat test: 177 enemy hits with nothing hidden by armor)
 -------------------------------------------------
