@@ -48,7 +48,7 @@ window.TL_DATA.config = {
   },
 
   // Dark Corner -> Forbidden Armor Locker unlock rank index (0-based into TL_DATA.ranks)
-  // 0=Recruit, 1=Private, 2=PFC, 3=Specialist, 4=Corpral
+  // 0=Recruit, 1=Private, 2=PFC, 3=Specialist, 4=Corporal
   // VERIFIED: Specialist gets "There is nothing here..."
   darkCornerUnlockRankIndex: 4,
 

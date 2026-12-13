@@ -140,3 +140,14 @@ start that rank's checklist from zero.
   Specialist checklist: 1 yes (2,196 searches with yesterday's, 9 types), 2 yes, 3 yes, 4 yes, 6 yes;
   5 pending: Seige Tank Armor back on and no deaths in it. Promote (Phase 3) once Phase 2 is done and the bot has
   run at least 150 searches in the Seige Tank Armor without dying.
+- 2026-12-13 17:21 local: Seige Tank Armor rebought at a cave. 17:47: 152 searches in it without a death, checklist
+  complete, promotion triggered. 17:47:57: "You have recieved a promotion! You are now a Corporal". Buy Life paid
+  840 credits (+120 HP at 7 each); max HP 275; exp to next rank 99,036; heal 2.5 a point. autoPromote switched off
+  and promoteFromRank cleared at 17:48. Plan specialist-sampling-1 is finished (still on its last step: Vulcan +
+  Goliath with locker armor TANKA, which the Seige Tank Armor satisfies; leave it).
+- Phase 4 at Corporal started 17:48, fast speed. First fights: Level 3 Mutalisk hits 14-22 THROUGH armor 45
+  (rolls 59-67; 8 of 8 attacks landed, about 150 HP lost in one fight); Level 3 Hydralisk missed. A power hit
+  from a Level 3 Mutalisk kills (18 x 68). Expect power-hit deaths; they do not trip the brake. Corporal checklist
+  starts from zero: needs 1,000 searches first. Enemies that never miss in armor 45 already show their whole range.
+  If ordinary deaths stop the bot repeatedly, add the worst enemy to tl-bot-settings.alwaysRunFrom and report.
+  NO promotion from Corporal while the owner is away unless every checklist line holds (1,000+ searches etc.).

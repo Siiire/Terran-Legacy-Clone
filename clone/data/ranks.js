@@ -15,7 +15,9 @@ window.TL_DATA.ranks = [
   { name: "Private First Class", maxHpCap: 95,       expNext: 7008,         enemyTier: 2,  creditBase: 100,   creditSpread: 60,  verified: true  },
   // VERIFIED: Specialist had 95 HP with 60 buyable HP left (cap 155), expNext 28227
   { name: "Specialist",          maxHpCap: 155,      expNext: 28227,        enemyTier: 3,  creditBase: 145,   creditSpread: 90,  verified: true  },
-  { name: "Corpral",             maxHpCap: 320,      expNext: 95000,        enemyTier: 4,  creditBase: 260,   creditSpread: 140, verified: false },
+  // VERIFIED live 2026-12-13: the card says "Corporal"; max HP 275 (Buy Life: 840 credits for +120 = 7 a point);
+  // 99,036 exp to the next rank; hospital 2.5 credits a point. First two kills paid 330 and 340 credits.
+  { name: "Corporal",            maxHpCap: 275,      expNext: 99036,        enemyTier: 4,  creditBase: 335,   creditSpread: 40 /*~*/, verified: true  },
   { name: "Sergeant",            maxHpCap: 600,      expNext: 350000,       enemyTier: 5,  creditBase: 420,   creditSpread: 200, verified: false },
   // VERIFIED: Staff Sergeant = 1000 HP
   { name: "Staff Sergeant",      maxHpCap: 1000,     expNext: 1200000,      enemyTier: 6,  creditBase: 680,   creditSpread: 280, verified: true  },

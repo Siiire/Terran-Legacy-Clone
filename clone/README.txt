@@ -1,4 +1,4 @@
-TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.20, ZERO NODE)
+TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.21, ZERO NODE)
 ==========================================================================
 
 HOW TO RUN
@@ -7,6 +7,14 @@ Extract this ZIP and double-click `index.html` in any browser.
 No Node, Python, or web server required!
 Default account: User ID `marine` (blank password), or click "Create a new character".
 Any v1 or v2 localStorage saves are migrated automatically.
+
+WHAT'S NEW IN v3.21 (first minutes at the fifth rank)
+-------------------------------------------------
+- The fifth rank is spelled "Corporal" on the live card (the clone had "Corpral"). Max HP 275 (was a guess of 320),
+  99,036 experience to the next rank (was a guess of 95,000). Buy Life cost 7 credits a point and the hospital 2.5,
+  as the formulas predicted.
+- Corporal enemies are still the old guesses; the measured list replaces them as it is recorded. First sightings:
+  Level 3 Hydralisk, and Level 3 Mutalisk hitting 14-22 through armor 45 (rolls 59-67).
 
 WHAT'S NEW IN v3.20 (Specialist finished: 1,320 more searches, and about 670 enemy hits taken in Firebat armor)
 -------------------------------------------------
