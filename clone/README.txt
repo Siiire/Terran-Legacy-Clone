@@ -1,4 +1,4 @@
-TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.18, ZERO NODE)
+TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.19, ZERO NODE)
 ==========================================================================
 
 HOW TO RUN
@@ -7,6 +7,11 @@ Extract this ZIP and double-click `index.html` in any browser.
 No Node, Python, or web server required!
 Default account: User ID `marine` (blank password), or click "Create a new character".
 Any v1 or v2 localStorage saves are migrated automatically.
+
+WHAT'S NEW IN v3.19
+-------------------------------------------------
+- Guessed damage for unmeasured levels keeps the spread of the last measured level. Before, a Zealot's
+  range narrowed by 1 per level and reached 131-131 at Level 9; it is now 128-135.
 
 WHAT'S NEW IN v3.18 (second Gemini review; all of it is about ranks past Specialist, still unmeasured)
 -------------------------------------------------

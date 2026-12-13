@@ -728,10 +728,13 @@
     const top = known[known.length - 1];
     if (level < top) return t[known.find((k) => k >= level)];
     const last = t[top], before = t[known[known.length - 2]];
+    // One step for both ends (the average of the two), so the spread of the last measured level is kept.
+    // Separate steps let a small-sample difference narrow the range level after level (Zealot: 131-131 at Level 9).
     const step = before
-      ? [(last[0] - before[0]) / (top - known[known.length - 2]), (last[1] - before[1]) / (top - known[known.length - 2])]
-      : [Math.round(last[1] * 0.7), Math.round(last[1] * 0.7)];
-    return [Math.round(last[0] + step[0] * (level - top)), Math.round(last[1] + step[1] * (level - top))];
+      ? ((last[0] - before[0]) + (last[1] - before[1])) / 2 / (top - known[known.length - 2])
+      : Math.round(last[1] * 0.7);
+    const shift = Math.round(step * (level - top));
+    return [last[0] + shift, last[1] + shift];
   }
 
   function spawnEnemyForRank(rankIdx) {
