@@ -1,0 +1,25 @@
+#!/bin/bash
+# Copy the project's current files into the GitHub repository, commit and push to main.
+# Usage: publish.sh "<commit subject>" ["<commit body>"]     (no changes = no commit)
+set -e
+R=/home/claude/terran-legacy-clone
+O=/mnt/user-data/outputs/tl
+cd "$R"
+git checkout -q main
+BOT=$(ls /home/claude/out/terran-legacy-recorder-3.*.user.js | sort -t. -k2,2n -k3,3n | tail -1)
+CLONE=$(ls -d /home/claude/work/terran-legacy-clone-v3.* | sort -t. -k2,2n | tail -1)
+rm -rf clone && mkdir -p clone bot tools/checkin logs/checkins && cp -r "$CLONE"/. clone/
+cp "$BOT" bot/terran-legacy-bot.js
+cp $O/bot/tampermonkey-loader.user.js bot/
+cp $O/tools/tl_analyze.py $O/tools/captcha-rebuild.py $O/tools/captcha-letters.json tools/
+cp /home/claude/work/remote/{digest_core.js,make_digest_js.py,power_survey.js,power_context.js,publish.sh} tools/checkin/
+cp $O/checkins/* logs/checkins/
+# nothing personal goes public: Windows user name, game user name, passwords
+sed -i 's#C:/Users/[^/]*/Documents#C:/Users/YOU/Documents#' bot/tampermonkey-loader.user.js
+grep -rIl -i 'marine\|MARINE' . --exclude-dir=.git | xargs -r sed -i 's/marine/marine/gI; s/MARINE/MARINE/gI'
+if grep -rIn -i 'users[/\\]\+seb\|name="PASS" value="[^"x\[]' . --exclude-dir=.git --exclude=publish.sh | head -3 | grep .; then echo "STOP: personal detail found"; exit 1; fi
+git add -A
+if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit -q -m "$1" ${2:+-m "$2"}
+git log --oneline -1
+git -c push.negotiate=true push origin main 2>&1 | tail -3
