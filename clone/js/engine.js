@@ -771,7 +771,11 @@
     // Species measured live keep their verified rules at every rank: HP = base x (rank + 1)
     // (this also gives the 200-HP Level 2 Overlord seen at Specialist), real armor, weapon
     // names, and level damage where measured. Other species keep the old estimates.
-    const sp = (D.enemySpecies || {})[tmpl.species];
+    // GUESS past Specialist: about half the Dragoons are the "Wounded Dragoon" species (71 of 149 at
+    // Specialist), which is a species of its own at full health - not a random wounded state.
+    let speciesName = tmpl.species;
+    if (speciesName === "Dragoon" && Math.random() < 0.48) speciesName = "Wounded Dragoon";
+    const sp = (D.enemySpecies || {})[speciesName] || (D.enemySpecies || {})[tmpl.statsFrom];
     let weaponName = tmpl.weapon, armorName = tmpl.armorName;
     if (sp) {
       maxHp = Math.floor(sp.baseHp * (rankIdx + 1));
@@ -788,9 +792,8 @@
       Math.round(rank.creditBase + (Math.random() - 0.5) * rank.creditSpread)
     );
 
-    const isWounded = !tmpl.boss && Math.random() < 0.08;
-    const curHp = isWounded ? Math.max(1, Math.round(maxHp * (0.4 + Math.random() * 0.35))) : maxHp;
-    const displayName = `Level ${level} ${isWounded ? "Wounded " : ""}${tmpl.species}`;
+    const curHp = maxHp; // enemies always start at full health
+    const displayName = `Level ${level} ${speciesName}`;
 
     return {
       id: tmpl.id,
@@ -921,19 +924,21 @@
 
     let raw = weaponRoll(weapon) + bonusDmg;
 
-    if (weapon.psiPenalty && enemy.hasEnergyShield) {
-      raw = Math.floor(raw / 4); // GUESS (never measured)
-    }
-
     let dmg = raw - (enemy.armorFlat || 0);
     // VERIFIED: a ground-only weapon against an air enemy (Perdition Flamethrowers vs Overlords
     // and Mutalisks), or an air-only one against a ground enemy (Hellfire vs Broodlings and
     // Hydralisks), subtracts the armor first, then halves, rounded down - the same as a shield.
-    // OPEN: Hellfire vs Zealots (both halvings) gives 9 less often than this predicts.
+    // MEASURED (151 Hellfire hits on Level 1 Zealots: 9 x7, 10 x52, 11 x37, 12 x41, 13 x14): when both
+    // halvings apply, flooring twice predicts 9 twice as often as 13; the data shows the reverse, which
+    // fits the first halving rounding .5 up. One halving alone floors (Vulcan vs Mutalisks: 17-21, never 22).
     const wrongTarget = (weapon.targetType === "ground" && enemy.unitType === "Air") ||
       (weapon.targetType === "air" && enemy.unitType === "Ground");
-    if (wrongTarget && dmg > 0) dmg = Math.floor(dmg / 2);
-    if (enemy.hasEnergyShield && dmg > 0) dmg = Math.floor(dmg / 2); // VERIFIED vs Zealots
+    if (wrongTarget && enemy.hasEnergyShield && dmg > 0) dmg = Math.floor(Math.round(dmg / 2) / 2);
+    else if (wrongTarget && dmg > 0) dmg = Math.floor(dmg / 2);
+    else if (enemy.hasEnergyShield && dmg > 0) dmg = Math.floor(dmg / 2); // VERIFIED vs Zealots
+    // GUESS (never measured): a Psi Enhancer's "1/4 vs Energy Shields" is one more halving on top of
+    // the shield's own, after armor. (Before v3.17 it was /4 before armor and /2 after: about 1/8.)
+    if (weapon.psiPenalty && enemy.hasEnergyShield && dmg > 0) dmg = Math.floor(dmg / 2);
     if (dmg <= 0) return { dmg: 0, isPower: false, miss: true };
     // VERIFIED: a power hit is the damage that got through x the weapon's highest roll
     // (x10 Standard Weapon, x20 C-10, x22 Laser Pistol, x35 Perdition, x40 Double Nozzle,

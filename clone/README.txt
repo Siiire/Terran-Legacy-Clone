@@ -1,4 +1,4 @@
-TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.16, ZERO NODE)
+TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.17, ZERO NODE)
 ==========================================================================
 
 HOW TO RUN
@@ -7,6 +7,18 @@ Extract this ZIP and double-click `index.html` in any browser.
 No Node, Python, or web server required!
 Default account: User ID `marine` (blank password), or click "Create a new character".
 Any v1 or v2 localStorage saves are migrated automatically.
+
+WHAT'S NEW IN v3.17 (code review by Gemini, checked against the logs)
+-------------------------------------------------
+- Hellfire vs Zealots (two halvings at once): the first halving now rounds .5 up. In 151 recorded
+  hits, 9 came up 7 times and 13 came up 14 times; flooring twice predicted the opposite.
+- Psi Enhancers vs Energy Shields did about 1/8 damage (divided by 4, then by 2). Now 1/4 in total.
+  Still a guess: no Psi Enhancer has been used on the live game.
+- Past Specialist (guesses until those ranks are measured): Wraiths use the measured Rogue Wraith
+  Fighter numbers, Guardians stay in the enemy list, and "Wounded Dragoon" is its own species at
+  full health instead of a random wounded state on any enemy.
+- Not changed: the stasis message's extra spaces. A browser collapses them on the live game too,
+  so the clone already looks the same.
 
 WHAT'S NEW IN v3.16 (first purchase in the Forbidden Armor Locker)
 -------------------------------------------------

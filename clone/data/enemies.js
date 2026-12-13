@@ -83,6 +83,7 @@ window.TL_DATA.enemyTemplates = [
   {
     id: "wraith",
     species: "Wraith",
+    statsFrom: "Rogue Wraith Fighter", // GUESS: same unit as the one measured at Specialist (Ground Blast Laser, Cloaking, armor 4)
     unitType: "Air",
     weapon: "Burst Lasers",
     armorName: "Titanium Plating",
@@ -132,6 +133,24 @@ window.TL_DATA.enemyTemplates = [
     armorFlat: 12,
     expMult: 1.15,
     weight: 18,
+    boss: false
+  },
+  {
+    id: "guardian",              // measured at Specialist; kept in the list past it (weight is a GUESS)
+    species: "Guardian",
+    unitType: "Air",
+    weapon: "Bio Toxins",
+    armorName: "Carapace",
+    hasEnergyShield: false,
+    minTier: 4,
+    maxTier: 24,
+    baseHp: 400,
+    hpScale: 1.42,
+    baseDmg: 40,
+    dmgScale: 1.35,
+    armorFlat: 11,
+    expMult: 1.2,
+    weight: 6,
     boss: false
   },
   {
