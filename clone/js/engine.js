@@ -716,6 +716,24 @@
     };
   }
 
+  // A measured species' roll at a level. Levels above the highest measured one are a GUESS that
+  // continues the pattern: each level adds the step between the last two measured levels, or, with
+  // one measured level, 70% of its top roll (measured steps: Overlord 17 on a top of 24, Mutalisk 18
+  // on 26, Zealot 14 on 19). This keeps a higher level from hitting weaker than a lower one.
+  function speciesDamage(sp, level) {
+    const t = sp.damageByLevel;
+    if (!t) return null;
+    if (t[level]) return t[level];
+    const known = Object.keys(t).map(Number).sort((x, y) => x - y);
+    const top = known[known.length - 1];
+    if (level < top) return t[known.find((k) => k >= level)];
+    const last = t[top], before = t[known[known.length - 2]];
+    const step = before
+      ? [(last[0] - before[0]) / (top - known[known.length - 2]), (last[1] - before[1]) / (top - known[known.length - 2])]
+      : [Math.round(last[1] * 0.7), Math.round(last[1] * 0.7)];
+    return [Math.round(last[0] + step[0] * (level - top)), Math.round(last[1] + step[1] * (level - top))];
+  }
+
   function spawnEnemyForRank(rankIdx) {
     const observed = D.rankEnemyPools && D.rankEnemyPools[rankIdx];
     if (observed && observed.length) return spawnObservedEnemy(observed, rankIdx);
@@ -742,21 +760,7 @@
     }
 
     let maxHp, minDmg, maxDmg, armorFlat, expReward;
-    if (tier === 3 && tmpl.id === "overlord") {
-      level = 2;
-      maxHp = 200;
-      minDmg = 10;
-      maxDmg = 18;
-      armorFlat = 4;
-      expReward = randInt(1250, 1750);
-    } else if (tier === 3 && tmpl.id === "dragoon") {
-      level = 1;
-      maxHp = 700;
-      minDmg = 24;
-      maxDmg = 42;
-      armorFlat = 16;
-      expReward = randInt(3200, 4400);
-    } else {
+    {
       const effectiveTier = Math.max(0, tier - tmpl.minTier * 0.45);
       maxHp = Math.max(25, Math.round(tmpl.baseHp * Math.pow(tmpl.hpScale, effectiveTier) * (0.9 + Math.random() * 0.2)));
       const avgDmg = tmpl.baseDmg * Math.pow(tmpl.dmgScale, effectiveTier);
@@ -783,7 +787,7 @@
       weaponName = sp.weapon;
       armorName = sp.armorName;
       if (sp.hasEnergyShield != null) tmpl = Object.assign({}, tmpl, { hasEnergyShield: sp.hasEnergyShield });
-      const dl = sp.damageByLevel && sp.damageByLevel[level];
+      const dl = speciesDamage(sp, level);
       if (dl) { minDmg = dl[0]; maxDmg = dl[1]; }
     }
 

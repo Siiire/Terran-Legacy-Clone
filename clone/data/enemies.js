@@ -124,7 +124,7 @@ window.TL_DATA.enemyTemplates = [
     weapon: "Glave Wurm",
     armorName: "Chitinous Hide",
     hasEnergyShield: false,
-    minTier: 6,
+    minTier: 2,                  // seen from Private First Class on (was 6, which dropped it for two ranks)
     maxTier: 24,
     baseHp: 210,
     hpScale: 1.42,

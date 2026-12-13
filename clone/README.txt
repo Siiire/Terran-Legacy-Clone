@@ -1,4 +1,4 @@
-TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.17, ZERO NODE)
+TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.18, ZERO NODE)
 ==========================================================================
 
 HOW TO RUN
@@ -7,6 +7,14 @@ Extract this ZIP and double-click `index.html` in any browser.
 No Node, Python, or web server required!
 Default account: User ID `marine` (blank password), or click "Create a new character".
 Any v1 or v2 localStorage saves are migrated automatically.
+
+WHAT'S NEW IN v3.18 (second Gemini review; all of it is about ranks past Specialist, still unmeasured)
+-------------------------------------------------
+- Mutalisks no longer vanish at Corpral and Sergeant.
+- A measured enemy at a level nobody has measured yet (Level 3 Overlord, Level 2 Guardian, ...)
+  now continues its own measured pattern, so a higher level never hits weaker than a lower one
+  and a Level 2 Guardian no longer jumps to 56-99.
+- Removed two unreachable Specialist special cases from the enemy spawner.
 
 WHAT'S NEW IN v3.17 (code review by Gemini, checked against the logs)
 -------------------------------------------------
