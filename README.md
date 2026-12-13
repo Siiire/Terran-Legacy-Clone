@@ -11,6 +11,18 @@ logs into measured rules: damage ranges, armor and shields, power hits, enemy
 lists and rewards per rank, shop prices, find rates and messages. Each clone
 version is checked against the latest data.
 
+## Built with AI, updated automatically
+
+This project is AI-assisted. Claude (Anthropic's AI model) wrote most of the
+code under the owner's direction: the recorder and autoplayer, the analyzer
+and the clone's updates.
+
+It is also automated. While the autoplayer plays the live game, Claude checks
+the recorded data every 30 minutes, updates the clone when a measurement
+changes, and commits the result here. Commits authored by "Claude" are made
+that way, without a manual review of each one. See logs/checkins/ for what
+each check-in found.
+
 ## What's here
 
 - clone/   the playable clone (HTML and JavaScript, no dependencies). See clone/README.txt for the change history.
