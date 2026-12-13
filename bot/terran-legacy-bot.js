@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Terran Legacy Recorder + Autoplayer
 // @namespace    tl-clone-research
-// @version      3.12
+// @version      3.13
 // @description  Saves every Terran Legacy page you load and can play the Wastelands loop for you (search, fight, heal, repeat) so the log fills up on its own. Reads the bot-killer captcha once it has learned the letters from you.
 // @match        *://netnexus.com/*
 // @match        *://*.netnexus.com/*
@@ -73,6 +73,12 @@
     searchesPerRank: 300,          // but only after this many searches at your current rank (for data at every rank),
     promoteMaxDeaths: 0,           // no more than this many deaths at your current rank,
     promoteMinSavings: 5000,       // and at least this many credits (on hand + bank) to buy better gear if the next rank is harder
+    promoteFromRank: "",           // and only while your rank is exactly this (e.g. "Specialist"), so one go-ahead can
+                                   // never promote twice. Empty = no such check
+    promoteCash: 5000,             // credits to carry into the Training center (Buy Life after the promotion costs money)
+    buyLifeAfterPromotion: true,   // after a promotion, click Buy Life once: it raises your max HP to the new rank's cap
+    fightForData: false,           // measuring enemies: don't walk away from fights you'd lose or that take long;
+                                   // fight until your HP is in the danger zone, then run
     // Promoting past your gear can leave you stuck (you can't win fights or earn money).
     // If you die this many times within this many searches, the bot stops and asks you to upgrade.
     deathBrake: { deaths: 3, withinSearches: 50 },
@@ -92,6 +98,7 @@
       run: ["RUN", "RUN AWAY", "DO RUN"],
       heal: ["HEAL ME", "HEAL", "RECIEVE A HEALING INJECTION", "ACT HEAL"],
       promote: ["PROMOTION", "ADVANCE RANK", "ACT PROMO", "ACT PROMOTE", "ACT PROMOTION"],
+      buyLife: ["BUY LIFE", "BUY MORE HIT POINTS"],
       pickUp: ["PICK UP"], leave: ["LEAVE IT"], stasis: ["AM I OUT OF STASIS YET"],
       bank: ["BANK", "FIRST FEDRAL BANK", "DO BANK"],
       bobs: ["DO WEAPON", "BOB'S GUNS", "BOB'S GUNS: PREMIERE WEAPONRY SHOP"],
@@ -121,7 +128,7 @@
   const SETTINGS_KEY = "tl-bot-settings", PLAN_KEY = "tl-bot-plan", PLAN_STATE_KEY = "tl-bot-plan-state";
   const STATUS_KEY = "tl-bot-status", COMMAND_KEY = "tl-bot-command", COMMAND_DONE_KEY = "tl-bot-command-done";
   const GEAR_NAMES_KEY = "tl-gear-names";
-  const VERSION = "3.12";
+  const VERSION = "3.13";
   const BOT_DEFAULTS = JSON.parse(JSON.stringify(Object.fromEntries(
     Object.entries(BOT).filter(([k, v]) => k !== "labels" && !(v instanceof RegExp)))));
   const readJson = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
@@ -179,6 +186,12 @@
     for (const slot of ["WEAPON", "ARMOR"]) {
       const want = step[slot.toLowerCase()];
       if (!want || !have[slot]) continue;
+      if (slot === "ARMOR") {
+        // locker mode in this step: once the locker armor is on, the step's own armor has done its job
+        const locker = step.settings && "lockerArmor" in step.settings ? step.settings.lockerArmor : readJson(SETTINGS_KEY, {}).lockerArmor;
+        const lockerName = locker ? wornName("ARMOR", locker) : null;
+        if (lockerName && normName(lockerName) === normName(have[slot])) continue;
+      }
       const name = wornName(slot, want);
       if (name && normName(name) === normName(have[slot])) continue;
       return { slot, value: want, have: have[slot], empty: have[slot] === EMPTY_SLOT[slot],
@@ -264,7 +277,41 @@
   })();
   const isPaused = () => localStorage.getItem(PAUSE_KEY) === "1";
   const frameName = () => (isTop ? "top" : (window.name || "frame"));
-  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  // A browser slows the timers of a page nobody can see (screen locked, window covered) to one tick a
+  // second, and after a few minutes to one a minute. A worker's timers keep their pace, so the bot's
+  // waits go through one. If the worker can't be made or doesn't answer, plain timers are used.
+  const sleep = (() => {
+    const plain = (ms) => new Promise((r) => setTimeout(r, ms));
+    if (!isOwner) return plain;
+    let worker = null, ok = false, seq = 0;
+    const waiting = new Map();
+    try {
+      const src = "onmessage = function (e) { setTimeout(function () { postMessage(e.data.id); }, e.data.ms); };";
+      worker = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })));
+      worker.onmessage = (e) => {
+        if (e.data === 0) { ok = true; return; }
+        const f = waiting.get(e.data);
+        if (f) { waiting.delete(e.data); f(); }
+      };
+      worker.onerror = () => { ok = false; worker = null; for (const f of waiting.values()) f(); waiting.clear(); };
+      worker.postMessage({ id: 0, ms: 0 });
+    } catch (e) { worker = null; }
+    const viaWorker = (ms) => {
+      if (!worker) return plain(ms);
+      return new Promise((resolve) => {
+        let done = false;
+        const id = ++seq;
+        const fin = () => { if (!done) { done = true; waiting.delete(id); resolve(); } };
+        waiting.set(id, fin);
+        try { worker.postMessage({ id, ms }); } catch (e) { /* the plain timer below still ends the wait */ }
+        // Until the worker has answered once, a plain timer runs alongside (whichever is first ends the
+        // wait), so a worker that never starts costs nothing. After that it is only a safety net.
+        setTimeout(fin, ok ? ms + 3000 : ms);
+      });
+    };
+    viaWorker.mode = () => (worker ? (ok ? "worker" : "worker starting") : "plain");
+    return viaWorker;
+  })();
   const rand = (a, b) => a + Math.random() * (b - a);
 
   // ---------- storage ----------
@@ -291,6 +338,7 @@
   const addRecord = (rec) => withStore("readwrite", (s) => s.add(rec));
   const countRecords = () => withStore("readonly", (s) => s.count());
   const allRecords = () => withStore("readonly", (s) => s.getAll());
+  const recordsAfter = (id, count) => withStore("readonly", (s) => s.getAll(IDBKeyRange.lowerBound(id, true), count));
   const clearRecords = () => withStore("readwrite", (s) => s.clear());
 
   // ---------- what did the player (or bot) just do? ----------
@@ -846,7 +894,11 @@
     }
 
     const savings = (readCredits(text) || 0) + (readBank(text) || 0);
-    if (BOT.autoPromote && !s.promotePending && BOT.promotionReadyPattern.test(text) &&
+    const rankHere = readRank(text);
+    const expShown = text.match(/Exp\.\s*([\d,]+)\s*\/\s*([\d,]+)/);
+    const expReady = !!expShown && Number(expShown[1].replace(/,/g, "")) >= Number(expShown[2].replace(/,/g, ""));
+    if (BOT.autoPromote && !s.promotePending && (BOT.promotionReadyPattern.test(text) || expReady) &&
+        (!BOT.promoteFromRank || (!!rankHere && rankHere === BOT.promoteFromRank)) &&
         (s.searchesAtRank || 0) >= BOT.searchesPerRank &&
         (s.deathsAtRank || 0) <= BOT.promoteMaxDeaths && savings >= BOT.promoteMinSavings &&
         (!s.promoteTriedAt || Date.now() - s.promoteTriedAt > 10 * 60000)) {
@@ -916,8 +968,9 @@
       // a fight your weapon can barely scratch: not worth the clicks
       const tooLong = f && f.rounds >= 3 && f.myN >= 3 && enemyHp != null &&
         (!myHit || enemyHp / myHit > (BOT.maxRounds || 20));
-      if (run && (avoid || tooLong) && !canFinish) return go(run, L.run);
-      if (run && !healBlocked && !canFinish && !canOutlast && (danger || losing || low(BOT.runBelowPct))) return go(run, L.run);
+      const forData = !!BOT.fightForData;
+      if (run && (avoid || (tooLong && !forData)) && !canFinish) return go(run, L.run);
+      if (run && !healBlocked && !canFinish && !canOutlast && (danger || (losing && !forData) || low(BOT.runBelowPct))) return go(run, L.run);
       return go(b, L.attack);
     }
 
@@ -999,7 +1052,18 @@
 
     // Training center
     if ((b = btn("promote"))) {
-      if (s.promotePending) { patchBot({ promotePending: false, promoteTriedAt: Date.now() }); return go(b, L.promote); }
+      if (s.promotePending) {
+        patchBot({ promotePending: false, promoteCashTried: false, promoteTriedAt: Date.now(),
+          buyLifePending: !!BOT.buyLifeAfterPromotion, promotedFrom: readRank(text) });
+        return go(b, L.promote);
+      }
+      if (s.buyLifePending) {
+        // one click, and only if the promotion went through (the rank on your card changed)
+        const life = btn("buyLife"), rankNow = readRank(text);
+        const promoted = !!s.promotedFrom && !!rankNow && rankNow !== s.promotedFrom;
+        patchBot({ buyLifePending: false, promotedFrom: null });
+        if (life && promoted) return go(life, "Buy Life");
+      }
       const base = btn("base");
       if (base) return go(base, L.base);
     }
@@ -1037,6 +1101,20 @@
           if (shopBtn) return go(shopBtn, `Plan: shop for ${need.value}`);
           skipPlanStep(P.st, `no ${need.slot === "WEAPON" ? "Bob's Guns" : "armor shop"} button`);
         }
+      }
+      // On the way to a promotion: fetch money for Buy Life first, and go before any banking
+      // (the bank step below would put the money straight back).
+      if (s.promotePending && !need) {
+        if (BOT.promoteCash > 0 && credits !== null && credits < BOT.promoteCash && bankNow > 0 && !s.promoteCashTried) {
+          const bankBtn = btn("bank");
+          if (bankBtn) {
+            patchBot({ withdrawFor: BOT.promoteCash, promoteCashTried: true });
+            return go(bankBtn, "Promotion: bank (money for Buy Life)");
+          }
+        }
+        const t = btn("training");
+        if (t) return go(t, L.training);
+        patchBot({ promotePending: false, promoteCashTried: false });
       }
       const recentlyWithdrew = s.lastWithdrawAt && Date.now() - s.lastWithdrawAt < 2 * 60000;
       if (BOT.bankKeep > 0 && bankNow > 0 && credits !== null && !recentlyWithdrew &&
@@ -1158,7 +1236,7 @@
       credits: readCredits(t), bank: readBank(t), rank: readRank(t) || s.rank || null, weapon: g.WEAPON, armor: g.ARMOR,
       actions: s.actions || 0, searches: s.searches || 0, searchesAtRank: s.searchesAtRank || 0,
       deathsAtRank: s.deathsAtRank || 0, powerDeaths: s.powerDeaths || 0, captchaSolved: s.captchaSolved || 0,
-      waitingForCaptcha: !!s.captchaAlerted, speed: currentSpeed(),
+      waitingForCaptcha: !!s.captchaAlerted, speed: currentSpeed(), timer: sleep.mode ? sleep.mode() : "plain",
       locker: (() => { const a = readJson(SETTINGS_KEY, {}).lockerArmor; return a ? { armor: a, failed: localStorage.getItem(LOCKER_FAILED_KEY) === a, bought: !!wornName("ARMOR", a) } : null; })(),
       plan: P ? { id: P.plan.id, step: P.st.index, of: P.plan.steps.length, name: P.step ? P.step.name || null : "done",
         gearSince: P.st.gearSince, skipped: P.st.skipped || null } : null,
@@ -1170,11 +1248,229 @@
     const c = readJson(COMMAND_KEY, null);
     if (!c || !c.id || c.id === localStorage.getItem(COMMAND_DONE_KEY)) return;
     localStorage.setItem(COMMAND_DONE_KEY, c.id);
-    if (c.cmd === "start") patchBot({ running: true, repeats: 0, status: "Started remotely", deathLog: [] });
+    if (c.cmd === "start") patchBot({ running: true, repeats: 0, hist: [], lastSig: null, status: "Started remotely", deathLog: [] });
     else if (c.cmd === "stop") patchBot({ running: false, status: "Stopped remotely" });
     else if (c.cmd === "export") exportAll();
     refreshBadge();
     writeStatus();
+  }
+
+  // ---------- check-in tallies (v3.13) ----------
+  // Running totals of everything the recorder saved, per rank, for Claude's check-ins. A tab that is
+  // not the game (Claude's own tab) answers a request left in localStorage:
+  //   tl-checkin-request  {"id": "any-new-id"}                    add the new pages to the totals and report
+  //                       {"id": ..., "detail": "Level 2 Overlord"}  also give that enemy's full tallies (current rank)
+  //                       {"id": ..., "reset": true, "since": 0}     start the totals again from that record id
+  //   tl-checkin-report   {"id", "ok", "report"}                  the answer
+  //   tl-checkin-state    the totals themselves (histograms of every hit, per rank, armor and weapon)
+  // tlCheckinCore(state, rows): rows in id order; rows with id <= state.lastId only set the scene.
+  function tlCheckinCore(state, rows) {
+    const CARD = /^[ \t ]*(.+?)[ \t ]+\S+[ \t ]*\n[ \t ]*Credits\t\$([\d,.]+)\n[ \t ]*Bank\t\$([\d,.]+)\n[ \t ]*Health\t\((\d+)\/(\d+)\)\n[ \t ]*Weapon\t(.+)\n[ \t ]*Armor\t(.+)/m;
+    const KNOWN = [/^You encounter /, /^The Level \d+ .+? (hits you with|misses you!|attacks, but does not hit you!|has killed you)/,
+      /^You hit the /, /^You miss the /, /^\*\*POWER HIT\*\*$/, /^You have killed the /, /^You gain [\d,]+ experience/,
+      /^You turn around to run away/, /^You successfully escape!/, /^You are in the (wastelands|colony)\.$/, /^Welcome to /,
+      /^A full healing injection will cost/, /^You pay [\d,]+ credits\./, /^You have (deposited|withdrawn) /,
+      /^You have [\d,]+ credits in the bank/, /^You smile maniacally/, /^You feel much larger/, /^You have sold your /,
+      /^You can't (wear two|carry two|deposit more|withdraw more)/, /^You don't have enough credits/, /^You can not play for/,
+      /^You are dead right now/, /^You have been found and revived/, /^You must be a tough/, /^What are you\? Some kind of tough-guy\?/,
+      /^Join the army they said/, /^See the world they said/, /^I would rather be sailing/, /^Maybe if you click enough/,
+      /^What are you\? Retarded\?/, /^\*\*NEWS\*\*$/, /^You have earned enough experience/, /^You have recieved a promotion/,
+      /^You find yourself inside the Forbidden Armor Locker/, /^You see a plastic card sticking out/,
+      /^It has the strange word/, /^Of Course, You're still reading/, /: Aw crap! No one takes these things!$/,
+      /: And thats when I lost my leg/, /^You are in stasis/, /^If you see this\. Stop Reading/, /cave on a hillside/,
+      /^You have successfully dodged a blow/, /^You have been injected with /, /^You have nothing to sell/, /^You have no /,
+      /^There is nothing here/, /^<font color/];
+    const num = (x) => +String(x).replace(/,/g, "");
+    const inc = (o, k, n = 1) => { o[k] = (o[k] || 0) + n; };
+    const span = (o, k, v) => { const a = o[k]; if (!a) o[k] = [v, v]; else { if (v < a[0]) a[0] = v; if (v > a[1]) a[1] = v; } };
+    const unesc = (x) => x.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+    // the message box: the game's hidden STATUS field when the page has one (death pages too), else the text above your card
+    const boxOf = (r) => {
+      const h = r.html && r.html.match(/name="STATUS" value="([^"]*)"/);
+      if (h) return unesc(h[1]).split("<br>").map((l) => l.replace(/<[^>]+>/g, "").trim()).filter(Boolean);
+      const m = CARD.exec(r.text || "");
+      return m ? r.text.slice(0, m.index).split("\n").map((l) => l.replace(/ /g, " ").trim()).filter(Boolean) : null;
+    };
+    state.ranks = state.ranks || {};
+    const N = state.new || (state.new = {});
+    for (const k of ["pages", "searches", "kills", "captcha", "bot", "you"]) N[k] = N[k] || 0;
+    N.deaths = N.deaths || []; N.finds = N.finds || {}; N.unknown = N.unknown || {}; N.shop = N.shop || [];
+    N.promo = N.promo || []; N.money = N.money || {}; N.clicks = N.clicks || {};
+    let prev = null, cur = null, enemy = null, lastActT = null;
+    const rankOf = () => {
+      const k = cur ? cur.rank : "?";
+      return state.ranks[k] || (state.ranks[k] = { searches: 0, enc: {}, kills: {}, exp: {}, cr: {}, cards: {}, foe: {}, mine: {},
+        finds: { visa: [0, null, null], amex: 0, sign: 0, cave: 0 }, dodges: [], deaths: [], gaps: {}, hosp: [], firstT: null, lastT: null });
+    };
+    const foeOf = (R, name) => { const a = cur ? cur.armor : "?"; const A = R.foe[a] || (R.foe[a] = {}); return A[name] || (A[name] = { att: 0, miss: 0, fl: 0, h: {}, pw: [] }); };
+    const mineOf = (R, name) => { const w = cur ? cur.weapon : "?"; const W = R.mine[w] || (R.mine[w] = {}); return W[name] || (W[name] = { h: {}, pw: [] }); };
+    for (const r of rows) {
+      const live = r.id > state.lastId;
+      const T = Date.parse(r.t);
+      if (live) { N.pages++; if (r.captchaImages) N.captcha++; if (!N.firstId) { N.firstId = r.id; N.firstT = r.t; } N.lastT = r.t; }
+      if (r.frame !== "Feature") continue;
+      let gap = null;
+      if (r.action) {
+        if (lastActT != null) gap = T - lastActT;
+        lastActT = T;
+        if (live) { if (r.action.bot) N.bot++; else { N.you++; inc(N.clicks, String(r.action.text || r.action.button || r.action.kind || "?").slice(0, 40)); } }
+      }
+      if (!r.text) continue;
+      const m = CARD.exec(r.text);
+      if (m) {
+        cur = { rank: m[1], credits: num(m[2]), bank: num(m[3]), hp: +m[4], maxHp: +m[5], weapon: m[6].trim(), armor: m[7].trim() };
+        const ex = r.text.match(/Exp\.\t([\d,]+)\/([\d,]+)/);
+        if (ex) { cur.exp = num(ex[1]); cur.expNext = num(ex[2]); }
+        if (live) {
+          if (!N.money.first) N.money.first = [cur.credits, cur.bank];
+          N.money.last = [cur.credits, cur.bank];
+          const R = rankOf();
+          if (!R.firstT) R.firstT = r.t;
+          R.lastT = r.t; R.maxHp = cur.maxHp; if (cur.expNext) R.expNext = cur.expNext;
+          const ec = r.text.match(/^\s*(Level \d+ .+?) - (\w+)\s*\n\s*Health\t\((\d+)\/(\d+)\)\s*\n\s*Weapon\t(.+)\n\s*Armor\t(.+)/m);
+          if (ec) R.cards[ec[1]] = [ec[2], +ec[4], ec[5].trim(), ec[6].trim()].join("|");
+        }
+      }
+      const box = boxOf(r);
+      if (!box) continue;
+      if (!live) {
+        for (const l of box) { const x = l.match(/^You encounter an? (Level \d+ .+?)!/); if (x) enemy = x[1]; }
+        prev = box; continue;
+      }
+      let k = 0;
+      if (prev) for (let kk = Math.min(prev.length, box.length); kk > 0; kk--) {
+        if ((kk >= 2 || kk === prev.length) && prev.slice(-kk).join("\n") === box.slice(0, kk).join("\n")) { k = kk; break; }
+      }
+      const R = rankOf();
+      const gb = gap == null ? null : gap < 1000 ? "a" : gap < 1800 ? "b" : "c";   // click spacing: under 1 s, 1-1.8 s, slower
+      const G = gb ? (R.gaps[gb] || (R.gaps[gb] = { att: 0, landed: 0, pw: 0 })) : null;
+      for (let i = k; i < box.length; i++) {
+        const l = box[i], p = i > 0 ? box[i - 1] : "", power = p === "**POWER HIT**", running = /too fast for you/.test(p);
+        let x;
+        if ((x = l.match(/^You encounter an? (Level \d+ .+?)!/))) { enemy = x[1]; inc(R.enc, enemy); R.searches++; N.searches++; continue; }
+        if ((x = l.match(/^The (Level \d+ .+?) hits you with .+? for (\d+)\./))) {
+          const f = foeOf(R, x[1]), v = +x[2];
+          f.att++; if (running) f.fl++;
+          if (power) f.pw.push(v); else inc(f.h, v);
+          if (G) { G.att++; G.landed++; if (power) G.pw++; }
+        } else if ((x = l.match(/^The (Level \d+ .+?) (misses you!|attacks, but does not hit you!)/))) {
+          const f = foeOf(R, x[1]); f.att++; f.miss++; if (running) f.fl++;
+          if (G) G.att++;
+        } else if ((x = l.match(/^You hit the (Level \d+ .+?) with your .+? for (\d+)/))) {
+          const mm = mineOf(R, x[1]); if (power) mm.pw.push(+x[2]); else inc(mm.h, +x[2]);
+        } else if ((x = l.match(/^You miss the (Level \d+ .+?)[.!]?$/))) { inc(mineOf(R, x[1]).h, 0); }
+        else if ((x = l.match(/^You have killed the (Level \d+ .+?)!/))) { inc(R.kills, x[1]); N.kills++; }
+        else if ((x = l.match(/^You gain ([\d,]+) experience, and ([\d,]+) credits/))) {
+          if (enemy) { span(R.exp, enemy, num(x[1])); span(R.cr, enemy, num(x[2])); }
+        } else if ((x = l.match(/^The (Level \d+ .+?) has killed you/))) {
+          let pw = false;
+          for (let j = i - 1; j >= 1 && j >= i - 4; j--) if (box[j - 1] === "**POWER HIT**" && /^The Level .+ hits you with/.test(box[j])) pw = true;
+          const d = { t: r.t.slice(11, 19), enemy: x[1], power: pw, armor: cur ? cur.armor : "?" };
+          if (R.deaths.length < 200) R.deaths.push(d);
+          N.deaths.push(d);
+        } else if ((x = l.match(/VISA written on it\. You feel (\d+) credits/))) {
+          const v = +x[1], a = R.finds.visa; a[0]++; if (a[1] == null || v < a[1]) a[1] = v; if (a[2] == null || v > a[2]) a[2] = v;
+          R.searches++; N.searches++; inc(N.finds, "visa");
+        } else if (/American Express written on it/.test(l)) { R.finds.amex++; R.searches++; N.searches++; inc(N.finds, "amex"); }
+        else if (/^If you see this\. Stop Reading/.test(l)) { R.finds.sign++; R.searches++; N.searches++; inc(N.finds, "sign"); }
+        else if (/cave on a hillside/.test(l)) { R.finds.cave++; R.searches++; N.searches++; inc(N.finds, "cave"); }
+        else if ((x = l.match(/^You have successfully dodged a blow that could have done (\d+)/))) { if (R.dodges.length < 100) R.dodges.push(+x[1]); inc(N.finds, "dodge"); }
+        else if ((x = l.match(/^You pay ([\d,]+) credits\. \(for (\d+) HP\)/))) { if (R.hosp.length < 8) R.hosp.push([num(x[1]), +x[2]]); }
+        else if (/^You have recieved a promotion/.test(l)) { N.promo.push(r.t.slice(11, 19) + " " + l); }
+        if (/^(You pay [\d,]+ credits\.$|You smile|You feel much|You have sold|You can't|You don't have enough|You have nothing)/.test(l) && N.shop.length < 24) N.shop.push(r.t.slice(11, 19) + " " + l);
+        if (!KNOWN.some((re) => re.test(l)) && (N.unknown[l.slice(0, 140)] || Object.keys(N.unknown).length < 12)) inc(N.unknown, l.slice(0, 140));
+      }
+      prev = box;
+    }
+    if (rows.length) state.lastId = Math.max(state.lastId || 0, rows[rows.length - 1].id);
+    if (cur) state.cur = cur;
+    return state;
+  }
+  // A short report: what the last request added, and the totals for the rank being played.
+  // Enemy lines read:  e<met> k<kills> x<exp range> c<credit range>
+  //   F[<armor> <enemy attacks>/<misses> <lowest>-<highest hit> p<power hits> f<hits while fleeing> | ...]   (what it did to you)
+  //   M[<weapon> <your hits> <lowest>-<highest> p<your power hits> | ...]                                    (what you did to it)
+  function tlCheckinReport(state, detail) {
+    const c = state.cur || {}, N = state.new || {}, R = (state.ranks || {})[c.rank];
+    // [how many, lowest, highest, strays]: a power hit whose **POWER HIT** label had scrolled out of the box is
+    // counted as a stray, not as the top of the range (a jump to at least 3x and +25 over the value below it)
+    const sum = (h) => {
+      const vals = Object.keys(h).map(Number).filter((d) => d > 0).sort((a, b) => a - b);
+      let cut = vals.length;
+      for (let i = 1; i < vals.length; i++) if (vals[i] >= vals[i - 1] * 3 && vals[i] >= vals[i - 1] + 25) { cut = i; break; }
+      let n = h[0] || 0, stray = 0;
+      vals.forEach((d, i) => { if (i < cut) n += h[d]; else stray += h[d]; });
+      return [n, vals.length ? vals[0] : null, vals.length ? vals[cut - 1] : null, stray];
+    };
+    const short = (s) => String(s).replace(/^Level /, "L");
+    const out = { lastId: state.lastId,
+      cur: [c.rank, c.weapon, c.armor, `hp${c.hp}/${c.maxHp}`, `cr${c.credits}`, `bank${c.bank}`, `exp${c.exp}/${c.expNext}`].join("|"),
+      new: { t: (N.firstT || "").slice(11, 19) + "-" + (N.lastT || "").slice(11, 19), pages: N.pages, searches: N.searches, kills: N.kills,
+        captcha: N.captcha, bot: N.bot, you: N.you, finds: N.finds, money: N.money } };
+    for (const k of ["deaths", "shop", "promo"]) if (N[k] && N[k].length) out.new[k] = N[k];
+    if (N.unknown && Object.keys(N.unknown).length) out.new.unknown = N.unknown;
+    if (N.clicks && Object.keys(N.clicks).length) out.new.clicks = N.clicks;
+    if (R) {
+      const en = {};
+      const names = new Set(Object.keys(R.enc));
+      for (const A of Object.values(R.foe)) for (const n of Object.keys(A)) names.add(n);
+      for (const name of names) {
+        const F = [], M = [];
+        for (const [armor, A] of Object.entries(R.foe)) { const f = A[name]; if (!f) continue; const [, lo, hi, stray] = sum(f.h); F.push(`${armor.slice(0, 7)} ${f.att}/${f.miss} ${lo == null ? "" : lo + "-" + hi} p${f.pw.length + stray} f${f.fl}`); }
+        for (const [w, W] of Object.entries(R.mine)) { const mm = W[name]; if (!mm) continue; const [n, lo, hi, stray] = sum(mm.h); M.push(`${w.slice(0, 7)} ${n} ${lo == null ? "" : lo + "-" + hi} p${mm.pw.length + stray}`); }
+        const ex = R.exp[name], cr = R.cr[name];
+        en[short(name)] = `e${R.enc[name] || 0} k${R.kills[name] || 0}` + (ex ? ` x${ex[0]}-${ex[1]} c${cr[0]}-${cr[1]}` : "") + ` F[${F.join(" | ")}] M[${M.join(" | ")}]`;
+      }
+      const g = (b) => (R.gaps[b] ? `${R.gaps[b].att}/${R.gaps[b].landed}/${R.gaps[b].pw}` : "0/0/0");
+      out.rank = { name: c.rank, since: (R.firstT || "").slice(0, 16), searches: R.searches, types: Object.keys(R.enc).length, maxHp: R.maxHp, expNext: R.expNext,
+        deaths: R.deaths.length, powerDeaths: R.deaths.filter((d) => d.power).length,
+        finds: `visa${R.finds.visa.join("/")} amex${R.finds.amex} sign${R.finds.sign} cave${R.finds.cave} dodge${R.dodges.length}`,
+        gaps: `under1s ${g("a")} 1to1.8s ${g("b")} slower ${g("c")} (attacks/landed/power)`, enemies: en };
+      if (detail) {
+        const dn = Object.keys(R.enc).find((n) => n === detail || short(n) === detail) || detail;
+        out.detail = { enemy: dn, card: R.cards[dn] || null, foe: {}, mine: {} };
+        for (const [armor, A] of Object.entries(R.foe)) if (A[dn]) out.detail.foe[armor] = A[dn];
+        for (const [w, W] of Object.entries(R.mine)) if (W[dn]) out.detail.mine[w] = W[dn];
+      }
+    }
+    return out;
+  }
+
+  const CHECKIN_REQ_KEY = "tl-checkin-request", CHECKIN_STATE_KEY = "tl-checkin-state", CHECKIN_REPORT_KEY = "tl-checkin-report";
+  let checkinBusy = false;
+  async function handleCheckinRequest() {
+    const q = readJson(CHECKIN_REQ_KEY, null);
+    if (checkinBusy || !q || !q.id || q.id === localStorage.getItem(CHECKIN_REQ_KEY + "-done")) return;
+    checkinBusy = true;
+    localStorage.setItem(CHECKIN_REQ_KEY + "-done", q.id);
+    try {
+      let state = q.reset ? null : readJson(CHECKIN_STATE_KEY, null);
+      if (!state || typeof state.lastId !== "number") state = { lastId: Number(q.since) || 0, ranks: {} };
+      state.new = {};
+      for (let batch = 0; batch < 80; batch++) {
+        const rows = await recordsAfter(Math.max(0, state.lastId - 40), 1540);
+        if (!rows.some((r) => r.id > state.lastId)) break;
+        tlCheckinCore(state, rows);
+      }
+      const report = tlCheckinReport(state, q.detail || null);
+      writeJson(CHECKIN_STATE_KEY, state);
+      writeJson(CHECKIN_REPORT_KEY, { id: q.id, ok: true, v: VERSION, t: new Date().toISOString(), report });
+    } catch (e) {
+      writeJson(CHECKIN_REPORT_KEY, { id: q.id, ok: false, v: VERSION, error: String((e && e.message) || e) });
+    }
+    checkinBusy = false;
+  }
+  // "Start when a newer copy of the bot first sees this": tl-bot-autostart {"id": "any-new-id", "until": <ms time>}.
+  // For a bot that stopped on a page an older copy can't leave: after the next page load it carries on by itself.
+  function handleAutostart() {
+    const a = readJson("tl-bot-autostart", null);
+    if (!a || !a.id || a.id === localStorage.getItem("tl-bot-autostart-done")) return;
+    localStorage.setItem("tl-bot-autostart-done", a.id);
+    if (a.until && Date.now() > a.until) return;
+    if (!botState().running) {
+      patchBot({ running: true, repeats: 0, hist: [], lastSig: null, status: "Started (autostart)", deathLog: [] });
+      refreshBadge();
+    }
   }
 
   // ---------- the loop (runs once, in the top window) ----------
@@ -1268,7 +1564,11 @@
     const actions = (s.actions || 0) + 1;
     if (actions > BOT.maxActions) { stopBot(`reached ${BOT.maxActions} actions`); return 0; }
 
-    const sig = hashString(normalise(text)) + "|" + d.label;
+    // In a fight the page looks the same every round once the numbers are blanked (above all when the
+    // enemy can't hurt you and "misses" every time), so the enemy's HP and yours are part of the
+    // fingerprint: a fight that is getting somewhere never counts as going round in circles.
+    const foeHp = readEnemyHp(text);
+    const sig = hashString(normalise(text)) + "|" + d.label + (foeHp != null ? "|" + foeHp + "|" + hpStr : "");
     const repeats = s.lastSig === sig ? (s.repeats || 0) + 1 : 1;
     if (repeats >= BOT.maxRepeats) { stopBot(`stuck clicking ${d.label} on the same page`); return 0; }
     // also catch going round in a circle (A, B, A, B...)
@@ -1305,7 +1605,8 @@
   }
   async function botLoop() {
     for (;;) {
-      if (!isGameTab()) { await sleep(1000); continue; }
+      if (!isGameTab()) { try { await handleCheckinRequest(); } catch (e) {} await sleep(1000); continue; }
+      try { handleAutostart(); } catch (e) {}
       try { handleCommand(); } catch (e) {}
       if (Date.now() - lastStatusAt > 5000) { try { writeStatus(); } catch (e) {} }
       const s = botState();
@@ -1352,7 +1653,7 @@
     if (s.running) { patchBot({ running: false, status: "Stopped by you" }); }
     else {
       try { if (window.Notification && Notification.permission === "default") Notification.requestPermission(); } catch (e) {}
-      patchBot({ running: true, repeats: 0, status: "Starting", deathLog: [] });
+      patchBot({ running: true, repeats: 0, hist: [], lastSig: null, status: "Starting", deathLog: [] });
     }
     clearTitleAlert();
     refreshBadge();

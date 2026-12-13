@@ -12,10 +12,11 @@ rm -rf clone && mkdir -p clone bot tools/checkin logs/checkins && cp -r "$CLONE"
 cp "$BOT" bot/terran-legacy-bot.js
 cp $O/bot/tampermonkey-loader.user.js bot/
 cp $O/tools/tl_analyze.py $O/tools/captcha-rebuild.py $O/tools/captcha-letters.json tools/
-cp /home/claude/work/remote/{digest_core.js,make_digest_js.py,power_survey.js,power_context.js,publish.sh} tools/checkin/
+cp /home/claude/work/remote/{digest_core.js,make_digest_js.py,power_survey.js,power_context.js,rng_rounds.js,checkin_core.js,RUNBOOK.md,publish.sh} tools/checkin/
 cp $O/checkins/* logs/checkins/
 # nothing personal goes public: Windows user name, game user name, passwords
 sed -i 's#C:/Users/[^/]*/Documents#C:/Users/YOU/Documents#' bot/tampermonkey-loader.user.js
+grep -rIl -i 'users[/\\]seb' . --exclude-dir=.git --exclude=publish.sh | xargs -r sed -i 's#\([Uu]sers[/\\]\)seb#\1YOU#g'
 grep -rIl -i 'marine\|MARINE' . --exclude-dir=.git | xargs -r sed -i 's/marine/marine/gI; s/MARINE/MARINE/gI'
 if grep -rIn -i 'users[/\\]\+seb\|name="PASS" value="[^"x\[]' . --exclude-dir=.git --exclude=publish.sh | head -3 | grep .; then echo "STOP: personal detail found"; exit 1; fi
 git add -A
