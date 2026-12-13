@@ -1,4 +1,4 @@
-TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.19, ZERO NODE)
+TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.20, ZERO NODE)
 ==========================================================================
 
 HOW TO RUN
@@ -7,6 +7,20 @@ Extract this ZIP and double-click `index.html` in any browser.
 No Node, Python, or web server required!
 Default account: User ID `marine` (blank password), or click "Create a new character".
 Any v1 or v2 localStorage saves are migrated automatically.
+
+WHAT'S NEW IN v3.20 (Specialist finished: 1,320 more searches, and about 670 enemy hits taken in Firebat armor)
+-------------------------------------------------
+- Every Specialist enemy's damage range is now measured with nothing hidden by armor:
+  Rogue Wraith Fighter 20-39 (was 18-39), Wounded Dragoon 20-39 (was 21-39). The other seven were right:
+  Mutalisk L1 17-26, Mutalisk L2 35-44, Overlord L2 22-41, Hydralisk L3 24-37, Zealot L2 26-33,
+  Dragoon 25-44, Guardian 35-44.
+- Armor measured directly with the Hellfire (no halving): Mutalisk 7, Overlord 6, Rogue Wraith Fighter 4,
+  Guardian 11. All matched.
+- An air weapon on a shielded ground enemy (two halvings): the "first halving rounds up" rule of v3.17 is
+  now applied to Zealots only. Hellfire on Dragoons gave 8-11 in 34 hits and never 12, which fits plain
+  rounding down.
+- Open question, not changed here: enemy power hits ran at about 2.4% of hits that got through on this day
+  (18 of 736), against 1.1% on earlier days. The clone keeps 0.9%.
 
 WHAT'S NEW IN v3.19
 -------------------------------------------------

@@ -131,3 +131,12 @@ start that rank's checklist from zero.
 - Dying costs 5 minutes of stasis and half the credits on hand. The bank is safe.
 - The game tab's page only changes when the bot (or the owner) clicks. A bot that refuses to click cannot be
   unstuck from Claude's tab unless its code on that page handles the start command.
+
+## Status log
+
+- 2026-12-13 16:38 local: Phase 1 done. All nine Specialist enemies met their quotas (Firebat hits: Mutalisk L1 220,
+  Overlord 72, Rogue Wraith 70, Hydralisk 69, Dragoon 67, Wounded Dragoon 58, Guardian 43, Zealot 38, Mutalisk L2 35).
+  Clone v3.20 published. Plan moved to step 2 (Phase 2), speed normal.
+  Specialist checklist: 1 yes (2,196 searches with yesterday's, 9 types), 2 yes, 3 yes, 4 yes, 6 yes;
+  5 pending: Seige Tank Armor back on and no deaths in it. Promote (Phase 3) once Phase 2 is done and the bot has
+  run at least 150 searches in the Seige Tank Armor without dying.

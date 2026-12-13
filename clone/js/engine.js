@@ -935,12 +935,20 @@
     // VERIFIED: a ground-only weapon against an air enemy (Perdition Flamethrowers vs Overlords
     // and Mutalisks), or an air-only one against a ground enemy (Hellfire vs Broodlings and
     // Hydralisks), subtracts the armor first, then halves, rounded down - the same as a shield.
-    // MEASURED (151 Hellfire hits on Level 1 Zealots: 9 x7, 10 x52, 11 x37, 12 x41, 13 x14): when both
-    // halvings apply, flooring twice predicts 9 twice as often as 13; the data shows the reverse, which
-    // fits the first halving rounding .5 up. One halving alone floors (Vulcan vs Mutalisks: 17-21, never 22).
+    // MEASURED, both halvings at once (Hellfire on shielded ground enemies):
+    // - Zealots ("Shield"): 151 hits on Level 1 gave 9 x7, 10 x52, 11 x37, 12 x41, 13 x14, and 18 on Level 2
+    //   gave 10-13 with no 9. Flooring twice predicts the lowest value twice as often as the highest; the
+    //   data shows the reverse, which fits one halving rounding .5 up.
+    // - Dragoons ("Shield Battery"): 34 hits gave 8 x10, 9 x11, 10 x5, 11 x8 and never 12. That fits flooring
+    //   twice; the rounding rule would give a 12 once in 15 hits and fewer 8s.
+    // So the rounding is applied for Zealots only. Why the two differ is not known (the two shields may be
+    // coded separately). One halving alone floors (Vulcan vs Mutalisks: 17-21, never 22), and the armor of
+    // air enemies measured through that halving matches Hellfire's direct hits.
     const wrongTarget = (weapon.targetType === "ground" && enemy.unitType === "Air") ||
       (weapon.targetType === "air" && enemy.unitType === "Ground");
-    if (wrongTarget && enemy.hasEnergyShield && dmg > 0) dmg = Math.floor(Math.round(dmg / 2) / 2);
+    if (wrongTarget && enemy.hasEnergyShield && dmg > 0) {
+      dmg = enemy.armorName === "Shield" ? Math.floor(Math.round(dmg / 2) / 2) : Math.floor(Math.floor(dmg / 2) / 2);
+    }
     else if (wrongTarget && dmg > 0) dmg = Math.floor(dmg / 2);
     else if (enemy.hasEnergyShield && dmg > 0) dmg = Math.floor(dmg / 2); // VERIFIED vs Zealots
     // GUESS (never measured): a Psi Enhancer's "1/4 vs Energy Shields" is one more halving on top of

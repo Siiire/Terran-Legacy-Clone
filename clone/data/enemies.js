@@ -241,21 +241,21 @@ window.TL_DATA.enemySpecies = {
   "Zergling":           { id: "zergling",     unitType: "Ground", weapon: "Claw",            armorName: "Hide",           baseHp: 15,   armor: 2, damageByLevel: { 1: [3, 5] /*~*/, 2: [7, 9], 3: [12, 14] } },
   "Drone":              { id: "drone",        unitType: "Ground", weapon: "Acid Spit",       armorName: "Hide",           baseHp: 12.5, armor: 1, damageByLevel: { 1: [1, 3] /*~ never got through armor 3*/ } },
   "Pair of Broodlings": { id: "broodling",    unitType: "Ground", weapon: "Incisors",        armorName: "Carapace",       baseHp: 17.5, armor: 2, damageByLevel: { 1: [2, 4], 2: [4, 7], 3: [8, 11], 4: [10, 13] } },
-  "Hydralisk":          { id: "hydralisk",    unitType: "Ground", weapon: "Toxic Spike",     armorName: "Carapace",       baseHp: 25,   armor: 3, damageByLevel: { 1: [2, 14] /*~*/, 2: [11, 24], 3: [24, 37] /*24 seen in Firebat, 37 from a 722 power hit*/ } },
+  "Hydralisk":          { id: "hydralisk",    unitType: "Ground", weapon: "Toxic Spike",     armorName: "Carapace",       baseHp: 25,   armor: 3, damageByLevel: { 1: [2, 14] /*~*/, 2: [11, 24], 3: [24, 37] /*VERIFIED: 69 hits through Firebat, 24-37*/ } },
   "Rogue Marine":       { id: "rogue_marine", unitType: "Ground", weapon: "Standard Weapon", armorName: "Standard Armor", baseHp: 50,   armor: 4, damageByLevel: { 1: [1, 9] /*~*/, 2: [7, 16] } },
-  "Overlord":           { id: "overlord",     unitType: "Air",    weapon: "Psychic Attack",  armorName: "Hide",           baseHp: 50,   armor: 6, damageByLevel: { 1: [5, 24], 2: [22, 41] /*~ top 42 VERIFIED*/ } },
+  "Overlord":           { id: "overlord",     unitType: "Air",    weapon: "Psychic Attack",  armorName: "Hide",           baseHp: 50,   armor: 6, damageByLevel: { 1: [5, 24], 2: [22, 41] /*VERIFIED: 72 hits through Firebat*/ } },
   // First met at Private First Class (Dec 2026). Mutalisk: armor 7 (Laser Pistol 18-22 did 11-15).
-  "Mutalisk":           { id: "mutalisk",     unitType: "Air",    weapon: "Glave Wurm",      armorName: "Carapace",       baseHp: 75,   armor: 7, damageByLevel: { 1: [17, 26] /*~*/, 2: [35, 44] /*~*/ } },
+  "Mutalisk":           { id: "mutalisk",     unitType: "Air",    weapon: "Glave Wurm",      armorName: "Carapace",       baseHp: 75,   armor: 7 /*VERIFIED directly: Hellfire 46-60 did 39-53*/, damageByLevel: { 1: [17, 26] /*VERIFIED: 220 hits*/, 2: [35, 44] /*VERIFIED: 35 hits through Firebat, plus Goliath*/ } },
   // Zealot: its Shield works like your Energy Shield - armor 8, then half of the rest
   // (Laser Pistol 18-22 did 5-7). Level 1 rolls up to 19 (a power hit of 60 = 3 x 20).
-  "Zealot":             { id: "zealot",       unitType: "Ground", weapon: "Psionic Blades",  armorName: "Shield",         baseHp: 30,   armor: 8, hasEnergyShield: true, damageByLevel: { 1: [11, 19] /*~*/, 2: [26, 33] /*seen 26-33 in 18 hits through Firebat*/ } },
+  "Zealot":             { id: "zealot",       unitType: "Ground", weapon: "Psionic Blades",  armorName: "Shield",         baseHp: 30,   armor: 8, hasEnergyShield: true, damageByLevel: { 1: [11, 19] /*~*/, 2: [26, 33] /*VERIFIED: 38 hits through Firebat; a 646 power hit = 19 x 34*/ } },
   // First met at Specialist (Dec 2026, 814 fights in Goliath Mech Armor, so the low ends are
   // estimates (~): armor 35 blocked those rolls). Armor from Vulcan Cannon hits (41-50 a shot).
   // Dragoons' Shield Battery works like a shield: armor, then half of the rest.
-  "Dragoon":            { id: "dragoon",      unitType: "Ground", weapon: "Antimatter Cannon", armorName: "Shield Battery", baseHp: 175, armor: 13, hasEnergyShield: true, damageByLevel: { 1: [25, 44] /*~ top 45 VERIFIED*/ } },
-  "Wounded Dragoon":    { id: "wounded_dragoon", unitType: "Ground", weapon: "Antimatter Cannon", armorName: "Shield Battery", baseHp: 87.5, armor: 11, hasEnergyShield: true, damageByLevel: { 1: [21, 39] /*21 seen through Firebat*/ } },
-  "Guardian":           { id: "guardian",     unitType: "Air",    weapon: "Bio Toxins",      armorName: "Carapace",       baseHp: 100,  armor: 11 /*~ 10-12*/, damageByLevel: { 1: [35, 44] /*~*/ } },
-  "Rogue Wraith Fighter": { id: "rogue_wraith", unitType: "Air",  weapon: "Ground Blast Laser", armorName: "Cloaking",     baseHp: 100,  armor: 4, damageByLevel: { 1: [18, 39] /*~ top 40 VERIFIED*/ } }
+  "Dragoon":            { id: "dragoon",      unitType: "Ground", weapon: "Antimatter Cannon", armorName: "Shield Battery", baseHp: 175, armor: 13, hasEnergyShield: true, damageByLevel: { 1: [25, 44] /*VERIFIED: 25-43 in 67 hits through Firebat, 44 through Goliath, power hits x45*/ } },
+  "Wounded Dragoon":    { id: "wounded_dragoon", unitType: "Ground", weapon: "Antimatter Cannon", armorName: "Shield Battery", baseHp: 87.5, armor: 11, hasEnergyShield: true, damageByLevel: { 1: [20, 39] /*VERIFIED: 58 hits through Firebat, 20-39*/ } },
+  "Guardian":           { id: "guardian",     unitType: "Air",    weapon: "Bio Toxins",      armorName: "Carapace",       baseHp: 100,  armor: 11 /*VERIFIED directly: Hellfire 46-60 did 35-49*/, damageByLevel: { 1: [35, 44] /*VERIFIED: 43 hits through Firebat*/ } },
+  "Rogue Wraith Fighter": { id: "rogue_wraith", unitType: "Air",  weapon: "Ground Blast Laser", armorName: "Cloaking",     baseHp: 100,  armor: 4 /*VERIFIED directly: Hellfire did 42-56*/, damageByLevel: { 1: [20, 39] /*VERIFIED: 70 hits through Firebat, 20-39 (was 18-39)*/ } }
 };
 
 // Which enemies you meet at each rank. weight = times met in the logs.
