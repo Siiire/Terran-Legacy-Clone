@@ -1,6 +1,6 @@
 // Terran Legacy — Rank Progression Ladder
 // Anchored to verified live screenshots & forum HUD dumps (Specialist, Staff Sgt, Master Sgt,
-// Warrant Officer, Commander, Captain, Major, General, Diety, SCF).
+// Warrant Officer, Commander, Captain, Major, General, Deity, SCF).
 // Intermediate ranks are smoothly interpolated and fully editable here.
 // Post-SCF overflow bug is PATCHED: SCF is max rank with safe 64-bit numbers.
 window.TL_DATA = window.TL_DATA || {};
@@ -20,9 +20,10 @@ window.TL_DATA.ranks = [
   { name: "Corporal",            maxHpCap: 275,      expNext: 99036,        enemyTier: 4,  creditBase: 335,   creditSpread: 40 /*~*/, verified: true  },
   // VERIFIED live 2026-12-14: "You are now a Sergeant". One Buy Life click paid 1,624 credits for +203 HP (8 a point)
   // and left "You can still buy 37 more HP for more 296 credits": cap 515. 234,339 experience to the next rank.
-  // The hospital charged 3 a point. First kills paid 508-543 credits (creditBase/Spread from three kills only).
-  { name: "Sergeant",            maxHpCap: 515,      expNext: 234339,       enemyTier: 5,  creditBase: 505,   creditSpread: 45 /*~*/, verified: true },
-  // VERIFIED: Staff Sergeant = 1000 HP
+  // The hospital charged 3 a point. 487 kills paid 495-566 credits (the enemy list in enemies.js has each kind's own range).
+  { name: "Sergeant",            maxHpCap: 515,      expNext: 234339,       enemyTier: 5,  creditBase: 530,   creditSpread: 70, verified: true },
+  // VERIFIED (old forum note): Staff Sergeant = 1000 HP. Buyable HP doubled three ranks running (+60, +120, +240),
+  // which would give +480 = 995 here: check when the rank is reached.
   { name: "Staff Sergeant",      maxHpCap: 1000,     expNext: 1200000,      enemyTier: 6,  creditBase: 680,   creditSpread: 280, verified: true  },
   // VERIFIED: Master Sergeant = 2000 HP
   { name: "Master Sergeant",     maxHpCap: 2000,     expNext: 4500000,      enemyTier: 7,  creditBase: 1050,  creditSpread: 400, verified: true  },
@@ -46,8 +47,9 @@ window.TL_DATA.ranks = [
   { name: "Prince",              maxHpCap: 2750000,  expNext: 130000000000, enemyTier: 20, creditBase: 16600, creditSpread: 2200, verified: false },
   { name: "Emperor",             maxHpCap: 3600000,  expNext: 280000000000, enemyTier: 21, creditBase: 17400, creditSpread: 2200, verified: false },
   { name: "Lesser Deity",        maxHpCap: 4450000,  expNext: 510000000000, enemyTier: 22, creditBase: 18100, creditSpread: 2200, verified: false },
-  // VERIFIED: Diety = 5264325 HP, expNext 789435287654 (~18-19k credits/kill)
-  { name: "Diety",               maxHpCap: 5264325,  expNext: 789435287654, enemyTier: 23, creditBase: 18500, creditSpread: 1600, verified: true },
+  // Spelled "Deity" on the live Top Marines board (2026-12-14); older notes had "Diety". VERIFIED: 5264325 HP, expNext 789435287654 (~18-19k credits/kill)
+  { name: "Deity",               maxHpCap: 5264325,  expNext: 789435287654, enemyTier: 23, creditBase: 18500, creditSpread: 1600, verified: true },
   // VERIFIED: SCF (~20-21k credits/kill; patched so promotion stops cleanly at SCF with no negative overflow)
-  { name: "SCF",                 maxHpCap: 10528650, expNext: 0,            enemyTier: 24, creditBase: 20500, creditSpread: 1200, verified: true }
+  // The live Top Marines board writes the title out: "Supreme Cosmic Force <name>" (2026-12-14).
+  { name: "Supreme Cosmic Force", maxHpCap: 10528650, expNext: 0,            enemyTier: 24, creditBase: 20500, creditSpread: 1200, verified: true }
 ];

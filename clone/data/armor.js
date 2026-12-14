@@ -106,7 +106,8 @@ window.TL_DATA.armors = [
   },
 
   // === FORBIDDEN ARMOR LOCKER ===
-  // Reached through the Dark Corner, or a cave found while searching the Wastelands (VERIFIED at Recruit).
+  // Reached through a cave found while searching the Wastelands (VERIFIED at Recruit). Not through the Dark Corner:
+  // that turned out to be a bounty service (VERIFIED at Sergeant).
   // Names, prices, armor values, order and descriptions VERIFIED from the live locker page (Dec 2026).
   // halvesDamage is only confirmed for the Energy Shields (their description says so) and GMS V2 (forum testing).
   {

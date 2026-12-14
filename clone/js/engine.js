@@ -624,13 +624,15 @@
     state.showBankHistory = false;
 
     if (loc === "mp_arena") {
-      if (state.rankIndex < 11) {
+      if (state.rankIndex < (CFG.mpArenaUnlockRankIndex != null ? CFG.mpArenaUnlockRankIndex : 5)) {
         log('The guard looks at your rank and laughs "I can\'t let you in unless you\'re a commander or better". You walk back to the colony.', "white");
+        state.location = "base";
+        log("You are in the colony.", "white");
       } else {
-        log("The MP Arena stands empty. (Single-player offline mode)", "white");
+        // VERIFIED live at Sergeant (2026-12-14): whatever the guard says about commanders, a Sergeant gets in.
+        state.location = "mp_arena";
+        log("You look into the Multi-Player Arena.", "white");
       }
-      state.location = "base";
-      log("You are in the colony.", "white");
       saveAccounts();
       render();
       return;
@@ -642,8 +644,11 @@
         state.location = "base";
         log("You are in the colony.", "white");
       } else {
-        state.location = "forbidden";
-        log("You slip into a dark corner and discover the Forbidden Armor Locker.", "white");
+        // VERIFIED live at Sergeant (2026-12-14): the Dark Corner is a bounty service, not a way into the
+        // Forbidden Armor Locker (that is only reached through the cave in the Wastelands).
+        state.location = "dark_corner";
+        log("A shady looking gentleman walks up to you...", "white");
+        log("Man: I specialize in having people.. removed. Would you be interested in... my services?", "white");
       }
       saveAccounts();
       render();
@@ -1299,16 +1304,26 @@
       render();
       return;
     }
-    const cost = remainingHp * ((CFG.buyLifeCostBase || 3) + state.rankIndex); // VERIFIED at Recruit and Specialist
+    const perHp = (CFG.buyLifeCostBase || 3) + state.rankIndex; // VERIFIED at every rank up to Sergeant (8 a point)
+    // HYPOTHESIS (fits all six recorded purchases, but only one of them was cut short): one click buys at most
+    // 80% of the HP you have at that moment. At Sergeant the click bought 203 of 240 with 254 HP and 5,000
+    // credits on hand (254 x 0.8 = 203.2); the other five had enough HP for the whole amount
+    // (e.g. Specialist: 76 HP, bought all 60). A second click then bought the remaining 37.
+    const buyHp = Math.min(remainingHp, Math.floor(state.hp * 0.8));
+    const cost = buyHp * perHp;
     if (state.credits < cost) {
-      log(`You don't have enough credits (${cost}).You can still buy ${remainingHp} more HP for more ${cost} credits`, "white");
+      // Not recorded live: what the original does when you cannot afford the click.
+      log(`You don't have enough credits (${cost}).You can still buy ${remainingHp} more HP for more ${remainingHp * perHp} credits`, "white");
       saveAccounts();
       render();
       return;
     }
     state.credits -= cost;
-    state.maxHp += remainingHp; // VERIFIED: raises max HP only, does not heal you
+    state.maxHp += buyHp; // VERIFIED: raises max HP only, does not heal you
     log(`You pay ${cost} credits.`, "white");
+    const left = remainingHp - buyHp;
+    // VERIFIED wording, seen after the partial purchase at Sergeant
+    if (left > 0) log(`You can still buy ${left} more HP for more ${left * perHp} credits`, "white");
     saveAccounts();
     render();
   }
@@ -1866,6 +1881,8 @@
       training: "TRAINING CENTER",
       bank: "FIRST FEDERAL BANK",
       barracks: "BARRACKS",
+      dark_corner: "A DARK CORNER", // VERIFIED
+      mp_arena: "MULTI-PLAYER ARENA", // VERIFIED
       casino: "VESPENE NUGGET"
     };
     titleEl.textContent = titles[loc] || "MAIN BASE";
@@ -1911,6 +1928,12 @@
       forbidden: [
         { label: "SELL", action: () => sellEquipped("armor") },
         { label: "BASE", action: () => go("base") }
+      ],
+      dark_corner: [
+        { label: "BASE", action: () => go("base") } // VERIFIED: the only button
+      ],
+      mp_arena: [
+        { label: "BASE", action: () => go("base") } // VERIFIED: the only button
       ],
       training: [
         { label: "BUY LIFE", action: trainingBuyLife },
@@ -2233,6 +2256,70 @@
         grid.appendChild(tbl);
       }
       host.appendChild(grid);
+    }
+
+    if (state.location === "mp_arena") {
+      // VERIFIED layout at Sergeant: "Select a user to attack", a list that said "No one is here",
+      // and two buttons. What the buttons answer was not tried.
+      const mp = document.createElement("div");
+      mp.className = "tl-bank-panel";
+      mp.innerHTML = `
+        <div class="tl-bank-row">
+          <label for="tl-mp-target">Select a user to attack</label>
+          <select id="tl-mp-target" class="tl-input"><option value="">No one is here</option></select>
+        </div>
+        <div class="tl-bank-buttons">
+          <button type="button" class="tl-btn" id="tl-mp-attack">Attack!</button>
+          <button type="button" class="tl-btn" id="tl-mp-wait">Wait for a challenge</button>
+        </div>
+      `;
+      host.appendChild(mp);
+      const offline = () => {
+        if (recordTurn()) return;
+        log("No one is here. (Single-player offline mode)", "white");
+        saveAccounts();
+        render();
+      };
+      document.getElementById("tl-mp-attack").addEventListener("click", offline);
+      document.getElementById("tl-mp-wait").addEventListener("click", offline);
+    }
+
+    if (state.location === "dark_corner") {
+      // VERIFIED layout: two questions and a "Mark!" button under the status card.
+      const dc = document.createElement("div");
+      dc.className = "tl-bank-panel";
+      dc.innerHTML = `
+        <div class="tl-bank-row">
+          <label for="tl-bounty-name">On whose head is this bounty?</label>
+          <input id="tl-bounty-name" class="tl-input" type="text" style="width:165px">
+        </div>
+        <div class="tl-bank-row">
+          <label for="tl-bounty-amount">How much is this bounty worth?</label>
+          <input id="tl-bounty-amount" class="tl-input" type="text" style="width:165px">
+        </div>
+        <div class="tl-bank-buttons">
+          <button type="button" class="tl-btn" id="tl-bounty-mark">Mark!</button>
+        </div>
+      `;
+      host.appendChild(dc);
+      document.getElementById("tl-bounty-mark").addEventListener("click", () => {
+        // VERIFIED 2026-12-14 (all four answers seen live at Sergeant):
+        //  - price under 10,000: "Sir! My minimum.. price.. is 10,000 credits!" (nothing charged)
+        //  - target of too low a rank: "Sir, I have not the stomach for that! Mark somebody more experienced!  is only a
+        //    Specialist" (the original leaves the name out; nothing charged)
+        //  - a name that does not exist: the game frame is replaced by a bare page "Error: That username is not in our
+        //    database!" plus a "Time: ..." line; the Base button is dead after that and only the browser's Back helps
+        //  - accepted (10,000 on a real player): "Sir, I swear that <Name> will meet an untimely end!" and
+        //    "After my fee (5000), a bounty of 5000 has been placed on <Name> (<NAME>)"
+        // Offline there are no other players, so every name is unknown. The clone prints the error line in the
+        // message box instead of breaking the page.
+        const price = parseInt(String(document.getElementById("tl-bounty-amount").value).replace(/[^0-9]/g, ""), 10) || 0;
+        if (recordTurn()) return; // a click like any other: counts toward the bot-killer and is saved
+        if (price < 10000) log("Sir! My minimum.. price.. is 10,000 credits!", "white");
+        else log("Error: That username is not in our database!", "white");
+        saveAccounts();
+        render();
+      });
     }
 
     if (state.location === "bank") {

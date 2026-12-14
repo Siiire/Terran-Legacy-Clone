@@ -1,4 +1,4 @@
-TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.28, ZERO NODE)
+TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.31, ZERO NODE)
 ==========================================================================
 
 HOW TO RUN
@@ -7,6 +7,69 @@ Extract this ZIP and double-click `index.html` in any browser.
 No Node, Python, or web server required!
 Default account: User ID `marine` (blank password), or click "Create a new character".
 Any v1 or v2 localStorage saves are migrated automatically.
+
+WHAT'S NEW IN v3.31 (Sergeant's enemies after 1,041 searches)
+-------------------------------------------------
+- Sergeant's enemy list now rests on 975 fights instead of 505. Still the same eleven kinds; no twelfth appeared in
+  the second 500 searches. How often each is met: Level 3 Overlord 28%, Level 3 Mutalisk 11%, Level 5 Hydralisk 9%,
+  Level 2 Wounded Dragoon 9%, Level 2 Dragoon 9%, Level 2 Guardian 6%, Level 2 Rogue Wraith Fighter 6%,
+  Level 4 Hydralisk 6%, Level 3 Hydralisk 5%, Level 3 Wounded Dragoon 5%, Level 4 Mutalisk 5%.
+- Damage ranges unchanged, with about twice the hits behind them: Level 4 Mutalisk 65-74 (233 hits), Level 2 Rogue
+  Wraith Fighter 48-67 (324 hits), Level 5 Hydralisk tops out at 51 (41 hits of 1-6 through armor 45, 42 misses),
+  Level 2 Guardian 66-75 (31 hits).
+- Reward ranges widened slightly (experience up to 19,044 for a Level 2 Rogue Wraith Fighter).
+- Still estimates: the rewards of a Level 2 Guardian (met 62 times, never killed: the bot ran) and the low end of the
+  Level 5 Hydralisk's range.
+- 28 deaths in 1,041 searches at Sergeant, every one a power hit; none from ordinary damage.
+
+WHAT'S NEW IN v3.30 (Sergeant's enemies, first list)
+-------------------------------------------------
+- Sergeant now has its own enemy list (data/enemies.js, rankEnemyPools[5]) from the first 532 searches there:
+  eleven kinds. Level 3 Overlords are the most common by far (153 of 505 fights), then Level 3 Mutalisks,
+  Level 5 Hydralisks, Level 2 Dragoons, Level 2 Wounded Dragoons, Level 2 Guardians, Level 2 Rogue Wraith Fighters,
+  Level 4 and 3 Hydralisks, Level 3 Wounded Dragoons and Level 4 Mutalisks. Before this the clone made Sergeant's
+  enemies up from the generic table.
+- Four enemy levels seen for the first time, all measured through the Seige Tank Armor (45):
+    Level 5 Hydralisk  38-51 (it lands 1-6 and misses about half the time; the low end is an estimate).
+                       The clone's guess had been 32-45, which would never have got through.
+    Level 4 Mutalisk   65-74 (110 hits, 20-29)
+    Level 2 Guardian   66-75 (22 hits, 21-30; no kill yet, so its rewards are estimates)
+    Level 2 Rogue Wraith Fighter  48-67 (171 hits, 3-22)
+  The levels already known from Corporal hit exactly as before (Level 3 Overlord 43-62, Level 3 Mutalisk 58-67,
+  Level 2 Dragoon 56-75, Level 2 and 3 Wounded Dragoon 48-67 and 82-101).
+- Kills at Sergeant pay 495-566 credits and about 6,000-20,000 experience (Level 2 Dragoons the most, as at Corporal).
+- All 14 deaths at Sergeant so far were power hits. With 515 HP, one from a Level 3 Mutalisk (up to 22 x 68) or a
+  Level 3 Overlord (up to 17 x 63) is more than the whole bar, whatever armor is worn.
+
+WHAT'S NEW IN v3.29 (the Dark Corner and the MP Arena, seen for the first time)
+-------------------------------------------------
+- The Dark Corner is a bounty service, not a door to the Forbidden Armor Locker as the clone had assumed:
+  "A shady looking gentleman walks up to you... Man: I specialize in having people.. removed. Would you be
+  interested in... my services?", then "On whose head is this bounty?", "How much is this bounty worth?" and a
+  "Mark!" button. The page is titled A DARK CORNER and its only menu button is Base.
+- It opens at Sergeant (a Specialist gets "There is nothing here..."; Corporal was never tried). The locker is
+  now reached only through the cave in the Wastelands.
+- What "Mark!" answers, all seen live:
+    price under 10,000: "Sir! My minimum.. price.. is 10,000 credits!"
+    target of too low a rank: "Sir, I have not the stomach for that! Mark somebody more experienced!  is only a Specialist"
+    a name that does not exist: the game frame turns into a bare page, "Error: That username is not in our database!",
+      and the Base button stops working until you press the browser's Back
+    accepted (10,000 on a real player): "Sir, I swear that <Name> will meet an untimely end!" and
+      "After my fee (5000), a bounty of 5000 has been placed on <Name> (<NAME>)"
+  The first two charge nothing. Offline there are no other players, so the clone answers the minimum-price line or
+  the unknown-name error (in the message box; it does not break the page as the original does).
+  Not known: whether the 5,000 fee is fixed or half of the price, and what a bounty does afterwards.
+- The MP Arena lets a Sergeant in ("You look into the Multi-Player Arena."), although the guard tells lower ranks
+  "unless you're a commander or better". The clone had kept it shut until Commander. The page is titled
+  MULTI-PLAYER ARENA: "Select a user to attack", a list reading "No one is here", and the buttons "Attack!" and
+  "Wait for a challenge" (what they answer was not tried; offline the clone says no one is here).
+- Rank names as the live Top Marines board writes them: "Deity" (the clone had "Diety") and
+  "Supreme Cosmic Force" (the clone showed "SCF").
+- Buy Life can stop short: at Sergeant one click bought 203 of the 240 points (with 5,000 credits on hand, so
+  not for lack of money) and said "You can still buy 37 more HP for more 296 credits". 203 is 80% of the 254 HP
+  the marine had, and the other five recorded purchases fit "at most 80% of your current HP per click" too, so
+  the clone now does that. It is a hypothesis resting on one cut-short purchase.
+- Sergeant max HP 515 confirmed: after buying the last 37 points, Buy Life answers "You pay 0 credits."
 
 WHAT'S NEW IN v3.28 (first minutes at the sixth rank, Sergeant)
 -------------------------------------------------

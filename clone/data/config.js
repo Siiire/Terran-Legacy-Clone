@@ -47,10 +47,13 @@ window.TL_DATA.config = {
     halvesDamage: true
   },
 
-  // Dark Corner -> Forbidden Armor Locker unlock rank index (0-based into TL_DATA.ranks)
-  // 0=Recruit, 1=Private, 2=PFC, 3=Specialist, 4=Corporal
-  // VERIFIED: Specialist gets "There is nothing here..."
-  darkCornerUnlockRankIndex: 4,
+  // Dark Corner (a bounty service: "I specialize in having people.. removed") unlock rank index
+  // 0=Recruit, 1=Private, 2=PFC, 3=Specialist, 4=Corporal, 5=Sergeant
+  // VERIFIED: Specialist gets "There is nothing here..."; a Sergeant gets in (2026-12-14). Corporal was never tried.
+  darkCornerUnlockRankIndex: 5,
+  // MP Arena: the guard turns low ranks away ("unless you're a commander or better"), yet a Sergeant gets in
+  // (VERIFIED 2026-12-14: "You look into the Multi-Player Arena."). Corporal was never tried.
+  mpArenaUnlockRankIndex: 5,
 
   // Wastelands SEARCH & Combat probabilities
   // VERIFIED: Items and VISA cards are found via SEARCH in the Wastelands (not post-combat drops).

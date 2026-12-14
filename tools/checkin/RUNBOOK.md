@@ -290,3 +290,85 @@ too small (see the Status log). Whether that also explains the Overlord case is 
   Phase 4 at Sergeant: first goal 1,000 searches (enemy list, rewards, which enemies get through armor 45); rebuild
   the clone's Sergeant pool (rankEnemyPools[5], new) at about 300, 600 and 1,000 searches. Clone v3.28 built.
   No forced push for the promotion: the owner asked for pushes every four hours; it goes with the next one (about 13:00).
+- 2026-12-14 13:05 local: the OWNER is back at the PC. They bought the last 37 HP by hand (296 credits; a further click
+  answered "You pay 0 credits."): Sergeant max HP is 515, confirmed. They opened A Dark Corner (base menu, command
+  ASSASSIN) at Sergeant: a bounty service ("I specialize in having people.. removed"; "On whose head is this bounty?",
+  "How much is this bounty worth?", Mark!), not a door to the Forbidden Armor Locker. Clone v3.29 built with that
+  (unlock at Sergeant; Specialist gets "There is nothing here..."; Corporal never tried). The bot has never opened
+  A Dark Corner, MP Arena or Barracks at any rank; a once-per-rank look was offered to the owner (needs a bot change
+  and mock tests; never press Mark). The next Sergeant pool rebuild is v3.30 (from v3.29).
+- 2026-12-14 13:28 local: Tampermonkey's menu had frozen; the owner restarted Chrome about 13:15 and restarted the bot
+  at 13:25 (bot action counter back near 0; settings, plan and tallies intact; speed normal). **The recorder's saved
+  pages were deleted around then: the store restarts at id 53734 (13:25:37) with nothing older.** Whether an export
+  was made first is not known yet (asked). tl-checkin-state lastId 53669 is still valid (ids keep counting up).
+  NEVER scan the whole store again (it was read end to end several times at 13:04-13:09, right before the freeze).
+  Dark Corner, more answers recorded by the owner's tries: unknown name = bare error page "Error: That username is not
+  in our database!" (frame breaks, browser Back needed); accepted bounty of 10,000 on a real player: "After my fee
+  (5000), a bounty of 5000 has been placed on <Name> (<NAME>)". In clone v3.29. The owner spent 10,000 on that.
+- 2026-12-14 13:40 local: the owner DID export before clearing: `logs\terran-legacy-log-202612141824.jsonl`, 151 MB,
+  53,731 pages, 2026-12-13T16:06Z to 2026-12-14T18:24Z, every line parses (checked from a staged copy at
+  /mnt/user-data/uploads/Terran Legacy/logs/; check script /home/claude/work/remote/scripts/log_check.py). Raw data is safe.
+  From it: MP Arena opens for a Sergeant ("You look into the Multi-Player Arena."; "Select a user to attack", "No one is
+  here", Attack!, "Wait for a challenge"); Barracks = George's Bar with Flirt, News, Top Marines, Pager, Casino;
+  Top Marines lists 142 active marines; the Dark Corner error page for unknown names. Clone v3.29 covers the Dark
+  Corner and the MP Arena (both open at Sergeant in the clone; Corporal never tried).
+  CORRECTION: the card's "Exp. a/b" shows a as a plain number: 20,415,418, not 204,154.18. The bot has had far more
+  experience than every threshold so far; earlier notes that read it as "185,165 of 234,339" were wrong by 100x.
+  RULE: other players' names (leaderboard, bounty targets) never go into the clone, the notes or the RUNBOOK:
+  write <Name>. Raw logs stay unpublished as before.
+- 2026-12-14 13:41 local: owner: call the rank "Deity" until proven otherwise (done in clone v3.29, with "Supreme Cosmic
+  Force" for the top rank, both as the live Top Marines board writes them). Speed switched to FAST at 18:40Z at the
+  owner's suggestion (Sergeant, about 290 searches, no ordinary death so far): leave it fast.
+- 2026-12-14 13:55 local: Gemini review of v3.29 checked against the logs (script scripts/zealot_hits.py):
+  (1) Buy Life +203 of 240 was NOT for lack of cash (5,000 on hand). New hypothesis, in the clone: one click buys at
+  most floor(0.8 x current HP): 254 HP -> 203; fits all six recorded purchases, binding only once. TEST AT THE NEXT
+  PROMOTION: note HP before Buy Life and what one click buys. (2) Zealot armor 7 REFUTED: 382 Vulcan hits on Level 2
+  Zealots are 16:44 17:63 18:83 19:73 20:82 21:37 = armor 8 exactly; the Zealot-only rounding stays. (3) Mark!/MP Arena
+  buttons now call recordTurn + saveAccounts. (4) Staff Sergeant HP 995 vs 1000: comment only, check when there.
+  (5) Hydralisk L5 extrapolation (32-45) is already contradicted by Sergeant data (it gets through armor 45 with
+  1-5): fix with the Sergeant pool in v3.30.
+- 2026-12-14 15:00 local: **clone v3.30** built at 532 Sergeant searches: first rankEnemyPools[5] (11 kinds, weights =
+  times met), damageByLevel Hydralisk 5 [38,51] (~ low end), Mutalisk 4 [65,74], Guardian 2 [66,75] (~, no kill yet),
+  Rogue Wraith Fighter 2 [48,67]; Sergeant creditBase 530 / spread 70. In the owner's clone folder; not pushed yet.
+  Next clone build at 1,000 Sergeant searches (update weights and ranges, Guardian rewards if there is a kill).
+- 2026-12-14 15:05 local: **bot 3.14 = campaign mode for a new account** (owner, 13:53: "Write the script for a new
+  account ... hands off on my part (beside account creation)"; 14:02: also fists and no armor).
+  Source: `campaign.js` + `build_314.py` (patches 3.13) -> `/home/claude/out/terran-legacy-recorder-3.14.user.js`.
+  Delivered as `bot\terran-legacy-bot-campaign.js` + `bot\tampermonkey-loader-campaign.user.js` +
+  `bot\CAMPAIGN-SETUP.md`. **The main account stays on 3.13 (`bot\terran-legacy-bot.js`); do not replace it.**
+  Campaign mode is on only where localStorage `tl-campaign-on` = "1" (set by the campaign loader, second Chrome
+  profile). It locks to the first Recruit account it sees and stops on any other account. Per rank: tour of the base
+  pages (menu links only) -> earn a cushion -> measure in no armor (30 hits per kind) -> fists (40 hits, max 80
+  searches / 4 deaths) -> grind with the best affordable gear -> promote (hurt if possible) -> Buy Life, clicking again
+  while "You can still buy". Specialist is passed through; stops after the tour at Corporal. State: localStorage
+  `tl-campaign`; per-rank exports go to the owner's Downloads folder. Claude cannot check in on that profile (the
+  Chrome extension is in the main profile): the owner reports, or sends the exported logs.
+  Tests: `/home/claude/test/campaign_test.py` (full Recruit -> Corporal run on `campmock/server.py`, ~12 min),
+  `campaign_guard_test.py` (refuses a non-new account), plus the old tests on 3.14 (promo A/B/C, corpplan, sampleplan,
+  locker 0/1, plan311, misc313 data/circle/checkin: all as on 3.13).
+- 2026-12-14 15:55 local: owner (15:47): "whenever I am at the login page the bot seems to press backpage". Cause: the
+  login page is inside the Feature frame, so campaign mode autostarted there and used its Back fallback. Fixed in
+  3.14 (same version number, file replaced in the owner's bot folder): campaign mode does nothing on a page with a
+  password box, autostarts only when the card (or the stasis page) is on screen, and presses Back only after a card
+  has been seen in that tab. New test `/home/claude/test/campaign_login_test.py` (mock env LOGIN=1).
+- 2026-12-14 16:35 local: owner's screenshot of the SIGNUP page (for the clone; the recorder has the real HTML in the
+  campaign profile's log): logo, "Join The Fight..", "After you submit your application for the Marine Corps, you will
+  be able to login and play, using the username and password you give us.", "The ID and Password are NOT case
+  sensitive. That means FIBERnet is the same as fiberNET.", fields Your Name / Your Email Address / Character Name /
+  Desired ID / Password, buttons Check ID, Join Now, Reset Form, Cancel, "Only click once, as it can take up to a
+  minute to process your submition." [sic], footer "Copyrighted 2000, Tom Brown". "Check ID" opens a small pop-up
+  window titled "ID Availability Checker" that says "<id> is available" with a Close button. The bot's badge shows in
+  that pop-up too (harmless: no game frame there, so the bot does nothing). The new account's name and ID are personal:
+  never write them in notes, the clone or the repository.
+- 2026-12-14 16:45 local: Sergeant at 1,041 searches (975 fights, 11 kinds, 28 deaths all power hits, no ordinary
+  death). **Clone v3.31** built (pool weights and ranges from 975 fights; in the owner's clone folder).
+  **Sergeant Phase 4a started at 21:45Z**: `tl-bot-settings.fightForData = true` (nothing else changed), same reasoning
+  as at Corporal: the bot ran from Level 2 Guardian (62 met, 0 kills), Level 2 Dragoon (85 met, 5 kills) and Level 3
+  Wounded Dragoon (49 met, 5 kills); it now stays until HP is in the danger zone. Expect about one more power-hit
+  death per half hour. Report those three at each check-in (kills, rewards, hits taken). Done when Guardian has 8+
+  kills and the other two 12+ each, or at 20:45 local (4 hours) with whatever there is; then set fightForData false.
+  If ordinary deaths trip the brake twice, switch it off at once.
+  Still open after that at Sergeant: the low rolls of Level 5 Hydralisk (half of its attacks miss in armor 45: a
+  weaker-armor pass like Corporal Phase 4b, Vulture suit, quota 35 hits; Level 3/4 Hydralisk are already measured at
+  Corporal and need nothing). Then Phase 3 (150+ searches in the Seige Tank Armor without an ordinary death, checklist
+  written out) before any promotion. Do NOT promote before all of that.

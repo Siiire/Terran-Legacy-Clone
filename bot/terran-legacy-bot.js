@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Terran Legacy Recorder + Autoplayer
 // @namespace    tl-clone-research
-// @version      3.13
+// @version      3.14
 // @description  Saves every Terran Legacy page you load and can play the Wastelands loop for you (search, fight, heal, repeat) so the log fills up on its own. Reads the bot-killer captcha once it has learned the letters from you.
 // @match        *://netnexus.com/*
 // @match        *://*.netnexus.com/*
@@ -128,7 +128,7 @@
   const SETTINGS_KEY = "tl-bot-settings", PLAN_KEY = "tl-bot-plan", PLAN_STATE_KEY = "tl-bot-plan-state";
   const STATUS_KEY = "tl-bot-status", COMMAND_KEY = "tl-bot-command", COMMAND_DONE_KEY = "tl-bot-command-done";
   const GEAR_NAMES_KEY = "tl-gear-names";
-  const VERSION = "3.13";
+  const VERSION = "3.14";
   const BOT_DEFAULTS = JSON.parse(JSON.stringify(Object.fromEntries(
     Object.entries(BOT).filter(([k, v]) => k !== "labels" && !(v instanceof RegExp)))));
   const readJson = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
@@ -150,7 +150,7 @@
       PERDITION: "Perdition Flamethrower", "2PERDITION": "Double Nozzle Flamethrower", BAZOOKA: "Bazooka Rocket Launcher",
       "45MMLASER": "45mm Laser Rifle", MISSILE: "Hellfire Missile Launcher", VULCAN: "Vulcan Cannon S-F2" },
     ARMOR: { STANDARD: "Standard Armor", ADVANCED: "Advanced Combat Armor", FIREBAT: "Firebat Battle Suit",
-      SHIELD01: "Level 1 Energy Shield", GOLIATH: "Goliath Mech Armor" },
+      SHIELD01: "Level 1 Energy Shield", VULTURE: "Vulture Combat Suit", GOLIATH: "Goliath Mech Armor" },
   };
   const EMPTY_SLOT = { WEAPON: "Fist", ARMOR: "No Armor" };
   const normName = (x) => String(x || "").toUpperCase().replace(/[^A-Z0-9]+/g, "");
@@ -186,6 +186,10 @@
     for (const slot of ["WEAPON", "ARMOR"]) {
       const want = step[slot.toLowerCase()];
       if (!want || !have[slot]) continue;
+      if (want === "NONE") {
+        if (have[slot] === EMPTY_SLOT[slot]) continue;
+        return { slot, value: "NONE", have: have[slot], empty: false, price: 0 };
+      }
       if (slot === "ARMOR") {
         // locker mode in this step: once the locker armor is on, the step's own armor has done its job
         const locker = step.settings && "lockerArmor" in step.settings ? step.settings.lockerArmor : readJson(SETTINGS_KEY, {}).lockerArmor;
@@ -658,7 +662,7 @@
     try { rootWin.document.title = rootWin.document.title.replace(/^⚠ /, ""); } catch (e) {}
   }
   function stopBot(reason) {
-    patchBot({ running: false, stepOnce: false, status: "Stopped: " + reason });
+    patchBot({ running: false, stepOnce: false, status: "Stopped: " + reason, campStoppedAt: Date.now() });
     alertUser("Bot stopped: " + reason);
   }
 
@@ -862,6 +866,8 @@
     let b;
     let P = planNow(s, text);
     let need = P && P.step ? P.need : null;
+    const campRankNow = campaignOn() ? readRank(text) : null;
+    const tourPending = !!campRankNow && campaignRank(campaignState(), campRankNow).tour < CAMPAIGN.tour.length;
     // Locker mode sold your armor but the purchase didn't go through: buy armor back at the armor shop
     const armorNow = gearParts(text).ARMOR;
     const lockerHere = findLockerForm(docs);
@@ -1057,12 +1063,16 @@
           buyLifePending: !!BOT.buyLifeAfterPromotion, promotedFrom: readRank(text) });
         return go(b, L.promote);
       }
-      if (s.buyLifePending) {
-        // one click, and only if the promotion went through (the rank on your card changed)
+      if (s.buyLifePending || s.campLife) {
+        // one click, and only if the promotion went through (the rank on your card changed).
+        // Campaign mode clicks again (up to five more times) while the newest line reads "You can still buy N more HP",
+        // and also comes here by itself when the rank's HP is not all bought yet (s.campLife).
         const life = btn("buyLife"), rankNow = readRank(text);
         const promoted = !!s.promotedFrom && !!rankNow && rankNow !== s.promotedFrom;
-        patchBot({ buyLifePending: false, promotedFrom: null });
-        if (life && promoted) return go(life, "Buy Life");
+        const n = s.buyLifeClicks || 0;
+        const again = campaignOn() && n > 0 && n < 6 && /^You can still buy [\d,]+ more HP/.test(lastBoxLine(text));
+        if (life && ((n === 0 && (promoted || s.campLife)) || again)) { patchBot({ buyLifeClicks: n + 1 }); return go(life, "Buy Life"); }
+        patchBot({ buyLifePending: false, promotedFrom: null, buyLifeClicks: 0, campLife: null, campLifeBank: false });
       }
       const base = btn("base");
       if (base) return go(base, L.base);
@@ -1071,7 +1081,7 @@
     // Wastelands
     if ((b = btn("search"))) {
       const bankTrip = BOT.bankKeep > 0 && BOT.bankTripAbove > 0 && credits !== null && credits > BOT.bankTripAbove && !bankFailed;
-      if ((needsHeal && !healBlocked) || s.promotePending || bankTrip || need) {
+      if ((needsHeal && !healBlocked) || s.promotePending || bankTrip || need || tourPending || s.campLife) {
         const base = btn("base");
         if (base) return go(base, L.base);
       }
@@ -1079,8 +1089,26 @@
     }
 
     // Main base
+    if (campaignOn()) {
+      // the tour of the base pages comes before everything else at base (and inside the Barracks)
+      const t = campaignTourClick(docs, text);
+      if (t) return go(t.el, t.label);
+    }
     if ((b = btn("wastelands"))) {
       const bankNow = readBank(text) || 0;
+      if (campaignState().finished && campaignFinished(text)) {
+        return { stop: "campaign finished: every rank up to this one is recorded. Export the log from the Tampermonkey menu.", now: true };
+      }
+      if (campaignOn() && s.campLife && !need && !s.promotePending) {
+        // the rank's HP is not all bought: fetch the money, then the training center
+        if (credits !== null && credits < s.campLife && bankNow > 0 && !s.campLifeBank) {
+          const bankBtn = btn("bank");
+          if (bankBtn) { patchBot({ withdrawFor: s.campLife, campLifeBank: true }); return go(bankBtn, "Buy Life: bank"); }
+        }
+        const t = btn("training");
+        if (t) return go(t, L.training);
+        patchBot({ campLife: null, campLifeBank: false });
+      }
       if (need) {
         const cash = credits || 0;
         if (cash < need.price) {
@@ -1199,7 +1227,7 @@
     // head back to base. Nothing else on the page is ever clicked.
     const home = btn("base");
     if (home) {
-      if (s.promotePending) patchBot({ promotePending: false, promoteTriedAt: Date.now() }); // no PROMOTION button here
+      if (s.promotePending && !shop) patchBot({ promotePending: false, promoteTriedAt: Date.now() }); // no PROMOTION button here
       return go(home, L.base, { unknown: true });
     }
 
@@ -1241,6 +1269,7 @@
       plan: P ? { id: P.plan.id, step: P.st.index, of: P.plan.steps.length, name: P.step ? P.step.name || null : "done",
         gearSince: P.st.gearSince, skipped: P.st.skipped || null } : null,
       settings: readJson(SETTINGS_KEY, {}),
+      campaign: campaignOn() ? { note: s.campNote || null, state: campaignState() } : null,
     });
     lastStatusAt = Date.now();
   }
@@ -1473,6 +1502,318 @@
     }
   }
 
+  // ---------- campaign (v3.14): a fresh account plays itself, from Recruit up ----------
+  // Switched on by localStorage "tl-campaign-on" = "1" (the campaign loader sets it). With it on the bot starts
+  // by itself after login and, rank by rank:
+  //   1. tours the base pages once (looks only: it clicks menu links, never a button inside a page),
+  //   2. measures: sells its armor and fights with none on until every enemy kind it has met has landed
+  //      CAMPAIGN.quota hits (in no armor every roll shows); kinds already measured elsewhere are run from,
+  //   2b. fists: then sells its weapon as well and fights bare-handed (still no armor) until CAMPAIGN.fistQuota
+  //      of its own hits are recorded, or the phase has cost too many searches or deaths,
+  //   3. grinds: buys the best weapon and armor it can pay for and fights on for kills and rewards,
+  //   4. promotes itself once the rank's search count is reached, going in hurt where it can so one Buy Life
+  //      click cannot buy everything (the "80% of current HP" question), and clicks again while the game says
+  //      "You can still buy N more HP".
+  // It stops for good after the tour at the stop rank. Progress is kept in localStorage "tl-campaign".
+  const CAMPAIGN_ON_KEY = "tl-campaign-on", CAMPAIGN_KEY = "tl-campaign";
+  const CAMPAIGN = {
+    quota: 30,                                         // hits taken in no armor, per enemy kind
+    fistQuota: 40, fistMaxSearches: 80, fistMaxDeaths: 4,   // bare-handed hits wanted per rank, and when to give up
+    weapons: ["STANDARD", "C10RIFLE", "20MMLASER", "45MMLASER", "VULCAN"],   // cheapest first; all sold at Bob's Guns
+    armors: ["STANDARD", "ADVANCED", "FIREBAT", "VULTURE", "GOLIATH"],
+    ranks: {
+      // measureMax: give up waiting for rare kinds after this many searches; searches: total before promoting;
+      // skip: kinds measured at a higher rank already; nextGap: HP that Buy Life sells after the promotion;
+      // cap: the most HP this rank can have (a new account starts 20 short of the Recruit cap);
+      // promoWait: searches to wait for a hurt moment before promoting anyway
+      "Recruit": { idx: 0, cap: 65, measureMax: 500, searches: 700, skip: [], nextGap: 10, promoWait: 0 },
+      "Private": { idx: 1, cap: 75, measureMax: 600, searches: 900, skip: [], nextGap: 20, promoWait: 0 },
+      "Private First Class": { idx: 2, cap: 95, measureMax: 600, searches: 1000,
+        skip: ["Level 1 Mutalisk", "Level 2 Mutalisk", "Level 3 Hydralisk"], nextGap: 60, promoWait: 60 },
+      "Specialist": { idx: 3, cap: 155, pass: true, nextGap: 120, promoWait: 0 },   // only passed through: tour, then promote
+      "Corporal": { idx: 4, cap: 275, stop: true },                                  // tour, then stop for good
+    },
+    tour: [
+      { name: "A Dark Corner", labels: ["A DARK CORNER", "DARK CORNER", "DO ASSASSIN"] },
+      { name: "MP Arena", labels: ["MP ARENA", "DO MP_ARENA"] },
+      { name: "Barracks: Flirt", sub: true, labels: ["FLIRT"] },
+      { name: "Barracks: News", sub: true, labels: ["NEWS"] },
+      { name: "Barracks: Top Marines", sub: true, labels: ["TOP MARINES"] },
+      { name: "Barracks: Pager", sub: true, labels: ["PAGER"] },
+      { name: "Barracks: Casino", sub: true, labels: ["CASINO"] },
+      { name: "Training", labels: BOT.labels.training },
+      { name: "Bob's Guns", labels: BOT.labels.bobs },
+      { name: "Armor shop", labels: BOT.labels.armorShop },
+      { name: "Bank", labels: BOT.labels.bank },
+      { name: "Hospital", labels: BOT.labels.hospital },
+    ],
+    barracks: ["BARRACKS", "DO BAR"],
+  };
+  const campaignOn = () => localStorage.getItem(CAMPAIGN_ON_KEY) === "1";
+  function campaignState() { const c = readJson(CAMPAIGN_KEY, null); return c && c.ranks ? c : { ranks: {} }; }
+  const campaignRank = (C, rank) => C.ranks[rank] || (C.ranks[rank] = { tour: 0 });
+  // the newest line of the message box (the box is the text above your card)
+  function lastBoxLine(text) {
+    const m = text.match(/^[ \t ]*(.+?)[ \t ]+\S+[ \t ]*\n[ \t ]*Credits/m);
+    const lines = (m ? text.slice(0, m.index) : text).split("\n").map((l) => l.trim()).filter(Boolean);
+    return lines.length ? lines[lines.length - 1] : "";
+  }
+  function ladderPos(list, slot, have) {
+    let pos = -1;
+    list.forEach((v, i) => { const n = wornName(slot, v); if (n && have && normName(n) === normName(have)) pos = i; });
+    return pos;
+  }
+  // The best weapon and armor the savings pay for, after keeping `reserve` back. One trade at a time per slot.
+  function campaignGear(C, text, bare, fists, reserve) {
+    const have = gearParts(text);
+    const bad = C.bad || {}, now = Date.now();
+    const all = (readCredits(text) || 0) + (readBank(text) || 0);
+    let budget = all - reserve;
+    const pick = (slot, list) => {
+      const cur = ladderPos(list, slot, have[slot]);
+      for (let i = list.length - 1; i > cur; i--) {
+        const price = SHOP_PRICES[slot][list[i]];
+        if (bad[list[i]] && (bad[list[i]] === true || bad[list[i]] > now)) continue;
+        if (price && price <= budget) { budget -= price; return list[i]; }
+      }
+      return cur >= 0 ? list[cur] : null;
+    };
+    const canSell = (slot) => !(bad["NONE:" + slot]);
+    let weapon = fists && canSell("WEAPON") ? "NONE" : pick("WEAPON", CAMPAIGN.weapons);
+    if (!weapon && have.WEAPON === EMPTY_SLOT.WEAPON) {
+      // bare-handed with no reason to be, and nothing fits the budget: a weapon comes before the heal money
+      // (the cheapest one that all the money pays for)
+      weapon = CAMPAIGN.weapons.find((v) => SHOP_PRICES.WEAPON[v] <= all && !(bad[v] && (bad[v] === true || bad[v] > now))) || null;
+      if (weapon) budget -= SHOP_PRICES.WEAPON[weapon];
+    }
+    const armor = bare && canSell("ARMOR") ? "NONE" : pick("ARMOR", CAMPAIGN.armors);
+    return { weapon, armor };
+  }
+  // A gear step the plan code gave up on: don't ask for that item again (for good if the shop doesn't sell it
+  // or the trade keeps failing, for ten minutes if it was about money).
+  function campaignSkips(C) {
+    const st = readJson(PLAN_STATE_KEY, {}), plan = readJson(PLAN_KEY, null);
+    if (!plan || !st || st.id !== plan.id || !/^camp\|/.test(String(st.id)) || !st.skipped || C.skipSeen === st.id) return;
+    C.skipSeen = st.id;
+    const step = plan.steps[0] || {}, why = String(st.skipped);
+    C.bad = C.bad || {};
+    for (const slot of ["WEAPON", "ARMOR"]) {
+      const v = step[slot.toLowerCase()];
+      if (!v || !why.includes(v)) continue;
+      C.bad[v === "NONE" ? "NONE:" + slot : v] = /money/.test(why) ? Date.now() + 10 * 60000 : true;
+    }
+  }
+  function campaignPlan(rank, gear) {
+    const id = ["camp", rank, gear.weapon || "-", gear.armor || "-"].join("|");
+    const plan = readJson(PLAN_KEY, null);
+    if (plan && plan.id === id) return;
+    const step = { name: "Campaign gear" };
+    if (gear.weapon) step.weapon = gear.weapon;
+    if (gear.armor) step.armor = gear.armor;
+    writeJson(PLAN_KEY, { id, steps: [step] });
+  }
+  // Bring the running totals (the check-in tallies) up to date every 15 searches; the campaign reads them.
+  async function campaignTally(s) {
+    const n = s.searches || 0;
+    if (s.campTallyAt != null && n >= s.campTallyAt && n - s.campTallyAt < 15) return;
+    Object.assign(s, patchBot({ campTallyAt: n }));
+    let state = readJson(CHECKIN_STATE_KEY, null);
+    if (!state || typeof state.lastId !== "number") state = { lastId: 0, ranks: {} };
+    state.new = {};
+    for (let batch = 0; batch < 20; batch++) {
+      const rows = await recordsAfter(Math.max(0, state.lastId - 40), 1540);
+      if (!rows.some((r) => r.id > state.lastId)) break;
+      tlCheckinCore(state, rows);
+    }
+    writeJson(CHECKIN_STATE_KEY, state);
+  }
+  // Save the pages recorded since the last export as one file (best effort: the pages stay in the browser too).
+  async function campaignExport(C, tag) {
+    try {
+      const rows = await withStore("readonly", (st) => st.getAll(IDBKeyRange.lowerBound(C.exportedTo || 0, true)));
+      if (!rows.length) return;
+      const blob = new Blob([rows.map((r) => JSON.stringify(r)).join("\n") + "\n"], { type: "application/x-ndjson" });
+      const stamp = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `terran-legacy-campaign-${String(tag).replace(/[^A-Za-z0-9]+/g, "-")}-${stamp}.jsonl`;
+      (document.body || document.documentElement).appendChild(a);
+      a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+      C.exportedTo = rows[rows.length - 1].id;
+    } catch (e) {}
+  }
+  // Called on every step, after the ordinary settings are in place: works out what this rank still needs and
+  // overrides the settings accordingly. On a page without your card (stasis) the last overrides stay in force.
+  async function campaignStep(s, text) {
+    if (!campaignOn()) return;
+    const rank = readRank(text);
+    if (!rank) { if (s.campO) Object.assign(BOT, s.campO); return; }
+    const cfg = CAMPAIGN.ranks[rank] || { idx: 9, stop: true };
+    const C = campaignState();
+    // The campaign belongs to one account, and it has to begin as a Recruit: on any other account (the
+    // main one, opened in this browser profile by mistake) the bot stops and touches nothing.
+    const who = (text.match(/^[ \t\u00a0]*.+?[ \t\u00a0]+(\S+)[ \t\u00a0]*\n[ \t\u00a0]*Credits/m) || [])[1] || null;
+    if (!C.account && rank === "Recruit" && who) { C.account = who; writeJson(CAMPAIGN_KEY, C); }
+    if (!C.account || (who && who !== C.account)) {
+      patchBot({ campUserStop: true, campO: null, campNote: "campaign: not this account" });
+      stopBot(C.account ? "campaign mode is running for another account; it does not play this one"
+        : `campaign mode starts on a brand-new account (a Recruit); this one is a ${rank}`);
+      return false;
+    }
+    const cr = campaignRank(C, rank);
+    campaignSkips(C);
+    if (C.lastRank && C.lastRank !== rank) await campaignExport(C, C.lastRank);
+    C.lastRank = rank;
+    const hp = readHp(text);
+    const fullHeal = Math.ceil((hp ? hp.max : 100) * 0.5 * (cfg.idx + 1));
+    const O = { maxActions: 1e9, deathBrake: { deaths: 99, withinSearches: 50 }, lockerArmor: "", pickUpItems: false,
+      autoPromote: false, promoteFromRank: "", fightForData: false, alwaysRunFrom: [],
+      bankKeep: Math.max(60, 3 * fullHeal), withdrawBelow: Math.max(20, fullHeal) };
+    O.bankAbove = O.bankKeep * 2 + 100; O.bankTripAbove = O.bankKeep * 3 + 300;
+    const lifeCash = (cfg.nextGap || 0) * (4 + cfg.idx) + 50;           // Buy Life costs 3 + rank number per HP
+    const savings = (readCredits(text) || 0) + (readBank(text) || 0);
+    const promote = () => Object.assign(O, { autoPromote: true, promoteFromRank: rank, searchesPerRank: 0, promoteMaxDeaths: 1e9,
+      promoteMinSavings: 0, buyLifeAfterPromotion: true, promoteCash: lifeCash });
+    const hurt = !!hp && Math.floor(hp.hp * 0.8) < (cfg.nextGap || 0);
+    cr.phase = "tour";
+    // HP this rank still sells (all of it at the start, or what a Buy Life after the promotion left over):
+    // one trip to the training center when the money is there, at most three tries per rank
+    if (hp && cfg.cap && hp.max >= cfg.cap) cr.lifeDone = true;
+    if (hp && cfg.cap && hp.max < cfg.cap && !cr.lifeDone && !s.campLife && !s.buyLifePending && !s.promotePending &&
+        cr.tour >= CAMPAIGN.tour.length && !cfg.stop) {
+      const cost = (cfg.cap - hp.max) * (3 + cfg.idx) + 10;
+      if (savings >= cost + O.bankKeep) {
+        cr.lifeTries = (cr.lifeTries || 0) + 1;
+        if (cr.lifeTries >= 3) cr.lifeDone = true;
+        Object.assign(s, patchBot({ campLife: cost }));
+      }
+    }
+    if (cr.tour >= CAMPAIGN.tour.length) {
+      if (cfg.stop) {
+        cr.phase = "done";
+        if (!C.finished) { C.finished = true; await campaignExport(C, rank + "-end"); }
+      }
+      else if (cfg.pass) {
+        cr.phase = "promote";
+        if (savings >= lifeCash + O.bankKeep || s.promotePending) promote();
+        campaignPlan(rank, campaignGear(C, text, false, false, O.bankKeep + lifeCash));
+      } else {
+        await campaignTally(s);
+        const R = (readJson(CHECKIN_STATE_KEY, {}).ranks || {})[rank] || { searches: 0, enc: {}, foe: {} };
+        const bareFoe = (R.foe || {})[EMPTY_SLOT.ARMOR] || {};
+        const landed = (n) => (bareFoe[n] ? bareFoe[n].att - bareFoe[n].miss : 0);
+        const done = R.searches || 0, deaths = (R.deaths || []).length;
+        // searches spent in each phase (the tallies move every 15 searches; the phase is the one of the step before)
+        if (!cr.n) cr.n = {};
+        if (cr.lastDone != null && done > cr.lastDone && cr.phase0) cr.n[cr.phase0] = (cr.n[cr.phase0] || 0) + done - cr.lastDone;
+        cr.lastDone = done;
+        const nMeasure = cr.n.measure || 0, nFists = cr.n.fists || 0;
+        const met = Object.keys(R.enc || {});
+        const open = met.filter((n) => !cfg.skip.includes(n) && landed(n) < CAMPAIGN.quota);
+        const noBare = !!(C.bad && C.bad["NONE:ARMOR"]);             // the armor can't be sold: nothing to measure
+        if (!cr.measureDone && (noBare || (nMeasure >= 100 && !open.length) || nMeasure >= cfg.measureMax)) {
+          cr.measureDone = true; cr.measureEnd = done; cr.fistDeaths0 = deaths;
+        }
+        let fistHits = 0;
+        for (const e of Object.values((R.mine || {})[EMPTY_SLOT.WEAPON] || {})) for (const c of Object.values(e.h || {})) fistHits += c;
+        if (cr.measureDone && !cr.fistDone && (fistHits >= CAMPAIGN.fistQuota || nFists >= CAMPAIGN.fistMaxSearches ||
+            deaths - cr.fistDeaths0 >= CAMPAIGN.fistMaxDeaths || (C.bad && C.bad["NONE:WEAPON"]))) {
+          cr.fistDone = true; cr.fistEnd = done;
+        }
+        cr.open = open; cr.searches = done; cr.fistHits = fistHits;
+        let bare = !cr.measureDone || !cr.fistDone, fists = cr.measureDone && !cr.fistDone;
+        // Fighting with no armor (or no weapon) costs heals and earns little. Start only with a cushion, and
+        // when the money is nearly gone go back to ordinary play (gear on, every fight for the kill) to refill it.
+        const cushion = 8 * fullHeal + 130, floor = fists ? 100 + fullHeal : 2 * fullHeal;
+        if (bare) {
+          if (cr.earning == null) cr.earning = savings < cushion;
+          else if (cr.earning ? savings >= cushion : savings < floor) cr.earning = !cr.earning;
+        }
+        if (bare && cr.earning) { cr.phase = "earn"; bare = fists = false; }
+        else if (bare) {
+          cr.phase = fists ? "fists" : "measure";
+          O.fightForData = true;
+          // run from the kinds that are measured, but only while there is money for it (no kills, no income)
+          if (!fists && savings >= 6 * fullHeal) {
+            O.alwaysRunFrom = [...cfg.skip, ...met.filter((n) => !cfg.skip.includes(n) && landed(n) >= CAMPAIGN.quota)];
+          }
+        } else if (done < cfg.searches) cr.phase = "grind";
+        else {
+          cr.phase = "promote";
+          if (cr.readyAt == null) cr.readyAt = done;
+          if (s.promotePending || (savings >= lifeCash + O.bankKeep && (hurt || done - cr.readyAt >= cfg.promoWait))) promote();
+        }
+        // gear is bought with what is left above a reserve: the heal money, plus the Buy Life money before a
+        // promotion; while measuring or saving up, the whole cushion (so upgrades don't eat it)
+        const reserve = cr.phase === "grind" ? O.bankKeep : cr.phase === "promote" ? O.bankKeep + lifeCash : Math.max(cushion, O.bankKeep);
+        campaignPlan(rank, campaignGear(C, text, bare, fists, reserve));
+        cr.phase0 = cr.phase;
+      }
+    }
+    writeJson(CAMPAIGN_KEY, C);
+    Object.assign(BOT, O);
+    Object.assign(s, patchBot({ campO: O, campNote: `campaign: ${rank}, ${cr.phase}` +
+      (cr.phase === "measure" ? ` (${(cr.open || []).length} kinds short of ${CAMPAIGN.quota} hits)` : "") +
+      (cr.phase === "fists" ? ` (${cr.fistHits || 0}/${CAMPAIGN.fistQuota} hits)` : "") +
+      (cr.phase === "earn" ? " (saving up for the fights with no armor)" : "") +
+      (cr.phase === "grind" ? ` (${cr.searches}/${cfg.searches} searches)` : "") +
+      (cr.phase === "tour" ? ` ${cr.tour}/${CAMPAIGN.tour.length}` : "") }));
+  }
+  // The next click of the tour, or null. `where` is "base", "barracks" or "other".
+  function campaignTourClick(docs, text) {
+    if (!campaignOn()) return null;
+    const rank = readRank(text);
+    if (!rank) return null;
+    const C = campaignState(), cr = campaignRank(C, rank);
+    const atBase = !!findButton(docs, BOT.labels.wastelands);
+    const atBar = !atBase && !!findButton(docs, ["FLIRT"]) && !!findButton(docs, ["TOP MARINES"]);
+    if (!atBase && !atBar && !findButton(docs, BOT.labels.base)) {
+      // a page inside the Barracks with no way straight back to base (the Casino, perhaps)
+      const bar = findButton(docs, CAMPAIGN.barracks);
+      if (bar) return { el: bar, label: "Tour: back to the Barracks" };
+    }
+    while (cr.tour < CAMPAIGN.tour.length) {
+      const t = CAMPAIGN.tour[cr.tour];
+      if (t.sub && atBase) {
+        const bar = findButton(docs, CAMPAIGN.barracks);
+        if (bar) return { el: bar, label: "Tour: Barracks" };
+      } else if (t.sub && !atBar) {
+        const bar = findButton(docs, CAMPAIGN.barracks);
+        return bar ? { el: bar, label: "Tour: back to the Barracks" } : null;   // null: the ordinary rules walk back to base
+      } else if (!t.sub && !atBase) return null;
+      const el = findButton(docs, t.labels);
+      cr.tour++;                                   // counted even when the link is missing, so the tour never hangs
+      writeJson(CAMPAIGN_KEY, C);
+      if (el) return { el, label: "Tour: " + t.name };
+    }
+    return null;
+  }
+  function campaignFinished(text) {
+    if (!campaignOn()) return false;
+    const rank = readRank(text), cfg = rank && (CAMPAIGN.ranks[rank] || { stop: true });
+    if (!cfg || !cfg.stop) return false;
+    const C = campaignState();
+    return campaignRank(C, rank).tour >= CAMPAIGN.tour.length;
+  }
+  // Campaign mode starts the bot by itself: on login, after a browser restart, and five minutes after it
+  // stopped on something (never after you pressed Auto to stop it, and never once the campaign is finished).
+  // The login and signup pages sit in the same frame as the game. A page with a password box is never the game.
+  const outsideGame = (docs) => docs.some((d) => { try { return !!d.querySelector("input[type=password]"); } catch (e) { return false; } });
+  function campaignAutostart() {
+    if (!campaignOn()) return;
+    const s = botState();
+    if (s.running || s.campUserStop || campaignState().finished) return;
+    if (s.campStoppedAt && Date.now() - s.campStoppedAt < 5 * 60000) return;
+    // only from inside the game: your card is on the page, or the stasis page is
+    const docs = gameDocs();
+    if (outsideGame(docs)) return;
+    const text = docs.map(textOf).join("\n");
+    if (!readRank(text) && !findButton(docs, BOT.labels.stasis)) return;
+    patchBot({ running: true, repeats: 0, hist: [], lastSig: null, status: "Started (campaign)", deathLog: [], campStoppedAt: null });
+    refreshBadge();
+  }
+
   // ---------- the loop (runs once, in the top window) ----------
   function screenSignature(docs) {
     return docs.map((d) => d.URL + "\n" + textOf(d)).join("\n----\n");
@@ -1520,6 +1861,19 @@
     const P0 = planNow(s, text);
     applySettings(P0 && P0.step && P0.step.settings);
     applyLockerCarry(text);
+    if (campaignOn() && outsideGame(docs)) {
+      // the login or signup page: nothing here is the bot's business
+      if (s.status !== "Waiting for you to log in") patchBot({ status: "Waiting for you to log in" });
+      return 3000;
+    }
+    if ((await campaignStep(s, text)) === false) return 0;
+    if (campaignOn() && s.rank && !rank && /^\s*Error:/m.test(text) && !docs.some((d) => d.forms && d.forms.length) && (s.backTries || 0) < 3) {
+      // the game answered with a bare error page (seen live in the Dark Corner): the menu is dead until the
+      // browser goes back one page
+      patchBot({ backTries: (s.backTries || 0) + 1, status: "Back (the game answered with a bare error page)" });
+      try { rootWin.history.back(); } catch (e) {}
+      return 3000;
+    }
     // a test-plan purchase just went through: remember what the game calls the item
     if (s.planBuy) {
       const bought = [...text.matchAll(/(?:pick up your new|in your new) (.+?)\.\s*$/gm)].pop();
@@ -1532,7 +1886,7 @@
     }
     const learned = learnFromFight(text, s);
     Object.assign(s, patchBot(Object.assign({ hp: hpStr }, gear ? { gear } : {}, learned,
-      rank && rank !== s.rank ? { rank, searchesAtRank: 0, deathsAtRank: 0, deathLog: [], perHp: null, rankMaxHit: 0 } : {})));
+      rank && rank !== s.rank ? { rank, searchesAtRank: 0, deathsAtRank: 0, deathLog: [], perHp: null, rankMaxHit: 0, promoteTriedAt: null } : {})));
     // Did the bot's last captcha answer work? (still on a captcha page = it was wrong)
     const onCaptcha = BOT.captchaPattern.test(text);
     if (s.captchaPending) {
@@ -1556,6 +1910,11 @@
       const n = (s.unknownTicks || 0) + 1;
       if (n < 3) { patchBot({ unknownTicks: n, status: "Looking for buttons..." }); return 1500; }
       patchBot({ unknownTicks: 0 });
+      if (campaignOn() && s.rank && (s.backTries || 0) < 3) {
+        patchBot({ backTries: (s.backTries || 0) + 1, status: "Back (a page with no buttons I know)" });
+        try { rootWin.history.back(); } catch (e) {}
+        return 2500;
+      }
       stopBot(d.stop);
       return 0;
     }
@@ -1570,6 +1929,13 @@
     const foeHp = readEnemyHp(text);
     const sig = hashString(normalise(text)) + "|" + d.label + (foeHp != null ? "|" + foeHp + "|" + hpStr : "");
     const repeats = s.lastSig === sig ? (s.repeats || 0) + 1 : 1;
+    if (campaignOn() && s.rank && repeats >= 5 && repeats % 5 === 0 && (s.backTries || 0) < 3 && readEnemyHp(text) == null) {
+      // the same click does nothing (a broken page, like the Dark Corner's error page): press Back
+      patchBot({ backTries: (s.backTries || 0) + 1, repeats, lastSig: sig, status: `Back (${d.label} does nothing here)` });
+      try { rootWin.history.back(); } catch (e) {}
+      return 2500;
+    }
+    if (repeats === 1 && s.backTries) patchBot({ backTries: 0 });
     if (repeats >= BOT.maxRepeats) { stopBot(`stuck clicking ${d.label} on the same page`); return 0; }
     // also catch going round in a circle (A, B, A, B...)
     const hist = [...(s.hist || []).slice(-59), sig];
@@ -1607,6 +1973,7 @@
     for (;;) {
       if (!isGameTab()) { try { await handleCheckinRequest(); } catch (e) {} await sleep(1000); continue; }
       try { handleAutostart(); } catch (e) {}
+      try { campaignAutostart(); } catch (e) {}
       try { handleCommand(); } catch (e) {}
       if (Date.now() - lastStatusAt > 5000) { try { writeStatus(); } catch (e) {} }
       const s = botState();
@@ -1650,10 +2017,10 @@
   }
   function toggleAuto() {
     const s = botState();
-    if (s.running) { patchBot({ running: false, status: "Stopped by you" }); }
+    if (s.running) { patchBot({ running: false, status: "Stopped by you", campUserStop: true }); }
     else {
       try { if (window.Notification && Notification.permission === "default") Notification.requestPermission(); } catch (e) {}
-      patchBot({ running: true, repeats: 0, hist: [], lastSig: null, status: "Starting", deathLog: [] });
+      patchBot({ running: true, repeats: 0, hist: [], lastSig: null, status: "Starting", deathLog: [], campUserStop: false, campStoppedAt: null });
     }
     clearTitleAlert();
     refreshBadge();
@@ -1741,7 +2108,8 @@
     const letters = new Set(Object.values(allGlyphs())).size;
     const P = planNow(s, null);
     const plan = P ? (P.step ? ` · plan step ${P.st.index + 1}/${P.plan.steps.length}${P.step.name ? " (" + P.step.name + ")" : ""}` : " · plan done") : "";
-    ui.status.textContent = `v${VERSION} · HP ${s.hp || "?"} · ${s.status || "Bot idle"} · ${s.actions || 0} actions${plan} · captcha letters: ${letters}`;
+    const camp = campaignOn() ? ` · ${campaignState().finished ? "campaign finished" : s.campNote || "campaign on"}` : "";
+    ui.status.textContent = `v${VERSION} · HP ${s.hp || "?"} · ${s.status || "Bot idle"} · ${s.actions || 0} actions${plan}${camp} · captcha letters: ${letters}`;
   }
 
   snapshot("load").then(() => {

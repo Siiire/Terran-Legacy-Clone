@@ -14,14 +14,17 @@ CLONE=$(ls -d /home/claude/work/terran-legacy-clone-v3.* | sort -t. -k2,2n | tai
 rm -rf clone && mkdir -p clone bot tools/checkin logs/checkins && cp -r "$CLONE"/. clone/
 cp "$BOT" bot/terran-legacy-bot.js
 cp $O/bot/tampermonkey-loader.user.js bot/
+# campaign mode (3.14+): the same bot file under the name the campaign loader reads, its loader and the setup guide
+cp "$BOT" bot/terran-legacy-bot-campaign.js
+cp $O/bot/tampermonkey-loader-campaign.user.js $O/bot/CAMPAIGN-SETUP.md bot/
 cp $O/tools/tl_analyze.py $O/tools/captcha-rebuild.py $O/tools/captcha-letters.json tools/
-cp /home/claude/work/remote/{digest_core.js,make_digest_js.py,power_survey.js,power_context.js,rng_rounds.js,checkin_core.js,RUNBOOK.md,publish.sh} tools/checkin/
+cp /home/claude/work/remote/{digest_core.js,make_digest_js.py,power_survey.js,power_context.js,rng_rounds.js,checkin_core.js,campaign.js,build_314.py,RUNBOOK.md,publish.sh} tools/checkin/
 cp $O/checkins/* logs/checkins/
 # nothing personal goes public: Windows user name, game user name, passwords
-sed -i 's#C:/Users/[^/]*/Documents#C:/Users/YOU/Documents#' bot/tampermonkey-loader.user.js
+sed -i 's#C:/Users/[^/]*/Documents#C:/Users/YOU/Documents#' bot/tampermonkey-loader.user.js bot/tampermonkey-loader-campaign.user.js
 grep -rIl -i 'users[/\\]seb' . --exclude-dir=.git --exclude=publish.sh | xargs -r sed -i 's#\([Uu]sers[/\\]\)seb#\1YOU#g'
 grep -rIl -i 'marine\|MARINE' . --exclude-dir=.git | xargs -r sed -i 's/marine/marine/gI; s/MARINE/MARINE/gI'
-if grep -rIn -i 'users[/\\]\+seb\|name="PASS" value="[^"x\[]' . --exclude-dir=.git --exclude=publish.sh | head -3 | grep .; then echo "STOP: personal detail found"; exit 1; fi
+if grep -rIn -i 'users[/\\]\+seb\|\bc_test\b\|name="PASS" value="[^"x\[]' . --exclude-dir=.git --exclude=publish.sh | head -3 | grep .; then echo "STOP: personal detail found"; exit 1; fi
 git add -A
 if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
 git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit -q -m "$1" ${2:+-m "$2"}
