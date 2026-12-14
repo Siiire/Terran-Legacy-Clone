@@ -246,3 +246,8 @@ weaker-armor step; it does not matter when armor only gets stronger.
   published. Plan moved to step 1 at 09:10Z: Goliath on, carrying 13,100 for the cave; the step's run list is
   Wounded Dragoon L2/L3, Mutalisk L3, Dragoon L2 (remove it once the Seige Tank Armor is on: Phase 4c step 1 does).
   Corporal: 1,569 searches, 49 deaths (44 power, 5 ordinary). Next: Phase 2 (cave), then Phase 4c, then Phase 3.
+- 2026-12-14 04:46 local: Phase 2, still Goliath: no cave in 381 recorded searches since the Seige Tank Armor was sold
+  (Vulture 0 in 288, Goliath 0 in 93; in the Seige Tank Armor at Corporal it was 26 in 1,150). Three power-hit deaths
+  from Level 3 Overlords in Goliath cost about 19,600 credits. Run list of plan step 1 extended to everything except
+  Hydralisks and Rogue Wraith. Ruled out for the missing caves: HP, time of day, searches since base, previous action.
+  If still no cave after about 600 more searches, leave it running and put the question to the owner in the update.
