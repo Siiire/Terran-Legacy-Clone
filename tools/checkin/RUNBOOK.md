@@ -151,3 +151,6 @@ start that rank's checklist from zero.
   starts from zero: needs 1,000 searches first. Enemies that never miss in armor 45 already show their whole range.
   If ordinary deaths stop the bot repeatedly, add the worst enemy to tl-bot-settings.alwaysRunFrom and report.
   NO promotion from Corporal while the owner is away unless every checklist line holds (1,000+ searches etc.).
+- 2026-12-13 22:04 local: Corporal at 607 searches, 10 types, 21 deaths (20 power hits). Clone v3.23 published with
+  the pool re-weighted from 556 fights. Next pool rebuild at 1,000 searches. Still to design before any promotion:
+  a weaker-armor pass for Overlord L3 and Hydralisk L4, and a way to kill Dragoon L2 and Wounded Dragoon L3 for rewards.

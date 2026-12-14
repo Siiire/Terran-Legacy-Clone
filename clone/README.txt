@@ -1,4 +1,4 @@
-TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.22, ZERO NODE)
+TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.23, ZERO NODE)
 ==========================================================================
 
 HOW TO RUN
@@ -7,6 +7,16 @@ Extract this ZIP and double-click `index.html` in any browser.
 No Node, Python, or web server required!
 Default account: User ID `marine` (blank password), or click "Create a new character".
 Any v1 or v2 localStorage saves are migrated automatically.
+
+WHAT'S NEW IN v3.23 (Corporal, first 607 searches)
+-------------------------------------------------
+- Corporal enemy list re-weighted from 556 fights (was 278); still the same 10 kinds.
+  Dragoon L2 is more common than the first sample showed (50 of 556).
+- Reward ranges widened where new kills fell outside: Wounded Dragoon L2 3,300-10,830 exp and 331-376 credits,
+  Mutalisk L2 3,380-10,150 exp and 332-364 credits.
+- Wounded Dragoon L3 has now hit for 82-101 (7 hits), the full estimated range. Dragoon L2 56-75 in 23 hits.
+  Both are still marked as estimates, and neither has been killed yet, so their rewards are guesses.
+- Still hidden by armor 45: the low rolls of Overlord L3 (24 misses in 209 attacks) and all of Hydralisk L4.
 
 WHAT'S NEW IN v3.22 (Corporal, first 306 searches)
 -------------------------------------------------
