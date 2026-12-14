@@ -121,6 +121,48 @@ start that rank's checklist from zero.
   below its lowest roll. Enemies that never miss in the standing armor already show their whole range.
 - Then Phase 2 (if armor was swapped) and Phase 3 again.
 
+### Phase 4a: Corporal, kills of the two enemies the bot ran from (started 2026-12-14 01:20 local)
+
+Why: Level 2 Dragoon (875 HP) and Level 3 Wounded Dragoon (437 HP) had no kills, so no rewards and only 6 and 2 of my
+hits. The bot ran on sight ("fight would take too long / be lost"). Only a power hit of mine (about 6-7% of Vulcan
+shots, 700+ damage) can kill them before HP runs out, so the bot has to stay in the fight.
+
+Setting: `tl-bot-settings.fightForData = true` (nothing else changed; gear stays Vulcan + Seige Tank Armor). The bot now
+fights every enemy until its HP is in the danger zone (3 of that enemy's biggest hits), then runs.
+Cost: about 9 more Dragoon hits per Dragoon met, so roughly one more power-hit death per half hour.
+
+At each check-in: report `L2 Dragoon` and `L3 Wounded Dragoon` kills, rewards and my hit range.
+Done when Level 2 Dragoon has 15 kills, or after 4 hours (05:20 local) with whatever there is (Level 3 Wounded Dragoon
+is met about once in 50 searches: take what comes). Baseline at 01:17: Dragoon L2 met 90, killed 0, 44 hits taken;
+Wounded Dragoon L3 met 20, killed 0, 8 hits taken. If ordinary deaths trip the brake twice, switch fightForData off again.
+When done: set `fightForData` false (or leave it to the plan below, whose steps set it themselves) and start Phase 4b.
+
+### Phase 4b: Corporal low rolls (plan `corporal-sampling-1`), then back to the Seige Tank Armor
+
+Why: armor 45 hides the low rolls of Level 3 Overlord (about 1 attack in 8 misses; expected 43-62) and every roll of
+Level 4 Hydralisk (expected 32-45). Vulture Combat Suit (armor 20, shop code VULTURE, 2,400) shows all of both.
+Level 3 Hydralisk is fought too (expected 24-37 as at Specialist: checks that damage goes by level, not rank).
+Everything else is run from on sight; their ranges are known (never miss in armor 45, or measured at Specialist).
+
+Before starting: run the mock test (`/home/claude/test/sampleplan_test.py` adapted to VULTURE and the Corporal names).
+Then set, in one go (bot keeps running; it walks to the shop itself, sells the Seige Tank Armor for half price):
+
+```js
+localStorage.setItem("tl-bot-plan", JSON.stringify({ id: "corporal-sampling-1", steps: [
+  { name: "Corporal sampling (Vulcan + Vulture)", weapon: "VULCAN", armor: "VULTURE",
+    settings: { lockerArmor: "", fightForData: true, runWhenHitsLeft: 4, healWhenHitsLeft: 4,
+      deathBrake: { deaths: 8, withinSearches: 50 },
+      alwaysRunFrom: ["Level 2 Wounded Dragoon", "Level 3 Mutalisk", "Level 2 Dragoon", "Level 1 Guardian",
+        "Level 2 Mutalisk", "Level 3 Wounded Dragoon", "Level 1 Rogue Wraith Fighter"] } },
+  { name: "Goliath, then Seige Tank Armor at the cave", weapon: "VULCAN", armor: "GOLIATH", settings: { lockerArmor: "TANKA" } } ] }));
+localStorage.setItem("tl-bot-speed", "normal");
+```
+and take `fightForData` out of `tl-bot-settings`. Quotas, hits taken in the Vulture suit (`F[Vulture ...]`, no misses):
+Level 3 Overlord 50, Level 4 Hydralisk 35, Level 3 Hydralisk 15. Put an enemy into the step's `alwaysRunFrom` once its
+quota is met. When all are met: plan state to index 1 (as in Phase 1), which buys Goliath and then the Seige Tank Armor
+at the next cave; then remove the speed key. Update the clone with the measured ranges.
+Then Phase 3: 150+ searches in the Seige Tank Armor without an ordinary death, checklist lines written out, promote.
+
 ## Known facts for decisions
 
 - Armor values: Standard 3, Advanced 6, Firebat 12, L1 Energy Shield 5 + halves, Vulture 20, Goliath 35, Seige Tank 45.
@@ -154,3 +196,6 @@ start that rank's checklist from zero.
 - 2026-12-13 22:04 local: Corporal at 607 searches, 10 types, 21 deaths (20 power hits). Clone v3.23 published with
   the pool re-weighted from 556 fights. Next pool rebuild at 1,000 searches. Still to design before any promotion:
   a weaker-armor pass for Overlord L3 and Hydralisk L4, and a way to kill Dragoon L2 and Wounded Dragoon L3 for rewards.
+- 2026-12-14 01:20 local: Corporal at 997 searches, still 10 types, 39 deaths (36 power hits). Phase 4a started:
+  fightForData on so the bot stays in fights with Level 2 Dragoon and Level 3 Wounded Dragoon (no kills so far).
+  Phase 4b (Vulture sampling plan) is written above but NOT started. Pool rebuild (clone v3.24) due at the next check-in.
