@@ -199,3 +199,6 @@ Then Phase 3: 150+ searches in the Seige Tank Armor without an ordinary death, c
 - 2026-12-14 01:20 local: Corporal at 997 searches, still 10 types, 39 deaths (36 power hits). Phase 4a started:
   fightForData on so the bot stays in fights with Level 2 Dragoon and Level 3 Wounded Dragoon (no kills so far).
   Phase 4b (Vulture sampling plan) is written above but NOT started. Pool rebuild (clone v3.24) due at the next check-in.
+- 2026-12-14 01:52 local: 1,063 searches at Corporal, still 10 types: enemy list taken as complete. Clone v3.24
+  published (pool from 980 fights). Phase 4a after 32 minutes: Level 2 Dragoon 5 kills of 8 met (exp 7,840-15,250,
+  credits 330-382), 2 power-hit deaths from them. Continue to 15 kills or 05:20 local.

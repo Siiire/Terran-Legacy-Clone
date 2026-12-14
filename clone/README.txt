@@ -1,4 +1,4 @@
-TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.23, ZERO NODE)
+TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.24, ZERO NODE)
 ==========================================================================
 
 HOW TO RUN
@@ -7,6 +7,17 @@ Extract this ZIP and double-click `index.html` in any browser.
 No Node, Python, or web server required!
 Default account: User ID `marine` (blank password), or click "Create a new character".
 Any v1 or v2 localStorage saves are migrated automatically.
+
+WHAT'S NEW IN v3.24 (Corporal, first 1,063 searches)
+-------------------------------------------------
+- Corporal enemy list re-weighted from 980 fights (was 556). Still the same 10 kinds after 1,000 searches,
+  so the list is taken as complete.
+- First Level 2 Dragoon kills (5): they pay 7,840-15,250 experience, about twice what the other nine pay,
+  and the usual 330-382 credits. A Vulcan shot does 14-18 to one (armor 13, then halved by the shield).
+- Level 2 Dragoon damage 56-75 now rests on 62 hits (no misses through armor 45), so it is no longer an estimate.
+- Reward ranges widened slightly where new kills fell outside (lowest pay seen is 330 credits for most kinds).
+- Still to measure: Level 3 Wounded Dragoon rewards (none killed), the low rolls of Overlord L3 and all of
+  Hydralisk L4 (hidden by armor 45).
 
 WHAT'S NEW IN v3.23 (Corporal, first 607 searches)
 -------------------------------------------------
