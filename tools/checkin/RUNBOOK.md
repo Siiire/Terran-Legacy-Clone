@@ -176,7 +176,8 @@ Steps, each at a check-in, only once `st` shows armor "Seige Tank Armor":
 1. Remove the cave step's run list and add a short Hellfire step (opens Bob's Guns twice, about 7,500 credits):
    ```js
    localStorage.setItem("tl-bot-plan", JSON.stringify({ id: "corporal-wrapup-1", steps: [
-     { name: "Hellfire check at Corporal", weapon: "MISSILE", searches: 40, settings: { lockerArmor: "TANKA" } },
+     { name: "Hellfire check at Corporal", weapon: "MISSILE", searches: 40, settings: { lockerArmor: "TANKA",
+       alwaysRunFrom: ["Level 2 Wounded Dragoon", "Level 2 Dragoon", "Level 3 Wounded Dragoon"] } },
      { name: "Vulcan + Seige Tank Armor", weapon: "VULCAN", settings: { lockerArmor: "TANKA" } } ] }));
    ```
    (No armor in the steps: the bot keeps what it wears. Weapon swaps were tested in sampleplan_test.py and used live in Phase 1.)
@@ -251,3 +252,8 @@ weaker-armor step; it does not matter when armor only gets stronger.
   from Level 3 Overlords in Goliath cost about 19,600 credits. Run list of plan step 1 extended to everything except
   Hydralisks and Rogue Wraith. Ruled out for the missing caves: HP, time of day, searches since base, previous action.
   If still no cave after about 600 more searches, leave it running and put the question to the owner in the update.
+- 2026-12-14 05:21 local: cave found at 10:00:42Z in Goliath after about 550 searches without one; Seige Tank Armor
+  back on. No deaths since 09:43Z. Phase 4c step 1 started 10:22Z: plan corporal-wrapup-1 step 0, Hellfire + Seige Tank
+  Armor, 40 searches, running from the three Dragoon kinds (added: the Hellfire barely scratches them). Bob's Guns
+  now recorded at Corporal. Corporal: 1,940 searches, 52 deaths (47 power, 5 ordinary), caves 29.
+  Next: when st.plan shows step 1 with the Vulcan back on, Phase 4c step 2 (fightForData on, start the 300-search count).
