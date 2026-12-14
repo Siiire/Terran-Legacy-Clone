@@ -1,4 +1,4 @@
-TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.21, ZERO NODE)
+TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.22, ZERO NODE)
 ==========================================================================
 
 HOW TO RUN
@@ -7,6 +7,14 @@ Extract this ZIP and double-click `index.html` in any browser.
 No Node, Python, or web server required!
 Default account: User ID `marine` (blank password), or click "Create a new character".
 Any v1 or v2 localStorage saves are migrated automatically.
+
+WHAT'S NEW IN v3.22 (Corporal, first 306 searches)
+-------------------------------------------------
+- Real Corporal enemy list (10 kinds) with kill rewards (330-387 credits). HP is the species' base x 5:
+  Wounded Dragoon L2 437, Hydralisk L4 125, Mutalisk L3 375, Overlord L3 250, Guardian 500, Dragoon L2 875,
+  Hydralisk L3 125, Mutalisk L2 375, Wounded Dragoon L3 437, Rogue Wraith Fighter 500.
+- Measured damage: Mutalisk L3 58-67, Wounded Dragoon L2 48-67, Overlord L3 up to 62 (low end about 43).
+  Estimates (few hits, or hidden by armor 45): Dragoon L2 56-75, Wounded Dragoon L3 82-101, Hydralisk L4 32-45.
 
 WHAT'S NEW IN v3.21 (first minutes at the fifth rank)
 -------------------------------------------------
