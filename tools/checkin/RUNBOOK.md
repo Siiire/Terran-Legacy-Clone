@@ -165,6 +165,34 @@ quota is met. When all are met: plan state to index 1 (as in Phase 1), which buy
 at the next cave; then remove the speed key. Update the clone with the measured ranges.
 Then Phase 3: 150+ searches in the Seige Tank Armor without an ordinary death, checklist lines written out, promote.
 
+### Phase 4c: Corporal, last gaps once the Seige Tank Armor is back on (written 2026-12-14 04:15 local)
+
+Still missing for the Corporal checklist after Phase 4b:
+- Bob's Guns has not been opened at Corporal (checklist line 4), and no air weapon has been fired at Corporal enemies.
+- Level 3 Wounded Dragoon: 1 kill and 8 of my hits (line 2 wants 15 kills and 25 hits; it is met about once in 45
+  searches and only a power hit of mine kills it, so the kills will stay short: take what 300 searches give).
+
+Steps, each at a check-in, only once `st` shows armor "Seige Tank Armor":
+1. Remove the cave step's run list and add a short Hellfire step (opens Bob's Guns twice, about 7,500 credits):
+   ```js
+   localStorage.setItem("tl-bot-plan", JSON.stringify({ id: "corporal-wrapup-1", steps: [
+     { name: "Hellfire check at Corporal", weapon: "MISSILE", searches: 40, settings: { lockerArmor: "TANKA" } },
+     { name: "Vulcan + Seige Tank Armor", weapon: "VULCAN", settings: { lockerArmor: "TANKA" } } ] }));
+   ```
+   (No armor in the steps: the bot keeps what it wears. Weapon swaps were tested in sampleplan_test.py and used live in Phase 1.)
+   Hellfire is an air weapon, 46-60, one shot: on air enemies hit = roll - armor (Mutalisk 7, Overlord 6, Guardian 11,
+   Rogue Wraith 4); on ground enemies it is halved after armor (and halved again by a Dragoon's shield). Report the ranges.
+2. When `st.plan` shows step 1 of `corporal-wrapup-1` (Vulcan back on): set `tl-bot-settings.fightForData = true` so the bot
+   stays in Wounded Dragoon fights, and note the Corporal search count. Phase 3 then needs **300** searches from that
+   point with no ordinary death (power-hit deaths do not count), instead of the usual 150.
+3. Then write out the six checklist lines with evidence, update and publish the clone, and promote as in Phase 3
+   (set fightForData false in the same edit). After the promotion: Phase 4 rules for the new rank.
+
+Known bot weakness (3.13), seen in Phase 4b: after a switch to weaker armor the bot fought a Level 3 Overlord from 209 HP
+to its death without running (08:30Z). Suspect: fight statistics learned in the stronger armor (line 772 ignores hits of
+twice the known maximum as "power hits"; flee hits never update the maximum). Fix and mock-test before any future
+weaker-armor step; it does not matter when armor only gets stronger.
+
 ## Known facts for decisions
 
 - Armor values: Standard 3, Advanced 6, Firebat 12, L1 Energy Shield 5 + halves, Vulture 20, Goliath 35, Seige Tank 45.
@@ -212,3 +240,9 @@ Then Phase 3: 150+ searches in the Seige Tank Armor without an ordinary death, c
   Quotas in the Vulture suit: Overlord L3 50, Hydralisk L4 35, Hydralisk L3 15. Clone v3.25 published.
   When the quotas are met: plan state to index 1 (Goliath, then Seige Tank Armor at the cave), clone update, then
   Phase 3 (150+ searches in the Seige Tank Armor without an ordinary death, checklist written out, promote).
+- 2026-12-14 04:11 local: Phase 4b DONE in 358 searches (two ordinary deaths, no power hits in 271 Vulture hits).
+  Measured in the Vulture suit: Level 4 Hydralisk 28-41 (68 hits; the clone had guessed 32-45), Level 3 Overlord 43-62
+  (86 hits), Level 3 Hydralisk 25-37 (15 hits; same as at Specialist). Flee hits all within known ranges. Clone v3.26
+  published. Plan moved to step 1 at 09:10Z: Goliath on, carrying 13,100 for the cave; the step's run list is
+  Wounded Dragoon L2/L3, Mutalisk L3, Dragoon L2 (remove it once the Seige Tank Armor is on: Phase 4c step 1 does).
+  Corporal: 1,569 searches, 49 deaths (44 power, 5 ordinary). Next: Phase 2 (cave), then Phase 4c, then Phase 3.

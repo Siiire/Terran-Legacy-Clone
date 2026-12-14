@@ -1,4 +1,4 @@
-TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.25, ZERO NODE)
+TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.26, ZERO NODE)
 ==========================================================================
 
 HOW TO RUN
@@ -7,6 +7,17 @@ Extract this ZIP and double-click `index.html` in any browser.
 No Node, Python, or web server required!
 Default account: User ID `marine` (blank password), or click "Create a new character".
 Any v1 or v2 localStorage saves are migrated automatically.
+
+WHAT'S NEW IN v3.26 (Corporal damage measured with nothing hidden: 271 enemy hits taken in the Vulture suit)
+-------------------------------------------------
+- Level 4 Hydralisk does 28-41, not the guessed 32-45 (68 hits). That is 4 above Level 3 (24-37), a far smaller
+  step than Level 2 to 3.
+- Level 3 Overlord 43-62 confirmed at both ends (86 hits; before, the low end was inferred from misses).
+- Level 3 Hydralisk does the same 24-37 at Corporal as at Specialist: an enemy's damage goes by its level, not by
+  your rank (its health is what grows with rank).
+- Level 3 Wounded Dragoon 82-101 and Level 2 Dragoon 56-75 seen through a second armor; both fit.
+- Every Corporal enemy's damage range is now measured. Corporal enemy list re-weighted from 1,455 fights.
+- Open question: none of those 271 hits was a power hit (about 5 expected at the 1.7% seen in armor 45 today).
 
 WHAT'S NEW IN v3.25 (Corporal, first 1,211 searches)
 -------------------------------------------------

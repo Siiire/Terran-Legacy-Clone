@@ -241,9 +241,9 @@ window.TL_DATA.enemySpecies = {
   "Zergling":           { id: "zergling",     unitType: "Ground", weapon: "Claw",            armorName: "Hide",           baseHp: 15,   armor: 2, damageByLevel: { 1: [3, 5] /*~*/, 2: [7, 9], 3: [12, 14] } },
   "Drone":              { id: "drone",        unitType: "Ground", weapon: "Acid Spit",       armorName: "Hide",           baseHp: 12.5, armor: 1, damageByLevel: { 1: [1, 3] /*~ never got through armor 3*/ } },
   "Pair of Broodlings": { id: "broodling",    unitType: "Ground", weapon: "Incisors",        armorName: "Carapace",       baseHp: 17.5, armor: 2, damageByLevel: { 1: [2, 4], 2: [4, 7], 3: [8, 11], 4: [10, 13] } },
-  "Hydralisk":          { id: "hydralisk",    unitType: "Ground", weapon: "Toxic Spike",     armorName: "Carapace",       baseHp: 25,   armor: 3, damageByLevel: { 1: [2, 14] /*~*/, 2: [11, 24], 3: [24, 37] /*VERIFIED: 69 hits through Firebat, 24-37*/, 4: [32, 45] /*~ Corporal: 54 attacks, none got through armor 45*/ } },
+  "Hydralisk":          { id: "hydralisk",    unitType: "Ground", weapon: "Toxic Spike",     armorName: "Carapace",       baseHp: 25,   armor: 3, damageByLevel: { 1: [2, 14] /*~*/, 2: [11, 24], 3: [24, 37] /*VERIFIED: 69 hits through Firebat, 24-37; same at Corporal (15 hits through Vulture, 25-37)*/, 4: [28, 41] /*VERIFIED at Corporal: 68 hits through the Vulture suit (armor 20), 8-21; never got through armor 45*/ } },
   "Rogue Marine":       { id: "rogue_marine", unitType: "Ground", weapon: "Standard Weapon", armorName: "Standard Armor", baseHp: 50,   armor: 4, damageByLevel: { 1: [1, 9] /*~*/, 2: [7, 16] } },
-  "Overlord":           { id: "overlord",     unitType: "Air",    weapon: "Psychic Attack",  armorName: "Hide",           baseHp: 50,   armor: 6, damageByLevel: { 1: [5, 24], 2: [22, 41] /*VERIFIED: 72 hits through Firebat*/, 3: [43, 62] /*Corporal: top 62 VERIFIED (power hits x63); 12 of 106 missed in armor 45, so the low end is about 43-44*/ } },
+  "Overlord":           { id: "overlord",     unitType: "Air",    weapon: "Psychic Attack",  armorName: "Hide",           baseHp: 50,   armor: 6, damageByLevel: { 1: [5, 24], 2: [22, 41] /*VERIFIED: 72 hits through Firebat*/, 3: [43, 62] /*VERIFIED at Corporal: 86 hits through the Vulture suit, 23-42; power hits x63*/ } },
   // First met at Private First Class (Dec 2026). Mutalisk: armor 7 (Laser Pistol 18-22 did 11-15).
   "Mutalisk":           { id: "mutalisk",     unitType: "Air",    weapon: "Glave Wurm",      armorName: "Carapace",       baseHp: 75,   armor: 7 /*VERIFIED directly: Hellfire 46-60 did 39-53*/, damageByLevel: { 1: [17, 26] /*VERIFIED: 220 hits*/, 2: [35, 44] /*VERIFIED: 35 hits through Firebat, plus Goliath*/, 3: [58, 67] /*VERIFIED at Corporal: 169 hits through armor 45, power hits x68*/ } },
   // Zealot: its Shield works like your Energy Shield - armor 8, then half of the rest
@@ -252,8 +252,8 @@ window.TL_DATA.enemySpecies = {
   // First met at Specialist (Dec 2026, 814 fights in Goliath Mech Armor, so the low ends are
   // estimates (~): armor 35 blocked those rolls). Armor from Vulcan Cannon hits (41-50 a shot).
   // Dragoons' Shield Battery works like a shield: armor, then half of the rest.
-  "Dragoon":            { id: "dragoon",      unitType: "Ground", weapon: "Antimatter Cannon", armorName: "Shield Battery", baseHp: 175, armor: 13, hasEnergyShield: true, damageByLevel: { 1: [25, 44] /*VERIFIED: 25-43 in 67 hits through Firebat, 44 through Goliath, power hits x45*/, 2: [56, 75] /*Corporal: 112 hits through armor 45, 56-75, never a miss*/ } },
-  "Wounded Dragoon":    { id: "wounded_dragoon", unitType: "Ground", weapon: "Antimatter Cannon", armorName: "Shield Battery", baseHp: 87.5, armor: 11, hasEnergyShield: true, damageByLevel: { 1: [20, 39] /*VERIFIED: 58 hits through Firebat, 20-39*/, 2: [48, 67] /*VERIFIED at Corporal: 1,425 hits, power hits x68*/, 3: [82, 101] /*~ Corporal: 11 hits, 82-101*/ } },
+  "Dragoon":            { id: "dragoon",      unitType: "Ground", weapon: "Antimatter Cannon", armorName: "Shield Battery", baseHp: 175, armor: 13, hasEnergyShield: true, damageByLevel: { 1: [25, 44] /*VERIFIED: 25-43 in 67 hits through Firebat, 44 through Goliath, power hits x45*/, 2: [56, 75] /*VERIFIED at Corporal: 112 hits through armor 45 and 11 through Vulture, 56-75*/ } },
+  "Wounded Dragoon":    { id: "wounded_dragoon", unitType: "Ground", weapon: "Antimatter Cannon", armorName: "Shield Battery", baseHp: 87.5, armor: 11, hasEnergyShield: true, damageByLevel: { 1: [20, 39] /*VERIFIED: 58 hits through Firebat, 20-39*/, 2: [48, 67] /*VERIFIED at Corporal: 1,425 hits, power hits x68*/, 3: [82, 101] /*Corporal: 19 hits (armor 45 and Vulture), rolls 82-101, never a miss*/ } },
   "Guardian":           { id: "guardian",     unitType: "Air",    weapon: "Bio Toxins",      armorName: "Carapace",       baseHp: 100,  armor: 11 /*VERIFIED directly: Hellfire 46-60 did 35-49*/, damageByLevel: { 1: [35, 44] /*VERIFIED: 43 hits through Firebat*/ } },
   "Rogue Wraith Fighter": { id: "rogue_wraith", unitType: "Air",  weapon: "Ground Blast Laser", armorName: "Cloaking",     baseHp: 100,  armor: 4 /*VERIFIED directly: Hellfire did 42-56*/, damageByLevel: { 1: [20, 39] /*VERIFIED: 70 hits through Firebat, 20-39 (was 18-39)*/ } }
 };
@@ -308,17 +308,16 @@ window.TL_DATA.rankEnemyPools = {
     { species: "Mutalisk",             level: 2, weight: 28,  exp: [1136, 4288], credits: [140, 174] },
     { species: "Zealot",               level: 2, weight: 25,  exp: [1320, 3176], credits: [140, 165] }
   ],
-  4: [ // Corporal (first 1,211 searches, 1,117 fights, Vulcan Cannon + Seige Tank Armor). Kills paid 330-387 credits
-       // (one Level 3 Wounded Dragoon paid 409).
-    { species: "Wounded Dragoon",      level: 2, weight: 273, exp: [3300, 10920], credits: [330, 377] },
-    { species: "Hydralisk",            level: 4, weight: 236, exp: [3300, 7840],  credits: [330, 357] },
-    { species: "Mutalisk",             level: 3, weight: 169, exp: [3350, 10320], credits: [330, 387] },
-    { species: "Dragoon",              level: 2, weight: 113, exp: [6240, 15250] /*17 kills: pays about twice the others*/, credits: [330, 385] },
-    { species: "Overlord",             level: 3, weight: 95,  exp: [3350, 8890],  credits: [330, 372] },
-    { species: "Guardian",             level: 1, weight: 91,  exp: [3350, 11370], credits: [330, 364] },
-    { species: "Mutalisk",             level: 2, weight: 51,  exp: [3380, 10300], credits: [331, 364] },
-    { species: "Hydralisk",            level: 3, weight: 51,  exp: [3390, 7830],  credits: [330, 353] },
-    { species: "Wounded Dragoon",      level: 3, weight: 22,  exp: [3400, 11000] /*~ one kill: 7,950*/, credits: [330, 410] /*~ one kill: 409*/ },
-    { species: "Rogue Wraith Fighter", level: 1, weight: 16,  exp: [3490, 10750], credits: [330, 347] }
+  4: [ // Corporal (first 1,569 searches, 1,455 fights). Kills paid 330-387 credits (one Level 3 Wounded Dragoon paid 409).
+    { species: "Wounded Dragoon",      level: 2, weight: 363, exp: [3300, 10920], credits: [330, 377] },
+    { species: "Hydralisk",            level: 4, weight: 315, exp: [3300, 7840],  credits: [330, 357] },
+    { species: "Mutalisk",             level: 3, weight: 214, exp: [3350, 10320], credits: [330, 387] },
+    { species: "Dragoon",              level: 2, weight: 139, exp: [6240, 15250] /*17 kills: pays about twice the others*/, credits: [330, 385] },
+    { species: "Overlord",             level: 3, weight: 121, exp: [3350, 8890],  credits: [330, 372] },
+    { species: "Guardian",             level: 1, weight: 112, exp: [3350, 11370], credits: [330, 364] },
+    { species: "Hydralisk",            level: 3, weight: 69,  exp: [3310, 7830],  credits: [330, 353] },
+    { species: "Mutalisk",             level: 2, weight: 62,  exp: [3380, 10300], credits: [331, 364] },
+    { species: "Wounded Dragoon",      level: 3, weight: 36,  exp: [3400, 11000] /*~ one kill: 7,950*/, credits: [330, 410] /*~ one kill: 409*/ },
+    { species: "Rogue Wraith Fighter", level: 1, weight: 24,  exp: [3490, 10750], credits: [330, 347] }
   ]
 };
