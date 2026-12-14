@@ -1,4 +1,4 @@
-TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.26, ZERO NODE)
+TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.27, ZERO NODE)
 ==========================================================================
 
 HOW TO RUN
@@ -7,6 +7,18 @@ Extract this ZIP and double-click `index.html` in any browser.
 No Node, Python, or web server required!
 Default account: User ID `marine` (blank password), or click "Create a new character".
 Any v1 or v2 localStorage saves are migrated automatically.
+
+WHAT'S NEW IN v3.27 (Corporal wrap-up: 2,378 searches)
+-------------------------------------------------
+- Level 3 Wounded Dragoon rewards are measured now (6 kills): 3,840-9,540 experience, 342-409 credits.
+  Level 2 Dragoon from 36 kills: 4,330-15,250 experience, 330-385 credits.
+- Corporal enemy list re-weighted from 2,207 fights (was 1,455). Still the same 10 kinds.
+- Hellfire Missile Launcher (46-60) fired at Corporal enemies: Mutalisk L3 39-53 (59 hits), Mutalisk L2 40-52,
+  Guardian 35-49, Hydralisk L4 21-28, Hydralisk L3 22-27. All as the Specialist armor values predict (Mutalisk 7,
+  Guardian 11, Hydralisk 3 then halved for a ground target), so an enemy's armor does not change with its level.
+  Nothing in the clone had to change for this.
+- Everything bought at Corporal cost what it did at lower ranks (Vulture 2,400, Goliath 5,200, Hellfire 5,999,
+  Vulcan 9,000, Seige Tank Armor 12,500 in the cave), and sold back for half.
 
 WHAT'S NEW IN v3.26 (Corporal damage measured with nothing hidden: 271 enemy hits taken in the Vulture suit)
 -------------------------------------------------

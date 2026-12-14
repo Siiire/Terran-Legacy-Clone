@@ -1,11 +1,14 @@
 #!/bin/bash
 # Copy the project's current files into the GitHub repository, commit and push to main.
-# Usage: publish.sh "<commit subject>" ["<commit body>"]     (no changes = no commit)
+# Usage: publish.sh "<commit subject>" ["<commit body>"]     (no changes = no commit; at most one push every ~4 hours)
 set -e
 R=/home/claude/terran-legacy-clone
 O=/mnt/user-data/outputs/tl
 cd "$R"
 git checkout -q main
+# The owner wants pushes about every four hours, not at every check-in (2026-12-14). FORCE=1 overrides.
+LAST=$(git log -1 --format=%ct 2>/dev/null || echo 0); AGE=$(( $(date +%s) - LAST ))
+if [ "${FORCE:-0}" != "1" ] && [ "$AGE" -lt 13500 ]; then echo "not publishing yet: last push $((AGE/60)) minutes ago (every 4 hours)"; exit 0; fi
 BOT=$(ls /home/claude/out/terran-legacy-recorder-3.*.user.js | sort -t. -k2,2n -k3,3n | tail -1)
 CLONE=$(ls -d /home/claude/work/terran-legacy-clone-v3.* | sort -t. -k2,2n | tail -1)
 rm -rf clone && mkdir -p clone bot tools/checkin logs/checkins && cp -r "$CLONE"/. clone/

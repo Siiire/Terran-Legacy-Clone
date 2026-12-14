@@ -32,8 +32,12 @@ keep gathering data, move up ranks when needed, and **do not move ranks until al
    remotely; tell the owner (SendUserMessage + PushNotification).
 5. Close the tab. Save a short `.md` (and the raw report `.json`) to `/home/claude/work/remote/digests/` and, staged under
    `/mnt/user-data/outputs/tl/checkins/`, to `C:\Users\YOU\Documents\Terran Legacy\logs\checkins\` (device_commit_files).
-6. Publish: `/home/claude/work/remote/publish.sh "<what changed>" "<why, in a sentence or two>"` (pushes to main of
-   Siiire/Terran-Legacy-Clone; scrubs personal details; no commit if nothing changed).
+6. Publish **about every four hours, not at every check-in** (owner, 2026-12-14 05:31: "uploading check ins every
+   30 mins is a bit much, we should upload changes on Github every four hours or so"). Run
+   `/home/claude/work/remote/publish.sh "<subject>" "<body>"` at each check-in as before: it does nothing until
+   3 h 45 min have passed since the last push, then pushes everything that piled up (check-in notes, clone versions,
+   tools) as one commit. Write the subject and body as a summary of the whole period, not of one check-in.
+   Check-in notes are still saved to the owner's `logs\checkins` folder every time.
 7. Post a short update with SendUserMessage: outcome first, plain language, numbers that matter, what happens next.
 8. Schedule the next check-in in 30 minutes with send_later; the message only needs to say "follow
    /home/claude/work/remote/RUNBOOK.md" plus the current phase. Do not edit existing scheduled tasks (that prompts the owner).
@@ -193,6 +197,8 @@ Known bot weakness (3.13), seen in Phase 4b: after a switch to weaker armor the 
 to its death without running (08:30Z). Suspect: fight statistics learned in the stronger armor (line 772 ignores hits of
 twice the known maximum as "power hits"; flee hits never update the maximum). Fix and mock-test before any future
 weaker-armor step; it does not matter when armor only gets stronger.
+UPDATE 08:34: a second fight-to-the-death (Level 2 Dragoon, armor 45) was caused by the heal-block rule with bankKeep
+too small (see the Status log). Whether that also explains the Overlord case is not checked: the bot had 1,743 credits then.
 
 ## Known facts for decisions
 
@@ -257,3 +263,16 @@ weaker-armor step; it does not matter when armor only gets stronger.
   Armor, 40 searches, running from the three Dragoon kinds (added: the Hellfire barely scratches them). Bob's Guns
   now recorded at Corporal. Corporal: 1,940 searches, 52 deaths (47 power, 5 ordinary), caves 29.
   Next: when st.plan shows step 1 with the Vulcan back on, Phase 4c step 2 (fightForData on, start the 300-search count).
+- 2026-12-14 05:31 local: owner asked for GitHub pushes every four hours or so instead of every 30 minutes.
+  publish.sh now skips unless the last push is 3 h 45 min old (last push 05:23 local, next due about 09:10).
+- 2026-12-14 05:54 local: Hellfire check done (10:22-10:35Z, 40 searches): Mutalisk L3 39-53 (59 hits), Mutalisk L2
+  40-52, Guardian 35-49, Hydralisk L4 21-28, Hydralisk L3 22-27: all as predicted from the Specialist armor values.
+  Vulcan back on at 10:35Z. Phase 4c step 2 done at 10:55Z: fightForData on; **300-search count starts at Corporal
+  search 2,052** (promotion checklist is due at 2,352 if no ordinary death happens after 10:55Z). No deaths since 09:43Z.
+  Level 3 Wounded Dragoon then: 53 met, 1 killed, 10 of my Vulcan hits.
+- 2026-12-14 08:34 local: ORDINARY death to a Level 2 Dragoon at 13:18:40Z, Corporal search 2,346 (count was 294 of
+  300). **Count restarted at 2,346: checklist due at 2,646.** Cause found in the records: bankKeep 400 is less than a
+  full heal at Corporal (2.5 a point, 415 that time), so the bot healed in pieces to 0 credits, was "heal-blocked", and
+  a heal-blocked bot never runs (by design). Fixed in tl-bot-settings at 13:36Z: bankKeep 2000, withdrawBelow 500,
+  bankAbove 4000, bankTripAbove 6000 (keep these at the next rank too; heals cost more there). fightForData stays on.
+  Clone v3.27 built (not yet pushed). Corporal: 2,378 searches, deaths 65 (59 power, 6 ordinary), caves 41.
