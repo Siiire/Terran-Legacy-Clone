@@ -144,7 +144,8 @@ Level 4 Hydralisk (expected 32-45). Vulture Combat Suit (armor 20, shop code VUL
 Level 3 Hydralisk is fought too (expected 24-37 as at Specialist: checks that damage goes by level, not rank).
 Everything else is run from on sight; their ranges are known (never miss in armor 45, or measured at Specialist).
 
-Before starting: run the mock test (`/home/claude/test/sampleplan_test.py` adapted to VULTURE and the Corporal names).
+Mock test: `/home/claude/test/corpplan_test.py` (passed 2026-12-14 02:30 on bot 3.13: sells the Seige Tank Armor at the shop,
+buys and learns the Vulture suit, then Goliath, then the Seige Tank Armor at the cave). Re-run it only if the bot file changed.
 Then set, in one go (bot keeps running; it walks to the shop itself, sells the Seige Tank Armor for half price):
 
 ```js
@@ -202,3 +203,5 @@ Then Phase 3: 150+ searches in the Seige Tank Armor without an ordinary death, c
 - 2026-12-14 01:52 local: 1,063 searches at Corporal, still 10 types: enemy list taken as complete. Clone v3.24
   published (pool from 980 fights). Phase 4a after 32 minutes: Level 2 Dragoon 5 kills of 8 met (exp 7,840-15,250,
   credits 330-382), 2 power-hit deaths from them. Continue to 15 kills or 05:20 local.
+- 2026-12-14 02:24 local: 1,115 searches. Phase 4a: Level 2 Dragoon 11 kills (exp 6,240-15,250). Level 3 Wounded
+  Dragoon still 0 kills (21 met). Phase 4b mock test written and passed (corpplan_test.py); start 4b at 15 Dragoon kills.
