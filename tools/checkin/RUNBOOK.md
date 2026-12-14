@@ -156,8 +156,9 @@ localStorage.setItem("tl-bot-plan", JSON.stringify({ id: "corporal-sampling-1", 
       alwaysRunFrom: ["Level 2 Wounded Dragoon", "Level 3 Mutalisk", "Level 2 Dragoon", "Level 1 Guardian",
         "Level 2 Mutalisk", "Level 3 Wounded Dragoon", "Level 1 Rogue Wraith Fighter"] } },
   { name: "Goliath, then Seige Tank Armor at the cave", weapon: "VULCAN", armor: "GOLIATH", settings: { lockerArmor: "TANKA" } } ] }));
-localStorage.setItem("tl-bot-speed", "normal");
 ```
+(Started 2026-12-14 03:04 local as written, plus `bankKeep: 1500, withdrawBelow: 500, bankAbove: 2500` in the step's
+settings: 400 credits do not cover a heal at 2.5 a point. Speed left on fast: click speed was ruled out as a factor.)
 and take `fightForData` out of `tl-bot-settings`. Quotas, hits taken in the Vulture suit (`F[Vulture ...]`, no misses):
 Level 3 Overlord 50, Level 4 Hydralisk 35, Level 3 Hydralisk 15. Put an enemy into the step's `alwaysRunFrom` once its
 quota is met. When all are met: plan state to index 1 (as in Phase 1), which buys Goliath and then the Seige Tank Armor
@@ -205,3 +206,9 @@ Then Phase 3: 150+ searches in the Seige Tank Armor without an ordinary death, c
   credits 330-382), 2 power-hit deaths from them. Continue to 15 kills or 05:20 local.
 - 2026-12-14 02:24 local: 1,115 searches. Phase 4a: Level 2 Dragoon 11 kills (exp 6,240-15,250). Level 3 Wounded
   Dragoon still 0 kills (21 met). Phase 4b mock test written and passed (corpplan_test.py); start 4b at 15 Dragoon kills.
+- 2026-12-14 03:04 local: Phase 4a done: Level 2 Dragoon 17 kills (exp 6,240-15,250, credits 330-385); Level 3
+  Wounded Dragoon 1 kill (7,950 exp, 409 credits). fightForData removed from tl-bot-settings. Phase 4b STARTED:
+  plan corporal-sampling-1 step 0, Vulture Combat Suit on (the bot sold the Seige Tank Armor at the shop), fast speed.
+  Quotas in the Vulture suit: Overlord L3 50, Hydralisk L4 35, Hydralisk L3 15. Clone v3.25 published.
+  When the quotas are met: plan state to index 1 (Goliath, then Seige Tank Armor at the cave), clone update, then
+  Phase 3 (150+ searches in the Seige Tank Armor without an ordinary death, checklist written out, promote).

@@ -1,4 +1,4 @@
-TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.24, ZERO NODE)
+TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.25, ZERO NODE)
 ==========================================================================
 
 HOW TO RUN
@@ -7,6 +7,13 @@ Extract this ZIP and double-click `index.html` in any browser.
 No Node, Python, or web server required!
 Default account: User ID `marine` (blank password), or click "Create a new character".
 Any v1 or v2 localStorage saves are migrated automatically.
+
+WHAT'S NEW IN v3.25 (Corporal, first 1,211 searches)
+-------------------------------------------------
+- Level 2 Dragoon rewards from 17 kills: 6,240-15,250 experience and 330-385 credits.
+- First Level 3 Wounded Dragoon kill: 7,950 experience and 409 credits, the highest pay seen at this rank
+  (the other nine kinds stay within 330-387). One kill only, so its ranges are still marked as estimates.
+- Corporal enemy list re-weighted from 1,117 fights (was 980). Level 2 Dragoon damage 56-75 now rests on 112 hits.
 
 WHAT'S NEW IN v3.24 (Corporal, first 1,063 searches)
 -------------------------------------------------

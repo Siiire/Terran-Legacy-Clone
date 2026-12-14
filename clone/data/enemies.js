@@ -252,8 +252,8 @@ window.TL_DATA.enemySpecies = {
   // First met at Specialist (Dec 2026, 814 fights in Goliath Mech Armor, so the low ends are
   // estimates (~): armor 35 blocked those rolls). Armor from Vulcan Cannon hits (41-50 a shot).
   // Dragoons' Shield Battery works like a shield: armor, then half of the rest.
-  "Dragoon":            { id: "dragoon",      unitType: "Ground", weapon: "Antimatter Cannon", armorName: "Shield Battery", baseHp: 175, armor: 13, hasEnergyShield: true, damageByLevel: { 1: [25, 44] /*VERIFIED: 25-43 in 67 hits through Firebat, 44 through Goliath, power hits x45*/, 2: [56, 75] /*Corporal: 62 hits through armor 45, 56-75, never a miss*/ } },
-  "Wounded Dragoon":    { id: "wounded_dragoon", unitType: "Ground", weapon: "Antimatter Cannon", armorName: "Shield Battery", baseHp: 87.5, armor: 11, hasEnergyShield: true, damageByLevel: { 1: [20, 39] /*VERIFIED: 58 hits through Firebat, 20-39*/, 2: [48, 67] /*VERIFIED at Corporal: 1,262 hits, power hits x68*/, 3: [82, 101] /*~ Corporal: 8 hits, 82-101*/ } },
+  "Dragoon":            { id: "dragoon",      unitType: "Ground", weapon: "Antimatter Cannon", armorName: "Shield Battery", baseHp: 175, armor: 13, hasEnergyShield: true, damageByLevel: { 1: [25, 44] /*VERIFIED: 25-43 in 67 hits through Firebat, 44 through Goliath, power hits x45*/, 2: [56, 75] /*Corporal: 112 hits through armor 45, 56-75, never a miss*/ } },
+  "Wounded Dragoon":    { id: "wounded_dragoon", unitType: "Ground", weapon: "Antimatter Cannon", armorName: "Shield Battery", baseHp: 87.5, armor: 11, hasEnergyShield: true, damageByLevel: { 1: [20, 39] /*VERIFIED: 58 hits through Firebat, 20-39*/, 2: [48, 67] /*VERIFIED at Corporal: 1,425 hits, power hits x68*/, 3: [82, 101] /*~ Corporal: 11 hits, 82-101*/ } },
   "Guardian":           { id: "guardian",     unitType: "Air",    weapon: "Bio Toxins",      armorName: "Carapace",       baseHp: 100,  armor: 11 /*VERIFIED directly: Hellfire 46-60 did 35-49*/, damageByLevel: { 1: [35, 44] /*VERIFIED: 43 hits through Firebat*/ } },
   "Rogue Wraith Fighter": { id: "rogue_wraith", unitType: "Air",  weapon: "Ground Blast Laser", armorName: "Cloaking",     baseHp: 100,  armor: 4 /*VERIFIED directly: Hellfire did 42-56*/, damageByLevel: { 1: [20, 39] /*VERIFIED: 70 hits through Firebat, 20-39 (was 18-39)*/ } }
 };
@@ -308,16 +308,17 @@ window.TL_DATA.rankEnemyPools = {
     { species: "Mutalisk",             level: 2, weight: 28,  exp: [1136, 4288], credits: [140, 174] },
     { species: "Zealot",               level: 2, weight: 25,  exp: [1320, 3176], credits: [140, 165] }
   ],
-  4: [ // Corporal (first 1,063 searches, 980 fights, Vulcan Cannon + Seige Tank Armor). Every kill paid 330-387 credits.
-    { species: "Wounded Dragoon",      level: 2, weight: 239, exp: [3300, 10860], credits: [330, 377] },
-    { species: "Hydralisk",            level: 4, weight: 204, exp: [3300, 7840],  credits: [330, 357] },
-    { species: "Mutalisk",             level: 3, weight: 147, exp: [3350, 10310], credits: [330, 387] },
-    { species: "Dragoon",              level: 2, weight: 98,  exp: [7840, 15250] /*first 5 kills: pays about twice the others*/, credits: [330, 382] },
-    { species: "Overlord",             level: 3, weight: 87,  exp: [3350, 8890],  credits: [330, 372] },
-    { species: "Guardian",             level: 1, weight: 81,  exp: [3350, 11370], credits: [330, 364] },
-    { species: "Mutalisk",             level: 2, weight: 46,  exp: [3380, 10300], credits: [331, 364] },
-    { species: "Hydralisk",            level: 3, weight: 43,  exp: [3390, 7830],  credits: [330, 353] },
-    { species: "Wounded Dragoon",      level: 3, weight: 20,  exp: [3400, 11000] /*~ none killed yet*/, credits: [330, 380] /*~*/ },
-    { species: "Rogue Wraith Fighter", level: 1, weight: 15,  exp: [3490, 10750], credits: [330, 347] }
+  4: [ // Corporal (first 1,211 searches, 1,117 fights, Vulcan Cannon + Seige Tank Armor). Kills paid 330-387 credits
+       // (one Level 3 Wounded Dragoon paid 409).
+    { species: "Wounded Dragoon",      level: 2, weight: 273, exp: [3300, 10920], credits: [330, 377] },
+    { species: "Hydralisk",            level: 4, weight: 236, exp: [3300, 7840],  credits: [330, 357] },
+    { species: "Mutalisk",             level: 3, weight: 169, exp: [3350, 10320], credits: [330, 387] },
+    { species: "Dragoon",              level: 2, weight: 113, exp: [6240, 15250] /*17 kills: pays about twice the others*/, credits: [330, 385] },
+    { species: "Overlord",             level: 3, weight: 95,  exp: [3350, 8890],  credits: [330, 372] },
+    { species: "Guardian",             level: 1, weight: 91,  exp: [3350, 11370], credits: [330, 364] },
+    { species: "Mutalisk",             level: 2, weight: 51,  exp: [3380, 10300], credits: [331, 364] },
+    { species: "Hydralisk",            level: 3, weight: 51,  exp: [3390, 7830],  credits: [330, 353] },
+    { species: "Wounded Dragoon",      level: 3, weight: 22,  exp: [3400, 11000] /*~ one kill: 7,950*/, credits: [330, 410] /*~ one kill: 409*/ },
+    { species: "Rogue Wraith Fighter", level: 1, weight: 16,  exp: [3490, 10750], credits: [330, 347] }
   ]
 };
