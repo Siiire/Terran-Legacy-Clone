@@ -18,7 +18,10 @@ window.TL_DATA.ranks = [
   // VERIFIED live 2026-12-13: the card says "Corporal"; max HP 275 (Buy Life: 840 credits for +120 = 7 a point);
   // 99,036 exp to the next rank; hospital 2.5 credits a point. First two kills paid 330 and 340 credits.
   { name: "Corporal",            maxHpCap: 275,      expNext: 99036,        enemyTier: 4,  creditBase: 335,   creditSpread: 40 /*~*/, verified: true  },
-  { name: "Sergeant",            maxHpCap: 600,      expNext: 350000,       enemyTier: 5,  creditBase: 420,   creditSpread: 200, verified: false },
+  // VERIFIED live 2026-12-14: "You are now a Sergeant". One Buy Life click paid 1,624 credits for +203 HP (8 a point)
+  // and left "You can still buy 37 more HP for more 296 credits": cap 515. 234,339 experience to the next rank.
+  // The hospital charged 3 a point. First kills paid 508-543 credits (creditBase/Spread from three kills only).
+  { name: "Sergeant",            maxHpCap: 515,      expNext: 234339,       enemyTier: 5,  creditBase: 505,   creditSpread: 45 /*~*/, verified: true },
   // VERIFIED: Staff Sergeant = 1000 HP
   { name: "Staff Sergeant",      maxHpCap: 1000,     expNext: 1200000,      enemyTier: 6,  creditBase: 680,   creditSpread: 280, verified: true  },
   // VERIFIED: Master Sergeant = 2000 HP

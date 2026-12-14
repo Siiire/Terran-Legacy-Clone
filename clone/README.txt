@@ -1,4 +1,4 @@
-TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.27, ZERO NODE)
+TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.28, ZERO NODE)
 ==========================================================================
 
 HOW TO RUN
@@ -7,6 +7,14 @@ Extract this ZIP and double-click `index.html` in any browser.
 No Node, Python, or web server required!
 Default account: User ID `marine` (blank password), or click "Create a new character".
 Any v1 or v2 localStorage saves are migrated automatically.
+
+WHAT'S NEW IN v3.28 (first minutes at the sixth rank, Sergeant)
+-------------------------------------------------
+- Sergeant measured: max HP 515 (the clone had guessed 600), 234,339 experience to the next rank (guess was 350,000).
+  Buy Life cost 8 credits a point and the hospital 3, as the formulas predicted. Kills pay a little over 500 credits.
+- One Buy Life click bought 203 of the 240 points and the game then offered the other 37: why it stopped there is open.
+- Sergeant enemies are still the old guesses; the measured list replaces them as it is recorded. First seen:
+  Level 3 Mutalisk and Level 3 Overlord, hitting as they did at Corporal.
 
 WHAT'S NEW IN v3.27 (Corporal wrap-up: 2,378 searches)
 -------------------------------------------------

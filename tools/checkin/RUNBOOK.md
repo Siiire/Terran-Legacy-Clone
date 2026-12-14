@@ -276,3 +276,17 @@ too small (see the Status log). Whether that also explains the Overlord case is 
   a heal-blocked bot never runs (by design). Fixed in tl-bot-settings at 13:36Z: bankKeep 2000, withdrawBelow 500,
   bankAbove 4000, bankTripAbove 6000 (keep these at the next rank too; heals cost more there). fightForData stays on.
   Clone v3.27 built (not yet pushed). Corporal: 2,378 searches, deaths 65 (59 power, 6 ordinary), caves 41.
+- 2026-12-14 09:40 local: fightForData switched OFF at 14:41Z (Dragoon L2 41 kills, Wounded Dragoon L3 8 kills and
+  59 of my hits: enough; the long fights cost about 3 power-hit deaths per half hour). Count 156 of 300 at search
+  2,502 (due 2,646), no ordinary death since 13:18:40Z. Corporal deaths 71 (65 power, 6 ordinary). Pushed at 14:10Z.
+- 2026-12-14 10:45 local: **PROMOTED TO SERGEANT** at 15:45:26Z after the Corporal checklist was met (2,669 searches,
+  323 without an ordinary death; checklist written out in checkin-2026-12-14-1044.md). autoPromote switched off and
+  promoteFromRank cleared at 15:45:40Z. Sergeant: max HP 478 after the bot's one Buy Life click (+203 for 1,624, 8 a
+  point); the game says 37 more HP can be bought for 296 (cap 515): the bot does not click twice, the owner has been
+  told. Exp 185,165 of 234,339 for the next rank (carries over), so the "enough experience" news will come within a
+  few kills: DO NOT promote; Sergeant's checklist starts from zero. Hospital 3 a point. Kills pay 508-543 credits.
+  Speed normal. Settings: maxActions, lockerArmor TANKA, autoPromote false, promoteFromRank "", bankKeep 2000,
+  withdrawBelow 500, bankAbove 4000, bankTripAbove 6000. Plan corporal-wrapup-1 step 1 (Vulcan; leave it).
+  Phase 4 at Sergeant: first goal 1,000 searches (enemy list, rewards, which enemies get through armor 45); rebuild
+  the clone's Sergeant pool (rankEnemyPools[5], new) at about 300, 600 and 1,000 searches. Clone v3.28 built.
+  No forced push for the promotion: the owner asked for pushes every four hours; it goes with the next one (about 13:00).

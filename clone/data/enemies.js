@@ -314,7 +314,7 @@ window.TL_DATA.rankEnemyPools = {
     { species: "Mutalisk",             level: 3, weight: 319, exp: [3300, 10320], credits: [330, 387] },
     { species: "Dragoon",              level: 2, weight: 205, exp: [4330, 15250] /*36 kills: the best-paying kind*/, credits: [330, 385] },
     { species: "Overlord",             level: 3, weight: 184, exp: [3300, 9090],  credits: [330, 372] },
-    { species: "Guardian",             level: 1, weight: 176, exp: [3350, 11370], credits: [330, 364] },
+    { species: "Guardian",             level: 1, weight: 176, exp: [3350, 11470], credits: [330, 364] },
     { species: "Hydralisk",            level: 3, weight: 111, exp: [3310, 7830],  credits: [330, 353] },
     { species: "Mutalisk",             level: 2, weight: 104, exp: [3340, 10300], credits: [331, 364] },
     { species: "Wounded Dragoon",      level: 3, weight: 63,  exp: [3840, 9540] /*6 kills*/, credits: [342, 409] /*6 kills*/ },
