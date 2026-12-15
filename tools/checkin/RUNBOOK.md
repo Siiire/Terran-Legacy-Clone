@@ -214,6 +214,36 @@ weaker-armor step; it does not matter when armor only gets stronger.
 UPDATE 08:34: a second fight-to-the-death (Level 2 Dragoon, armor 45) was caused by the heal-block rule with bankKeep
 too small (see the Status log). Whether that also explains the Overlord case is not checked: the bot had 1,743 credits then.
 
+### Phase 4a: Staff Sergeant, kills of the kinds the bot runs from (started 2026-12-15 04:10 local)
+
+Why: at 1,042 searches the enemy list is stable (the same eleven kinds since the first 105 searches), but four kinds
+have no rewards on record because the bot runs from them on sight: Level 2 Guardian (111 met, 0 killed), Level 3
+Dragoon (118 met, 0), Level 4 Wounded Dragoon (35 met, 0), Level 4 Rogue Wraith Fighter (42 met, 1).
+
+Reasoning: the Vulcan fires twice a click and about 7.5% of its shots are power hits (205 of 2,740 on the Overlord);
+a power hit does the shot's damage x 50 (seen: 950 = 19 x 50, 1,000 = 20 x 50). One power hit therefore kills a
+Guardian (700 health, my shots 15-19), a Level 4 Rogue Wraith Fighter (700, shots 19-22) and a Level 4 Wounded
+Dragoon (612, shots 17-18) outright. The bot only has to stay in the fight: about 7 clicks on average until the
+first power hit. The Guardian hits for 21-30 through the Seige Tank Armor, the other two for 47-66, against 755 health.
+The Level 3 Dragoon (1,225 health, my shots 14-18 = 700-900 on a power hit) needs two power hits, or one plus about
+13 clicks of ordinary shots, while it hits for 49-68: roughly a 40% chance per fight and about 600 health lost each
+time. Step 1 leaves it out; step 2 tries it for a limited time.
+
+Step 1 (now): `tl-bot-settings.fightForData = true` and `tl-bot-settings.alwaysRunFrom = ["Level 3 Dragoon"]`;
+nothing else changes (Vulcan + Seige Tank Armor, fast speed, promotion off). The bot fights every other kind until
+its health is within 3 of that enemy's biggest hits, then runs.
+Expected cost: about 140 more hits taken per 100 searches, so about two more power-hit deaths per 100 searches.
+Done when Guardian, Level 4 Wounded Dragoon and Level 4 Rogue Wraith Fighter have 15 kills each, or after 3 hours
+(07:10 local) with whatever there is (the last two are each met about once in 27 searches).
+
+Step 2: remove `alwaysRunFrom` for up to 2 hours or 8 Level 3 Dragoon kills, whichever comes first; if it has no
+kill after 25 fights, stop and record the kind as not killable with this gear.
+
+Stop rule for both steps: if ORDINARY deaths trip the brake (3 in 50 searches) twice, set `fightForData` false and
+put the kind that caused them into `alwaysRunFrom`. When done: delete both keys from `tl-bot-settings`.
+
+At each check-in: kills, rewards and my shot range for the four kinds; deaths split into power and ordinary.
+
 ## Known facts for decisions
 
 - Armor values: Standard 3, Advanced 6, Firebat 12, L1 Energy Shield 5 + halves, Vulture 20, Goliath 35, Seige Tank 45.
@@ -517,3 +547,34 @@ too small (see the Status log). Whether that also explains the Overlord case is 
   Dinner w/ Potatoes), none used. Met/killed: L3 Overlord 98/93, L3 Dragoon 45/0, L2 Guardian 43/0, L5 Hydralisk
   41/41, L2 Wounded Dragoon 36/32, L3 Mutalisk 22/20, L4 Mutalisk 22/22, L4 Wounded Dragoon 17/0, L4 Hydralisk 16/16,
   L3 Hydralisk 11/11, L4 Rogue Wraith Fighter 9/1.
+- 2026-12-15 00:56 local: Staff Sergeant 490 searches, same 11 kinds, 10 deaths (all power hits), bank 1,288,549,
+  max health 755. Items: 48 finds in 490 searches, same four kinds, none used. Met/killed: L3 Overlord 132/127,
+  L5 Hydralisk 55/55, L2 Guardian 55/0, L3 Dragoon 52/0 (50-68), L2 Wounded Dragoon 42/37, L3 Mutalisk 26/23,
+  L4 Mutalisk 24/24, L4 Hydralisk 24/24, L4 Wounded Dragoon 19/0 (48-66), L3 Hydralisk 14/14, L4 RWF 14/1 (48-64).
+- 2026-12-15 01:28 local: Staff Sergeant 557 searches, same 11 kinds, 13 deaths (all power hits), bank 1,312,725,
+  max health 755. Items: 58 finds in 557 searches, same four kinds, none used. Met/killed: L3 Overlord 145/139,
+  L3 Dragoon 62/0, L2 Guardian 62/0, L5 Hydralisk 60/60, L2 Wounded Dragoon 49/42, L3 Mutalisk 29/27, L4 Mutalisk
+  27/26, L4 Hydralisk 26/26, L4 Wounded Dragoon 22/0, L4 RWF 18/1, L3 Hydralisk 17/17.
+- 2026-12-15 02:00 local: Staff Sergeant 655 searches, same 11 kinds, 14 deaths (all power hits), bank 1,358,400,
+  max health 755. Items: 66 finds in 655 searches, same four kinds, none used. Met/killed: L3 Overlord 175/169,
+  L5 Hydralisk 73/73, L3 Dragoon 70/0, L2 Guardian 69/0, L2 Wounded Dragoon 57/51, L4 Mutalisk 33/31, L3 Mutalisk
+  32/30, L4 Hydralisk 28/28, L4 Wounded Dragoon 25/0, L3 Hydralisk 22/22, L4 RWF 22/1.
+- 2026-12-15 02:32 local: Staff Sergeant 739 searches, same 11 kinds, 16 deaths (all power hits), bank 1,387,814,
+  max health 755. Items: 72 finds in 739 searches, same four kinds, none used. Met/killed: L3 Overlord 198/191,
+  L3 Dragoon 80/0, L2 Guardian 79/0, L5 Hydralisk 77/77, L2 Wounded Dragoon 63/56, L3 Mutalisk 37/35, L4 Mutalisk
+  37/34, L4 Hydralisk 33/33, L3 Hydralisk 28/28, L4 Wounded Dragoon 27/0, L4 RWF 26/1 (47-65).
+- 2026-12-15 03:04 local: Staff Sergeant 833 searches, same 11 kinds, 18 deaths (all power hits), bank 1,429,946,
+  max health 755. Items: 83 finds in 833 searches, same four kinds, none used. Met/killed: L3 Overlord 225/217,
+  L3 Dragoon 92/0, L2 Guardian 88/0, L5 Hydralisk 86/86, L2 Wounded Dragoon 73/64, L4 Mutalisk 40/37, L3 Mutalisk
+  38/36, L4 Hydralisk 35/35, L3 Hydralisk 33/33, L4 RWF 33/1, L4 Wounded Dragoon 30/0.
+- 2026-12-15 03:36 local: Staff Sergeant 962 searches, same 11 kinds, 18 deaths (all power hits; none this half
+  hour), bank 1,478,741, max health 755. Items: 95 finds in 962 searches, same four kinds, none used. Met/killed:
+  L3 Overlord 246/237, L3 Dragoon 108/0 (49-68), L2 Guardian 103/0, L5 Hydralisk 97/97, L2 Wounded Dragoon 84/75,
+  L4 Mutalisk 50/47, L3 Mutalisk 44/42, L3 Hydralisk 44/44, L4 Hydralisk 42/42, L4 RWF 39/1 (47-66), L4 Wounded
+  Dragoon 33/0 (48-66). Shop lists as recorded in play: armor shop tops out at Adamite Vest 1,435,200 (armor 55);
+  Bob's Guns at Flak Cannon 9,500,000 (215-240, ground and air).
+- 2026-12-15 04:09 local: Staff Sergeant 1,042 searches, same 11 kinds (stable since the first 105 searches),
+  20 deaths (all power hits), bank 1,514,088, max health 755. Items: 99 finds, same four kinds, none used.
+  **Staff Sergeant Phase 4a step 1 started at 09:11Z**: fightForData true, alwaysRunFrom ["Level 3 Dragoon"].
+  Baseline met/killed: L2 Guardian 111/0, L3 Dragoon 118/0, L4 Wounded Dragoon 35/0, L4 RWF 42/1. Step 1 ends at
+  15 kills each of Guardian, L4 Wounded Dragoon, L4 RWF or at 07:10 local (12:10Z); then step 2 (L3 Dragoon try).

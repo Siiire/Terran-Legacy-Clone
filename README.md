@@ -44,7 +44,7 @@ Download the repository and open `clone/index.html` in a browser.
 
 ## Status
 
-Updated 2026-12-14. Clone version: 3.32.
+Updated 2026-12-15. Clone version: 3.32.
 
 | Rank | State of the measurements |
 |---|---|
@@ -54,7 +54,7 @@ Updated 2026-12-14. Clone version: 3.32.
 | Specialist | Measured, in several armors. |
 | Corporal | Measured: 2,669 searches, ten enemy kinds, every kind with kills, rewards and damage range. |
 | Sergeant | Measured: 2,350 searches, eleven enemy kinds, every kind with kills, rewards and damage range. |
-| Staff Sergeant | Reached on 2026-12-14; measuring has just started. Known so far: maximum HP 995, Buy Life 9 credits a point, hospital 3.5 a point, enemy HP seven times the base. Not in the clone yet. |
+| Staff Sergeant | In progress since 2026-12-14: 1,042 searches, eleven enemy kinds, three of them new (Level 3 Dragoon, Level 4 Wounded Dragoon, Level 4 Rogue Wraith Fighter). Known: maximum HP 995, Buy Life 9 credits a point, hospital 3.5 a point, enemy HP seven times the base, about 900 credits a kill. Kills of four kinds still missing. Not in the clone yet. |
 | Master Sergeant and above | Not reached yet. The clone uses estimates there. |
 
 Measured from live play and built into the clone:
@@ -75,7 +75,7 @@ New in version 3.32, from the second account's fights with no armor and bare han
 used to hide (Level 1 Hydralisk 1-14, Level 1 Pair of Broodlings 1-4, the Drone's roll of 0-2 where a 0 is a
 miss), fist damage (rolls 1-5), and enemy lists for Recruit and Private that count both accounts' fights.
 
-Carried items start to drop at Staff Sergeant, about one search in thirteen (none dropped in more than 6,000
+Carried items start to drop at Staff Sergeant, about one search in ten (none dropped in more than 6,000
 searches from Recruit to Sergeant). Seen so far: Medium Stimpak, Light Stimpak, Lottery Ticket and
 Turkey Dinner w/ Potatoes; a marine carries
 one at a time. What they do when used is not recorded yet, and they are not in the clone yet.
