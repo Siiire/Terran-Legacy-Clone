@@ -21,9 +21,8 @@ version is checked against the latest data.
 
 ## Built with AI, updated automatically
 
-This project is AI-assisted. Claude (Anthropic's AI model) wrote most of the
-code under the owner's direction: the recorder and autoplayer, the analyzer
-and the clone's updates.
+This project is AI-assisted. Claude wrote most of the
+code: the recorder and autoplayer, the analyzer and the clone's updates.
 
 It is also automated. While the autoplayer plays the live game, Claude checks
 the recorded data every 30 minutes, updates the clone when a measurement
