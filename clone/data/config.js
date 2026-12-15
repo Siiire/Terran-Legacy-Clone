@@ -6,7 +6,6 @@ window.TL_DATA.config = {
   // Authentic timers (in seconds)
   stasisSeconds: 300,               // VERIFIED 1:1 — 5 minutes ("5 minutess")
   stasisRapidWindowSeconds: 15,     // Rapid-fire click window for stasis easter-egg sequence
-  itemDropExpireSeconds: 45,        // Time before an unclaimed Wastelands item find disappears
 
   // Anti-Bot ("Bot-Killer") CAPTCHA settings (VERIFIED 1:1 — login & every ~800 turns)
   captchaEnabled: true,
@@ -64,9 +63,10 @@ window.TL_DATA.config = {
   searchAmexChance: 0.013,          // American Express card: a joke, nothing gained (VERIFIED text)
   searchSignChance: 0.016,          // "Stop Reading" sign: a joke, nothing lost (VERIFIED text)
   searchCaveChance: 0.014,          // Cave on a hillside: takes you into the Forbidden Armor Locker (any rank)
-  // MEASURED (2026-12-15): items start to drop at Staff Sergeant: 115 finds in 1,213 searches there (9.5%), and
-  // not one in more than 6,000 searches from Recruit to Sergeant.
-  searchItemFindChance: 0.095,
+  // MEASURED (2026-12-15): items start to drop at Staff Sergeant: 169 finds in 2,185 searches there (7.7%), and
+  // not one in more than 6,000 searches from Recruit to Sergeant. (v3.33-3.34 said 9.5%: the recording's search
+  // counter left the item finds themselves out, so the rate was taken over too few searches.)
+  searchItemFindChance: 0.077,
   itemDropMinRankIndex: 6,          // Staff Sergeant
   itemDropOnlySeen: true,          // hand out only the four items seen in live play (see items.js)
   // MEASURED: 11 times in 5,134 fight rounds (0.21%), at the start of a round or of a run:

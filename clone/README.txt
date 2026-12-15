@@ -1,4 +1,4 @@
-TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.34, ZERO NODE)
+TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.36, ZERO NODE)
 ==========================================================================
 
 HOW TO RUN
@@ -7,6 +7,30 @@ Extract this ZIP and double-click `index.html` in any browser.
 No Node, Python, or web server required!
 Default account: User ID `marine` (blank password), or click "Create a new character".
 Any v1 or v2 localStorage saves are migrated automatically.
+
+WHAT'S NEW IN v3.36 (first item texts from live play)
+----------------------------------------------------
+- The card shows "[?] [use] [drop]" during a fight as well, as the original does (4,016 recorded fight pages).
+  v3.35 hid "[use]" and "[drop]" in a fight; that was a misreading and is undone. What the two links do during a
+  fight has not been recorded yet; here they work as they do outside one.
+- "[?]" now answers in the original's words: "You examine your Turkey Dinner w/ Potatoes.. Immediately restores
+  750 HP". The four kinds seen so far have their recorded text (Lottery Ticket: "Cash me in, you may win a
+  prize!"; Light Stimpak 250 HP; Medium Stimpak 500 HP).
+- Using a Turkey Dinner prints the recorded lines ("You use the Turkey Dinner w/ Potatoes..." / "Yummmm! Much
+  better!") and heals 750, capped at maximum health. A Stimpak or a Lottery Ticket being used with a result has
+  not been recorded yet.
+
+WHAT'S NEW IN v3.35 (fixes from a review of v3.34)
+-------------------------------------------------
+- Item finds happen on 7.7% of searches at Staff Sergeant, not 9.5%. The recording's search counter did not count
+  the item finds themselves, so the earlier rate was taken over too few searches (169 finds in 2,185 searches).
+- (Undone in v3.36.) The card showed "[use]" and "[drop]" only outside a fight.
+- Picking up, ignoring, using and dropping an item now count as turns like every other click.
+- "Until Death" also hides dodge lines, not only hits and misses.
+- A level of an enemy that was never met, lying between two measured levels, now gets a range in between instead of
+  the next level's. Level 3 Rogue Wraith Fighter is set to 82-101 as an estimate: the Wounded Dragoon's Level 3,
+  because the two kinds have identical ranges at Levels 1, 2 and 4.
+- Removed the leftovers of the old 45-second item timer.
 
 WHAT'S NEW IN v3.34 (Staff Sergeant: every enemy kind now has kills and rewards)
 -------------------------------------------------
@@ -30,7 +54,7 @@ WHAT'S NEW IN v3.33 (Staff Sergeant reached: items drop; the second account's ru
     Level 3 Dragoon              rolls 94-113 (61 hits; a 7,410 power hit = 65 x 114), 1,225 HP
     Level 4 Wounded Dragoon      rolls 92-111 (55 hits; a 7,168 power hit = 64 x 112), 612 HP
     Level 4 Rogue Wraith Fighter rolls 92-111 (36 hits), 700 HP
-- Carried items now drop, from Staff Sergeant on, on about one search in ten (115 finds in 1,213 searches; none in
+- Carried items now drop, from Staff Sergeant on (see v3.35 for the corrected rate; none in
   more than 6,000 searches at the six ranks below). The find is its own page, worded as in the original:
   "You have found a common Lottery Ticket." / "Will you pickup the Lottery Ticket or ignore it? (You already have
   a Medium Stimpak. You can only carry one item.)" with the menu Pickup / Use Current Item / Wastelands / Base, and

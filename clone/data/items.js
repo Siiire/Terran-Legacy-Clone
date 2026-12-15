@@ -2,8 +2,10 @@
 // SEEN IN LIVE PLAY (Staff Sergeant, 2026-12-15, 115 finds): Medium Stimpak 38, Lottery Ticket 29, Light Stimpak 27,
 // Turkey Dinner w/ Potatoes 21. Each was announced as "common". Those four carry `seen: true` and their weight is
 // the number of finds. The other ten come from old forum posts and have never dropped in our recordings: they stay
-// in the list but are not handed out (config: itemDropOnlySeen). What any item does when used has NOT been recorded
-// live; every effect below is from the forum.
+// in the list but are not handed out (config: itemDropOnlySeen).
+// RECORDED LIVE (2026-12-15): the [?] text of the four seen kinds, and the Turkey Dinner's use (three times: heals
+// 750, capped at maximum health; "You use the Turkey Dinner w/ Potatoes..." / "Yummmm! Much better!"). NOT recorded
+// yet: a Stimpak or a Lottery Ticket being used with a result. Everything else below is from the forum.
 window.TL_DATA = window.TL_DATA || {};
 
 window.TL_DATA.items = [
@@ -17,7 +19,7 @@ window.TL_DATA.items = [
     weight: 29, // finds in live play
     seen: true,
     rarity: "common",
-    description: "Earn random credits $$$ amount"
+    description: "Cash me in, you may win a prize!" // VERIFIED [?] text
   },
   {
     id: "light_stimpak",
@@ -28,7 +30,7 @@ window.TL_DATA.items = [
     weight: 27, // finds in live play
     seen: true,
     rarity: "common",
-    description: "Restores 250 HP"
+    description: "Immediately restores 250 HP" // VERIFIED [?] text
   },
   {
     id: "medium_stimpak",
@@ -39,7 +41,7 @@ window.TL_DATA.items = [
     weight: 38, // finds in live play
     seen: true,
     rarity: "common",
-    description: "Restores 500 HP"
+    description: "Immediately restores 500 HP" // VERIFIED [?] text
   },
   {
     id: "turkey_dinner",
@@ -50,7 +52,8 @@ window.TL_DATA.items = [
     weight: 21, // finds in live play
     seen: true,
     rarity: "common",
-    description: "Restores 750 HP"
+    description: "Immediately restores 750 HP", // VERIFIED [?] text
+    useLine: "Yummmm! Much better!" // VERIFIED
   },
   {
     id: "nuke_cola",

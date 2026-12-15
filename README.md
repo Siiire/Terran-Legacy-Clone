@@ -44,7 +44,7 @@ Download the repository and open `clone/index.html` in a browser.
 
 ## Status
 
-Updated 2026-12-15. Clone version: 3.34.
+Updated 2026-12-15. Clone version: 3.36.
 
 | Rank | State of the measurements |
 |---|---|
@@ -54,22 +54,30 @@ Updated 2026-12-15. Clone version: 3.34.
 | Specialist | Measured, in several armors. |
 | Corporal | Measured: 2,669 searches, ten enemy kinds, every kind with kills, rewards and damage range. |
 | Sergeant | Measured: 2,350 searches, eleven enemy kinds, every kind with kills, rewards and damage range. |
-| Staff Sergeant | Measured so far: 1,671 searches, eleven enemy kinds (three new: Level 3 Dragoon, Level 4 Wounded Dragoon, Level 4 Rogue Wraith Fighter), every kind with kills, rewards and damage range. Maximum HP 995, Buy Life 9 credits a point, hospital 3.5 a point, enemy HP seven times the base, 880-971 credits a kill. Last checks before the promotion. |
+| Staff Sergeant | Measured: about 2,200 searches, eleven enemy kinds (three new: Level 3 Dragoon, Level 4 Wounded Dragoon, Level 4 Rogue Wraith Fighter), every kind with kills, rewards and damage range. Maximum HP 995, Buy Life 9 credits a point, hospital 3.5 a point, enemy HP seven times the base, 880-971 credits a kill. Last checks before the promotion. |
 | Master Sergeant and above | Not reached yet. The clone uses estimates there. |
 
 Measured from live play and built into the clone:
 
 - which enemies appear at each rank and how often, their HP, armor and shields, and the damage range of every
-  enemy level met (the newest: Level 5 Hydralisk 38-51, Level 4 Mutalisk 65-74, Level 2 Guardian 66-75,
-  Level 2 Rogue Wraith Fighter 48-67);
-- experience and credits per kill for every enemy kind up to Sergeant, including the three the recording used to run from;
+  enemy level met (the newest, from Staff Sergeant: Level 3 Dragoon 94-113, Level 4 Wounded Dragoon 92-111,
+  Level 4 Rogue Wraith Fighter 92-111);
+- experience and credits per kill for every enemy kind up to Staff Sergeant, including the ones the recording used to run from;
 - weapons up to the Vulcan Cannon and armor up to the Seige Tank Armor, including energy shields, weapons that are
   weak against ground or air targets, and power hits in both directions;
-- hospital and Buy Life prices, maximum HP per rank up to Sergeant (515), experience needed per rank;
+- hospital and Buy Life prices, maximum HP per rank up to Staff Sergeant (995), experience needed per rank;
 - what the Wastelands hand out besides fights (Visa and Amex cards, signs, the cave to the Forbidden Armor Locker)
   and how often;
 - the base pages: the Dark Corner is a bounty service and opens at Corporal, as does the MP Arena; the Barracks
   with its Flirt, News, Top Marines, Pager and Casino pages.
+
+New in version 3.36: the first item texts from live play. Looking at an item answers in the original's words
+("You examine your Turkey Dinner w/ Potatoes.. Immediately restores 750 HP"), a Turkey Dinner heals 750 up to the
+maximum with its recorded lines, and the card shows [?] [use] [drop] during a fight as the original does
+(version 3.35 hid two of them; that was a misreading of the recordings).
+
+New in version 3.35, after a review of 3.34: the item-find rate corrected to 7.7% of searches (the recording had
+not counted item finds as searches) and an in-between estimate for enemy levels that were never met.
 
 New in version 3.34: the Staff Sergeant enemy list rebuilt from 1,541 fights, with kills and rewards for the
 four kinds the recording used to run from (the Level 3 Dragoon pays best and is the most dangerous).
@@ -80,7 +88,7 @@ Specialist and open one promotion later); "Until Death" showing only the outcome
 account's no-armor pass through Private First Class, which confirmed the ranges there and corrected one
 (Level 1 Zealot 12-19).
 
-Carried items start to drop at Staff Sergeant, about one search in ten (none dropped in more than 6,000
+Carried items start to drop at Staff Sergeant, about one search in thirteen (none dropped in more than 6,000
 searches from Recruit to Sergeant). Seen so far: Medium Stimpak, Light Stimpak, Lottery Ticket and Turkey Dinner w/
 Potatoes; a marine carries one at a time. The clone hands out these four in the measured proportions. What they do
 when used is not recorded yet.
@@ -89,8 +97,9 @@ Not seen in live play yet: the hidden weapon shop, betting in the Casino, sendin
 the MP Arena, and every rank above Staff Sergeant.
 
 Open questions: how much one Buy Life click can buy (six recorded purchases bought everything on offer, two
-bought less with money to spare, and no rule explains both), what each item does when used, and how often enemy
-power hits come. Settled by a second test: the Dark Corner keeps half of the bounty as its fee.
+bought less with money to spare, and no rule explains both), what a Stimpak or a Lottery Ticket does when used
+(the Turkey Dinner is recorded; later clicks on [use] did nothing and the reason is not known yet), what [use] and
+[drop] do during a fight, and how often enemy power hits come. Settled by a second test: the Dark Corner keeps half of the bounty as its fee.
 
 This is a fan preservation project and is not affiliated with NetNexus or
 Blizzard Entertainment.

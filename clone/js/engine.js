@@ -246,7 +246,7 @@
       stasisLastClickMs: 0,
       ericaLockoutUntil: 0,
       activeEnemy: null,
-      pendingDrop: null, // { itemId, expiresAt }
+      pendingDrop: null, // { itemId } while the item-find page is open
       bankHistory: [],
       newsLog: [
         "Terran Legacy Classic (Local Edition) initialized.",
@@ -584,15 +584,6 @@
     const now = Date.now();
     let dirty = false;
 
-    if (state.pendingDrop && now >= state.pendingDrop.expiresAt) {
-      const dropped = getItem(state.pendingDrop.itemId);
-      state.pendingDrop = null;
-      if (dropped) {
-        log(`The ${dropped.name} disappears into the dust.`, "white");
-      }
-      dirty = true;
-    }
-
     const item = getItem(state.itemId);
     if (item && item.effect === "regen" && state.location !== "stasis" && state.hp > 0 && state.hp < state.maxHp) {
       const elapsedSec = Math.floor((now - (state.lastTickMs || now)) / 1000);
@@ -731,7 +722,14 @@
     if (t[level]) return t[level];
     const known = Object.keys(t).map(Number).sort((x, y) => x - y);
     const top = known[known.length - 1];
-    if (level < top) return t[known.find((k) => k >= level)];
+    if (level < top) {
+      // A level between two measured ones (or below the first): go in a straight line between the neighbours
+      // instead of jumping to the next measured level up.
+      const hi = known.find((k) => k >= level), lo = [...known].reverse().find((k) => k <= level);
+      if (lo == null) return t[hi];
+      const f = (level - lo) / (hi - lo);
+      return [Math.round(t[lo][0] + (t[hi][0] - t[lo][0]) * f), Math.round(t[lo][1] + (t[hi][1] - t[lo][1]) * f)];
+    }
     const last = t[top], before = t[known[known.length - 2]];
     // One step for both ends (the average of the two), so the spread of the last measured level is kept.
     // Separate steps let a small-sample difference narrow the range level after level (Zealot: 131-131 at Level 9).
@@ -1075,7 +1073,7 @@
       if (res !== "continue") break;
       safety++;
     }
-    const blow = /^(\*\*POWER HIT\*\*$|You hit the |You miss the |The .+ (hits you with|misses you))/;
+    const blow = /^(\*\*POWER HIT\*\*$|You hit the |You miss the |You have successfully dodged a blow|The .+ (hits you with|misses you))/;
     state.logs = state.logs.filter((l) => !(l.seq > mark && blow.test(l.text)));
     saveAccounts();
     render();
@@ -1112,6 +1110,7 @@
   // === ITEMS ===
   function pickupPendingDrop() {
     if (!state.pendingDrop) return;
+    if (recordTurn()) return;
     const drop = getItem(state.pendingDrop.itemId);
     state.pendingDrop = null;
     if (!drop) return;
@@ -1132,6 +1131,7 @@
 
   function leavePendingDrop() {
     if (!state.pendingDrop) return;
+    if (recordTurn()) return;
     const drop = getItem(state.pendingDrop.itemId);
     state.pendingDrop = null;
     state.location = "wastelands"; // leaving by the Wastelands link: no line of its own was recorded
@@ -1143,7 +1143,8 @@
   function inspectItem() {
     const item = getItem(state.itemId);
     if (!item) return;
-    log(`${item.name}: ${item.description}`, "gold");
+    // VERIFIED wording: "You examine your Turkey Dinner w/ Potatoes.. Immediately restores 750 HP"
+    log(`You examine your ${item.name}.. ${item.description}`, "white");
     saveAccounts();
     render();
   }
@@ -1151,13 +1152,21 @@
   function useItem() {
     const item = getItem(state.itemId);
     if (!item || !item.usable) return;
+    // NOT RECORDED: what [use] does during a fight (the link is there; nobody has pressed it in one yet).
+    // Here it works the same as outside a fight.
+    if (recordTurn()) return;
     if (item.effect === "heal") {
       if (state.hp >= state.maxHp) {
         log("You are already at full health.", "white");
       } else {
         const before = state.hp;
         state.hp = Math.min(state.maxHp, state.hp + item.value);
-        log(`You use ${item.name} and restore ${state.hp - before} HP.`, "green");
+        // VERIFIED for the Turkey Dinner: "You use the Turkey Dinner w/ Potatoes..." then "Yummmm! Much better!";
+        // health rises by the item's amount, capped at the maximum (313 -> 755 of 755, 508 -> 995 of 995), and the
+        // item is gone. The first line is assumed to be the same for the other healing items; their second line
+        // has not been recorded.
+        log(`You use the ${item.name}...`, "white");
+        if (item.useLine) log(item.useLine, "white");
         state.itemId = null;
       }
     } else if (item.effect === "lottery") {
@@ -1174,6 +1183,8 @@
   function dropItem() {
     const item = getItem(state.itemId);
     if (!item) return;
+    // NOT RECORDED: what [drop] does during a fight (the link is there). Here it works the same as outside one.
+    if (recordTurn()) return;
     log(`You dropped your ${item.name}.`, "white");
     state.itemId = null;
     saveAccounts();
@@ -2104,6 +2115,8 @@
     let itemCellHtml = "No item";
     if (item) {
       itemCellHtml = `${escapeHtml(item.name)} <a class="tl-item-link" id="tl-item-info">[?]</a>`;
+      // VERIFIED (4,016 recorded fight pages): the card reads "Lottery Ticket [?] [use] [drop]" during a fight
+      // exactly as outside one. (v3.35 hid [use] and [drop] in a fight: that was a misreading.)
       if (item.usable) {
         itemCellHtml += `<a class="tl-item-link" id="tl-item-use">[use]</a>`;
       }
@@ -2141,29 +2154,11 @@
       document.getElementById("tl-item-info").addEventListener("click", inspectItem);
       const useBtn = document.getElementById("tl-item-use");
       if (useBtn) useBtn.addEventListener("click", useItem);
-      document.getElementById("tl-item-drop").addEventListener("click", dropItem);
+      const dropBtn = document.getElementById("tl-item-drop");
+      if (dropBtn) dropBtn.addEventListener("click", dropItem);
     }
 
     const inline = document.getElementById("tl-inline-panel");
-
-    if (state.pendingDrop && state.location === "wastelands") {
-      const drop = getItem(state.pendingDrop.itemId);
-      if (drop) {
-        const remSec = Math.max(0, Math.ceil((state.pendingDrop.expiresAt - Date.now()) / 1000));
-        const banner = document.createElement("div");
-        banner.className = "tl-drop-banner";
-        banner.innerHTML = `
-          <div>You see a <strong>${escapeHtml(drop.name)}</strong> on the ground! (${remSec}s left)</div>
-          <div class="tl-drop-actions">
-            <button type="button" class="tl-btn" id="tl-drop-take">Pick Up${state.itemId ? " (Replaces Current Item)" : ""}</button>
-            <button type="button" class="tl-btn" id="tl-drop-leave">Leave It</button>
-          </div>
-        `;
-        host.appendChild(banner);
-        document.getElementById("tl-drop-take").addEventListener("click", pickupPendingDrop);
-        document.getElementById("tl-drop-leave").addEventListener("click", leavePendingDrop);
-      }
-    }
 
     if (state.location === "combat" && state.activeEnemy) {
       const e = state.activeEnemy;

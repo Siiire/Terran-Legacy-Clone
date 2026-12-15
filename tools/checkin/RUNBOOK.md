@@ -119,6 +119,8 @@ Only when ALL of these hold for the current rank (write each line's evidence in 
    visited at this rank (gear swaps do this); no unexplained messages outstanding.
 5. The bot is wearing its best armor (Seige Tank Armor now), is running, and has not died in the last 300 searches in it.
 6. The clone has been updated with this rank's numbers and published.
+7. (added 2026-12-15) From Staff Sergeant on: every item kind that drops at this rank has been looked at ([?]) and
+   used ([use]) at this rank, with the lines it produced recorded. Until the bot can do this itself, the rank waits.
 
 Specialist on 2026-12-13 14:27: 1 (1,836 searches, 9 types) yes; 2 yes except L1 Dragoon kills (76 in total with
 yesterday's log; fine); 3 **no** (Phase 1); 4 yes; 5 after Phase 2; 6 after Phase 1.
@@ -638,3 +640,70 @@ At each check-in: kills, rewards and my shot range for the four kinds; deaths sp
   plan state by itself). Armor is untouched. The run list keeps the bot out of fights the Hellfire cannot win
   (shielded ground kinds) and away from the Level 4 Rogue Wraith Fighter, so the quiet stretch is not put at risk.
   Expected Hellfire hits: Overlord 40-54, Mutalisk 39-53, Guardian 35-49; Hydralisks about 21-28 (halved).
+- 2026-12-15 08:32 local: Hellfire step done (13:00:10Z-13:12:29Z, 40 searches): Bob's Guns opened at this rank
+  (same ten weapons and prices; sold Vulcan 4,500, Hellfire 5,999, sold Hellfire 2,999, Vulcan 9,000). Hellfire
+  hits: L3 Overlord 40-54 (78 shots), L3/L4 Mutalisk 39-53, L2 Guardian 35-49, L5 Hydralisk 21-28, L3 Hydralisk
+  22-28: all as 46-60 minus the known armor (halved on ground). Plan staffsergeant-wrapup-1 is at step 1 (Vulcan,
+  alwaysRunFrom ["Level 3 Dragoon"]). Report totals: 1,900 searches, 44 deaths = 41 power + 3 ordinary (true 1,919
+  and 46); three power-hit deaths this half hour. **Quiet stretch 248 of 300 (due at report count 1,952).** Bank
+  1,843,368. Items 164 finds, four kinds, none used. Checklist point 4: only the armor shop page (not opened at
+  this rank) and item effects remain.
+- 2026-12-15 09:04 local: **Quiet stretch complete**: report count 1,997 (345 searches since 1,652, no ordinary
+  death; three power-hit deaths this half hour). Report totals 47 deaths = 44 power + 3 ordinary (true 2,016
+  searches and 49 deaths). Bank 1,875,350. Items 169 finds, four kinds, none used. Staff Sergeant checklist written
+  out in checkin-2026-12-15-0904.md: points 1, 2 (L3 Dragoon 9 kills), 3, 5, 6 met; point 4 lacks the armor shop
+  page at this rank and any item effect. Promotion not started: those two gaps are open. Settings unchanged
+  (autoPromote false).
+- 2026-12-15 09:30 local: COUNTING NOTE. The bot's search counter (bot 3.13 and checkin_core.js) adds one for a
+  fight, a Visa, an Amex, a sign and a cave, but NOT for an item find. From Staff Sergeant on, the true number of
+  searches is the reported count plus the item finds (and plus the +19 correction): at 09:04 that was 1,997 + 19 +
+  169 = 2,185 searches, so items come on 169 / 2,185 = 7.7% of searches (not 9.5%), and the other four finds on 149
+  / 2,185 = 6.8%. Counts of searches in the notes from 22:47 on 2026-12-14 to 09:04 leave the item finds out. The
+  quiet stretch and the per-kind figures are not affected. Fix the counter in the next bot version (not on the
+  running 3.13).
+- 2026-12-15 09:36 local: Staff Sergeant report count 2,156 (+19 correction +187 item finds = 2,362 searches),
+  49 deaths in the report = 46 power + 3 ordinary (true 51); two power-hit deaths this half hour, no ordinary one
+  since report count 1,652. Bank 1,948,951. Items 187 finds, four kinds, none used. **Checklist point 7 added
+  (items used at every rank): Staff Sergeant waits for it; no promotion.** Item markup for the bot: the card's
+  links are plain Feature-frame links with ACT=LOOKITEM / USEITEM / DROPITEM; the find page's menu links are
+  setAct('PICKUP'), setAct('USE') ("Use Current Item"), setDo('FOREST') ("Wastelands") and Base.
+- 2026-12-15 10:23 local: **Bot 3.15 live since 15:23Z** (all mock tests passed first; 3.13 kept as
+  terran-legacy-recorder-3.13.user.js). New in it: [?] once per item kind per rank; [use] at once for a Lottery
+  Ticket or unknown kind, for a healing kind when the bot would otherwise go to the hospital; never [drop]; counts in
+  localStorage tl-item-tests; item finds count as searches; report has new.items, rank.items, rank.itemSaid; Buy
+  Life is pressed again while "You can still buy" shows; command {cmd:"buylife"} buys what a rank has left.
+  The check-in tab must be loaded AFTER a bot file change (the report is written by the tab's own copy of the bot).
+  COUNTING from now: true searches = report count + 19 + 204 (item finds before the switch).
+  At 15:23Z: report 2,430 (true 2,651), 50 deaths in the report = 47 power + 3 ordinary (true 52), bank 2,080,601.
+  **Item lines, first seen:** Turkey Dinner w/ Potatoes [?] "You examine your Turkey Dinner w/ Potatoes..
+  Immediately restores 750 HP"; [use] "You use the Turkey Dinner w/ Potatoes..." / "Yummmm! Much better!" (313 ->
+  755 and 152 -> 755: capped at max health). **Buy Life at 15:25Z:** command buylife; one click "You pay 2160
+  credits." = the remaining 240 points with 755 health; max health now 995. Checklist point 7 at Staff Sergeant:
+  Turkey Dinner done; Lottery Ticket, Light Stimpak, Medium Stimpak open (want 1 look and 3 uses each).
+- 11:00 (16:00Z): report count 2,612 (item finds counted from 15:23Z on; true 2,835), +171 searches in 33 min, 94
+  kills, 2 deaths, both power hits (Level 4 Mutalisk 15:27Z, 15:34Z): 54 true = 51 power + 3 ordinary. Bank
+  2,149,241. Report lastId 108,524. 18 item finds (Lottery Ticket 8, Turkey Dinner 4, Medium Stimpak 4, Light
+  Stimpak 2). **[?] lines:** Lottery Ticket "You examine your Lottery Ticket.. Cash me in, you may win a prize!";
+  Light Stimpak "... Immediately restores 250 HP"; Medium Stimpak "... Immediately restores 500 HP". Turkey Dinner
+  used a third time at 15:25:55Z (508 -> 995). The card shows `[?] [use] [drop]` in a fight too (all three links;
+  4,016 fight pages in the 09:57Z export say the same: the earlier "only [?] in a fight" was wrong).
+  **[use] DOES NOTHING SINCE 15:26Z:** at 15:26:09Z [use] on a Lottery Ticket brought up the Anti-Bot page; bot 3.15
+  went Back out of it twice (its "item page without a menu form" rule fires before the captcha solver: BUG, fix in
+  the next bot build) and the captcha was answered after a Search at 15:26:41Z. All 20 [use] clicks since (10
+  carried items: Lottery Ticket 7, Light Stimpak, Turkey Dinner, Medium Stimpak; healing items tried at 563-586 of
+  995) returned only "You are in the wastelands.", item still carried, health and credits unchanged. A working use
+  answers from the USEITEM address; a dead click lands on the plain page address with an empty `status` (the same
+  address form the game uses after a solved captcha, where `status` carries the page text). Working uses were at
+  20%, 41%, 51% of max health; dead healing tries at 57-59%. Cause not known: interrupted captcha, the Lottery
+  Ticket, or a health limit. **tl-item-tests counts clicks, not uses that worked**: for checklist point 7 count only
+  uses with a result line (Turkey Dinner 3, others 0). **16:03Z: `healBelowPct` set to 45** (was the default 60) so
+  healing items are tried at lower health; put it back (delete the key) once the question is answered.
+- 11:38 (16:38Z): report count 2,780 (true 3,003), +168 searches in 40 min, 100 kills, 3 deaths, all power hits
+  (Level 3 Mutalisk 16:09Z, Level 3 Overlord 16:25Z and 16:32Z): 57 true = 54 power + 3 ordinary. Bank 2,217,257.
+  Report lastId 110,351. 10 item finds (Medium Stimpak 5, Turkey Dinner 3, Lottery Ticket 2). **[use] still dead,
+  and health is not the reason:** with the heal line at 45% a Turkey Dinner did nothing at 307, 399 and 406 of 995
+  (31-41%) and a Medium Stimpak nothing at 400 (40%); earlier the Turkey Dinner worked at 41% and 51%. Lottery
+  Ticket nothing at 659 and 790. 34 dead clicks on 17 carried items since 15:26Z. Left as possible causes: the
+  Anti-Bot page that came up on a [use] click and was backed out of, or the Lottery Ticket's use itself.
+  `healBelowPct` removed at 16:38Z (default 60 again); no ordinary death while it was 45.
+
