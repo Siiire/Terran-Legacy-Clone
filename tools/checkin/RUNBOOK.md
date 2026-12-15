@@ -578,3 +578,63 @@ At each check-in: kills, rewards and my shot range for the four kinds; deaths sp
   **Staff Sergeant Phase 4a step 1 started at 09:11Z**: fightForData true, alwaysRunFrom ["Level 3 Dragoon"].
   Baseline met/killed: L2 Guardian 111/0, L3 Dragoon 118/0, L4 Wounded Dragoon 35/0, L4 RWF 42/1. Step 1 ends at
   15 kills each of Guardian, L4 Wounded Dragoon, L4 RWF or at 07:10 local (12:10Z); then step 2 (L3 Dragoon try).
+- 2026-12-15 04:43 local: Phase 4a step 1 after 32 minutes: L2 Guardian 7 kills (7 of 7 met; x13734-34258
+  c886-932; my shots 15-19), L4 RWF 3 kills (x20748-27132 c902-942; shots 19-23), L4 Wounded Dragoon 2 kills
+  (x14196-25438 c883-923; shots 15-19). Staff Sergeant 1,113 searches, 22 deaths (all power hits; one from an L4
+  RWF in this phase), bank 1,550,378. Items 108 finds, four kinds.
+- 2026-12-15 05:05 local: the recorder store was emptied at 09:57Z after an export (page ids keep counting: 88,796
+  on). Bot 3.13 running again since 09:59Z, settings unchanged. The running tallies miss pages 88,552-88,794
+  (09:43:44Z-09:56:46Z), which are in the export terran-legacy-log-202612150957.jsonl: 19 searches, 8 kills (L3
+  Overlord 3, L3 Mutalisk 3, L2 Wounded Dragoon 1, L4 Hydralisk 1), 1 Lottery Ticket, 2 deaths, both power hits (L4
+  Wounded Dragoon 7,168 = 64 x 112, so its top roll is 111; L3 Overlord 693). ADD these to the Staff Sergeant totals
+  the reports give: +19 searches, +2 deaths.
+  From the same export: the fight button "Until Death" settles the whole fight in one click and the page shows only
+  the outcome ("You have killed the Level 2 Wounded Dragoon! You gain 15444 experience, and 522 credits."; health
+  397 -> 359 in the Vulture suit), with no line per hit.
+- 2026-12-15 05:15 local: Phase 4a step 1 after 64 minutes: L2 Guardian 11 kills (x12586-34258 c886-935), L4 Wounded
+  Dragoon 7 (x14196-31304 c883-965; hits on me 47-66), L4 RWF 4 (x20748-28126 c890-942; my shots 18-23). Report
+  totals: 1,194 searches, 24 deaths (add +19 searches, +2 deaths for the pages before the export: 1,213 and 26, all
+  power hits). Bank 1,584,377. Items 115 finds, four kinds. Click spacing is under 1 second since the restart.
+- 2026-12-15 05:47 local: Phase 4a step 1 after 96 minutes: L2 Guardian 24 kills (x12586-34258 c882-945), L4 Wounded
+  Dragoon 12 (x12838-31304 c883-971), L4 RWF 11 (x12768-32270 c890-963). Report totals: 1,364 searches, 26 deaths
+  (true 1,383 and 28, all power hits). Bank 1,659,841 (+75,464 in 28 minutes: 170 searches at the faster click
+  spacing). Items 129 finds, four kinds.
+- 2026-12-15 06:19 local: Phase 4a step 1 done except L4 Wounded Dragoon: L2 Guardian 37 kills, L4 RWF 18
+  (x12768-33516 c890-963), L4 Wounded Dragoon 13 (x12838-31304 c883-971; met only twice a half hour, and it keeps
+  being fought in step 2). Report totals: 1,495 searches, 29 deaths (true 1,514 and 31, all power hits). Bank
+  1,715,158. Items 135 finds. **STEP 2 STARTED at 11:20Z**: alwaysRunFrom [] (fightForData stays true). L3 Dragoon
+  baseline: 164 met in the report (true 168), 0 kills. Step 2 ends at 13:20Z (08:20 local), at 8 kills, or when the
+  report's met count reaches 189 with no kill.
+- 2026-12-15 06:52 local: Phase 4a step 2 after 32 minutes: **L3 Dragoon 7 kills in 15 fights** (x14602-39550
+  c901-966; my shots 14-18, 19 power hits in 183; its hits 49-68, 2 power hits in 166). L4 Wounded Dragoon 18 kills,
+  L4 RWF 21, Guardian 44: step 1 targets all met. Deaths this half hour: 3 power hits and 1 ORDINARY (L3 Dragoon,
+  11:32:17Z; first ordinary death at this rank). Report totals: 1,586 searches, 33 deaths (true 1,605 and 35).
+  Bank 1,747,070. Items 140 finds. Step 2 kill target raised from 8 to 15 (same standard as the other kinds); it
+  still ends at 13:20Z or at a second ordinary death from the L3 Dragoon (then alwaysRunFrom ["Level 3 Dragoon"]).
+- 2026-12-15 07:24 local: **Phase 4a ENDED at 12:25Z on the stop rule**: a second ORDINARY death from the L3 Dragoon
+  (12:13:39Z; also one from an L4 RWF at 12:05:55Z). tl-bot-settings: fightForData deleted, alwaysRunFrom
+  ["Level 3 Dragoon"] (leave it there at this rank). Result: L3 Dragoon 9 kills in 23 fights (x14602-41062
+  c901-966; 281 shots 14-18 with 27 power hits; its hits 49-68 in 222), Guardian 45, L4 RWF 22, L4 Wounded Dragoon
+  20. Report totals: 1,652 searches, 37 deaths = 34 power + 3 ordinary (true 1,671 and 39). Bank 1,761,772. Items
+  147 finds, four kinds, none used.
+  **Staff Sergeant checklist (Phase 3) at 07:25:** 1 yes (1,671 searches, eleven kinds since the first 105).
+  2 yes (all cards; 15+ kills each except L3 Dragoon 9, which costs ordinary deaths to kill; 200+ shots on each).
+  3 yes (kinds that miss in armor 45, Overlord 3 and Hydralisk 3/4/5, were measured in the Vulture suit at Corporal
+  and Sergeant; the other seven never miss in it and show their whole range). 4 PARTLY (hospital 3.5 a point, stasis
+  5 minutes, Visa 256-694 in 54 finds, bank and Training seen; Bob's Guns and the armor shop NOT opened at this
+  rank; item effects unseen). 5 NOT YET: the quiet stretch of **300 searches without an ordinary death starts at
+  report count 1,652: due at 1,952**. 6 clone has the numbers (v3.34).
+  NEXT: a short Hellfire step opens Bob's Guns twice and shows the air weapon on this rank's five air kinds (model:
+  the Corporal "Phase 4c" step); the armor shop needs a visit too.
+- 2026-12-15 07:58 local: Staff Sergeant report totals 1,736 searches, 41 deaths = 38 power + 3 ordinary (true 1,755
+  and 43); four deaths this half hour, all power hits. Quiet stretch 84 of 300 (due at report count 1,952). Bank
+  1,794,856. Items 152 finds, four kinds, none used. status.settings confirmed: fightForData gone, alwaysRunFrom
+  ["Level 3 Dragoon"].
+  **Hellfire step (checklist point 4: Bob's Guns at this rank), set at 13:00Z:** tl-bot-plan =
+  { id: "staffsergeant-wrapup-1", steps: [ { name: "Hellfire check at Staff Sergeant", weapon: "MISSILE",
+  searches: 40, settings: { lockerArmor: "TANKA", alwaysRunFrom: ["Level 3 Dragoon", "Level 2 Wounded Dragoon",
+  "Level 4 Wounded Dragoon", "Level 4 Rogue Wraith Fighter"] } }, { name: "Vulcan + Seige Tank Armor", weapon:
+  "VULCAN", settings: { lockerArmor: "TANKA", alwaysRunFrom: ["Level 3 Dragoon"] } } ] } (a new plan id resets the
+  plan state by itself). Armor is untouched. The run list keeps the bot out of fights the Hellfire cannot win
+  (shielded ground kinds) and away from the Level 4 Rogue Wraith Fighter, so the quiet stretch is not put at risk.
+  Expected Hellfire hits: Overlord 40-54, Mutalisk 39-53, Guardian 35-49; Hydralisks about 21-28 (halved).

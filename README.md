@@ -44,17 +44,17 @@ Download the repository and open `clone/index.html` in a browser.
 
 ## Status
 
-Updated 2026-12-15. Clone version: 3.32.
+Updated 2026-12-15. Clone version: 3.34.
 
 | Rank | State of the measurements |
 |---|---|
 | Recruit | Measured twice: a first run in armor, and a second account that fought 706 searches with no armor and bare hands, which shows every damage roll in full. |
 | Private | Measured twice in the same way (914 searches on the second account). |
-| Private First Class | Measured in armor; the no-armor pass on the second account is in progress. |
+| Private First Class | Measured twice in the same way (1,012 searches on the second account). |
 | Specialist | Measured, in several armors. |
 | Corporal | Measured: 2,669 searches, ten enemy kinds, every kind with kills, rewards and damage range. |
 | Sergeant | Measured: 2,350 searches, eleven enemy kinds, every kind with kills, rewards and damage range. |
-| Staff Sergeant | In progress since 2026-12-14: 1,042 searches, eleven enemy kinds, three of them new (Level 3 Dragoon, Level 4 Wounded Dragoon, Level 4 Rogue Wraith Fighter). Known: maximum HP 995, Buy Life 9 credits a point, hospital 3.5 a point, enemy HP seven times the base, about 900 credits a kill. Kills of four kinds still missing. Not in the clone yet. |
+| Staff Sergeant | Measured so far: 1,671 searches, eleven enemy kinds (three new: Level 3 Dragoon, Level 4 Wounded Dragoon, Level 4 Rogue Wraith Fighter), every kind with kills, rewards and damage range. Maximum HP 995, Buy Life 9 credits a point, hospital 3.5 a point, enemy HP seven times the base, 880-971 credits a kill. Last checks before the promotion. |
 | Master Sergeant and above | Not reached yet. The clone uses estimates there. |
 
 Measured from live play and built into the clone:
@@ -68,25 +68,29 @@ Measured from live play and built into the clone:
 - hospital and Buy Life prices, maximum HP per rank up to Sergeant (515), experience needed per rank;
 - what the Wastelands hand out besides fights (Visa and Amex cards, signs, the cave to the Forbidden Armor Locker)
   and how often;
-- the base pages: the Dark Corner is a bounty service and opens at Sergeant, as does the MP Arena; the Barracks
+- the base pages: the Dark Corner is a bounty service and opens at Corporal, as does the MP Arena; the Barracks
   with its Flirt, News, Top Marines, Pager and Casino pages.
 
-New in version 3.32, from the second account's fights with no armor and bare hands: the low ends that armor
-used to hide (Level 1 Hydralisk 1-14, Level 1 Pair of Broodlings 1-4, the Drone's roll of 0-2 where a 0 is a
-miss), fist damage (rolls 1-5), and enemy lists for Recruit and Private that count both accounts' fights.
+New in version 3.34: the Staff Sergeant enemy list rebuilt from 1,541 fights, with kills and rewards for the
+four kinds the recording used to run from (the Level 3 Dragoon pays best and is the most dangerous).
+
+New in version 3.33: Staff Sergeant with its measured numbers and enemy list; carried items, which drop from
+Staff Sergeant on; the Dark Corner and MP Arena opening at Corporal (a second account showed both closed at
+Specialist and open one promotion later); "Until Death" showing only the outcome of a fight; and the second
+account's no-armor pass through Private First Class, which confirmed the ranges there and corrected one
+(Level 1 Zealot 12-19).
 
 Carried items start to drop at Staff Sergeant, about one search in ten (none dropped in more than 6,000
-searches from Recruit to Sergeant). Seen so far: Medium Stimpak, Light Stimpak, Lottery Ticket and
-Turkey Dinner w/ Potatoes; a marine carries
-one at a time. What they do when used is not recorded yet, and they are not in the clone yet.
+searches from Recruit to Sergeant). Seen so far: Medium Stimpak, Light Stimpak, Lottery Ticket and Turkey Dinner w/
+Potatoes; a marine carries one at a time. The clone hands out these four in the measured proportions. What they do
+when used is not recorded yet.
 
 Not seen in live play yet: the hidden weapon shop, betting in the Casino, sending pages, fights in
 the MP Arena, and every rank above Staff Sergeant.
 
-Open questions: how much one Buy Life click can buy (one purchase stopped at 80% of current HP, but at the
-Staff Sergeant promotion a click bought exactly half of the 480 points on offer, which 80% does not explain), and
-how often enemy power hits come. Settled by a second test: the Dark
-Corner keeps half of the bounty as its fee.
+Open questions: how much one Buy Life click can buy (six recorded purchases bought everything on offer, two
+bought less with money to spare, and no rule explains both), what each item does when used, and how often enemy
+power hits come. Settled by a second test: the Dark Corner keeps half of the bounty as its fee.
 
 This is a fan preservation project and is not affiliated with NetNexus or
 Blizzard Entertainment.

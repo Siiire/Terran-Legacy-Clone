@@ -1,4 +1,4 @@
-TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.32, ZERO NODE)
+TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.34, ZERO NODE)
 ==========================================================================
 
 HOW TO RUN
@@ -7,6 +7,46 @@ Extract this ZIP and double-click `index.html` in any browser.
 No Node, Python, or web server required!
 Default account: User ID `marine` (blank password), or click "Create a new character".
 Any v1 or v2 localStorage saves are migrated automatically.
+
+WHAT'S NEW IN v3.34 (Staff Sergeant: every enemy kind now has kills and rewards)
+-------------------------------------------------
+- The Staff Sergeant enemy list is rebuilt from 1,541 fights in 1,671 searches. The four kinds the recording used
+  to run from now have real rewards:
+    Level 3 Dragoon              9 kills in 23 fights, 14,602-41,062 experience, 901-966 credits (the best-paying
+                                 kind; with 1,225 HP it takes two Vulcan power hits, and it hits for 49-68 through
+                                 armor 45: two of the rank's three deaths by ordinary hits came from it)
+    Level 2 Guardian             45 kills, 12,418-34,258 experience, 882-945 credits
+    Level 4 Rogue Wraith Fighter 22 kills, 12,768-33,516 experience, 881-963 credits
+    Level 4 Wounded Dragoon      20 kills, 12,838-31,304 experience, 883-971 credits
+- The three new enemy levels' damage ranges rest on far more hits now (Level 3 Dragoon 222, Level 4 Wounded
+  Dragoon 141, Level 4 Rogue Wraith Fighter 170) and did not move.
+- Kills at Staff Sergeant pay 880-971 credits.
+
+WHAT'S NEW IN v3.33 (Staff Sergeant reached: items drop; the second account's run is finished)
+-------------------------------------------------
+- Staff Sergeant is in the game with measured numbers (first 1,213 searches): maximum HP 995 (not 1,000),
+  836,690 on the experience line, Buy Life 9 credits a point, hospital 3.5 a point, enemy HP seven times the base,
+  kills pay 880-965 credits. Its enemy list has eleven kinds, three of them new:
+    Level 3 Dragoon              rolls 94-113 (61 hits; a 7,410 power hit = 65 x 114), 1,225 HP
+    Level 4 Wounded Dragoon      rolls 92-111 (55 hits; a 7,168 power hit = 64 x 112), 612 HP
+    Level 4 Rogue Wraith Fighter rolls 92-111 (36 hits), 700 HP
+- Carried items now drop, from Staff Sergeant on, on about one search in ten (115 finds in 1,213 searches; none in
+  more than 6,000 searches at the six ranks below). The find is its own page, worded as in the original:
+  "You have found a common Lottery Ticket." / "Will you pickup the Lottery Ticket or ignore it? (You already have
+  a Medium Stimpak. You can only carry one item.)" with the menu Pickup / Use Current Item / Wastelands / Base, and
+  "You pickup the Lottery Ticket". Only the four items seen are handed out, in the measured proportions: Medium
+  Stimpak 38, Lottery Ticket 29 (the old "Lottory" spelling was wrong), Light Stimpak 27, Turkey Dinner w/
+  Potatoes 21. What an item does when used has not been recorded yet; the effects are still the forum's.
+- The Dark Corner and the MP Arena open at Corporal, not Sergeant: a Specialist gets "There is nothing here..."
+  and the guard's "I can't let you in unless you're a commander or better"; the same marine, promoted to Corporal
+  a minute later, got into both.
+- Buy Life buys the whole remaining amount in one click. The "at most 80% of your current HP" idea is gone: a
+  Specialist with 61 HP bought all 60 points. Two recorded purchases bought less (203 of 240 at Sergeant, 240 of
+  480 at Staff Sergeant) and nothing explains them yet.
+- "Until Death" now shows only the outcome of the fight, as the original does, with no line per hit.
+- Private First Class was replayed on the second account with no armor (1,012 searches). Confirmed: Pair of
+  Broodlings Levels 2-4 (4-7, 8-11, 10-13), Level 1-3 Hydralisk, Level 1-2 Mutalisk, Level 2 Zergling, Level 1
+  Overlord. Corrected: Level 1 Zealot 12-19 (was 11-19). The enemy list there now counts both accounts' fights.
 
 WHAT'S NEW IN v3.32 (Sergeant complete; the low ranks measured again with no armor and bare hands)
 -------------------------------------------------

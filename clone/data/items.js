@@ -1,15 +1,22 @@
-// Terran Legacy — Complete Dropped Items List (14 Items — VERIFIED 1:1 FROM FORUM ARCHIVES)
+// Terran Legacy — dropped items.
+// SEEN IN LIVE PLAY (Staff Sergeant, 2026-12-15, 115 finds): Medium Stimpak 38, Lottery Ticket 29, Light Stimpak 27,
+// Turkey Dinner w/ Potatoes 21. Each was announced as "common". Those four carry `seen: true` and their weight is
+// the number of finds. The other ten come from old forum posts and have never dropped in our recordings: they stay
+// in the list but are not handed out (config: itemDropOnlySeen). What any item does when used has NOT been recorded
+// live; every effect below is from the forum.
 window.TL_DATA = window.TL_DATA || {};
 
 window.TL_DATA.items = [
   // Usable consumables
   {
     id: "lottory_ticket",
-    name: "Lottory Ticket", // Exact original spelling
+    name: "Lottery Ticket", // VERIFIED spelling: "You have found a common Lottery Ticket."
     usable: true,
     effect: "lottery",
     value: 0,
-    weight: 22,
+    weight: 29, // finds in live play
+    seen: true,
+    rarity: "common",
     description: "Earn random credits $$$ amount"
   },
   {
@@ -18,7 +25,9 @@ window.TL_DATA.items = [
     usable: true,
     effect: "heal",
     value: 250,
-    weight: 22,
+    weight: 27, // finds in live play
+    seen: true,
+    rarity: "common",
     description: "Restores 250 HP"
   },
   {
@@ -27,7 +36,9 @@ window.TL_DATA.items = [
     usable: true,
     effect: "heal",
     value: 500,
-    weight: 16,
+    weight: 38, // finds in live play
+    seen: true,
+    rarity: "common",
     description: "Restores 500 HP"
   },
   {
@@ -36,7 +47,9 @@ window.TL_DATA.items = [
     usable: true,
     effect: "heal",
     value: 750,
-    weight: 12,
+    weight: 21, // finds in live play
+    seen: true,
+    rarity: "common",
     description: "Restores 750 HP"
   },
   {

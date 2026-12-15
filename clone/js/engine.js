@@ -625,7 +625,7 @@
 
     if (loc === "mp_arena") {
       if (state.rankIndex < (CFG.mpArenaUnlockRankIndex != null ? CFG.mpArenaUnlockRankIndex : 5)) {
-        log('The guard looks at your rank and laughs "I can\'t let you in unless you\'re a commander or better". You walk back to the colony.', "white");
+        log("The guard looks at your rank and laughs ''I can't let you in unless you're a commander or better''. You walk back to the colony.", "white"); // VERIFIED wording, two single quotes each side
         state.location = "base";
         log("You are in the colony.", "white");
       } else {
@@ -644,7 +644,7 @@
         state.location = "base";
         log("You are in the colony.", "white");
       } else {
-        // VERIFIED live at Sergeant (2026-12-14): the Dark Corner is a bounty service, not a way into the
+        // VERIFIED live at Sergeant (2026-12-14) and at Corporal (2026-12-15): the Dark Corner is a bounty service, not a way into the
         // Forbidden Armor Locker (that is only reached through the cave in the Wastelands).
         state.location = "dark_corner";
         log("A shady looking gentleman walks up to you...", "white");
@@ -826,13 +826,15 @@
   }
 
   function rollWeightedItem() {
-    const total = D.items.reduce((s, it) => s + it.weight, 0);
+    const seenOnly = CFG.itemDropOnlySeen !== false && D.items.some((it) => it.seen);
+    const pool = seenOnly ? D.items.filter((it) => it.seen) : D.items;
+    const total = pool.reduce((s, it) => s + it.weight, 0);
     let r = Math.random() * total;
-    for (const it of D.items) {
+    for (const it of pool) {
       r -= it.weight;
       if (r <= 0) return it;
     }
-    return D.items[0];
+    return pool[0];
   }
 
   // VERIFIED (Official FAQ + live confirmation):
@@ -869,13 +871,17 @@
         state.location = "forbidden";
         return true;
       } },
-      { chance: CFG.searchItemFindChance, run: () => {
+      // VERIFIED wording and flow (Staff Sergeant, 2026-12-15): the find is its own page with the menu
+      // Pickup / Use Current Item / Wastelands / Base. Nothing times out.
+      { chance: state.rankIndex >= (CFG.itemDropMinRankIndex != null ? CFG.itemDropMinRankIndex : 6) ? CFG.searchItemFindChance : 0, run: () => {
         const drop = rollWeightedItem();
-        state.pendingDrop = {
-          itemId: drop.id,
-          expiresAt: Date.now() + (CFG.itemDropExpireSeconds || 45) * 1000
-        };
-        log(`While searching the wastelands, you spot a ${drop.name}!`, "gold");
+        state.pendingDrop = { itemId: drop.id };
+        const held = getItem(state.itemId);
+        log(`You have found a ${drop.rarity || "rare"} ${drop.name}.`, "white");
+        log(`Will you pickup the ${drop.name} or ignore it?` +
+          (held ? ` (You already have a ${held.name}. You can only carry one item.)` : ""), "white");
+        state.location = "item_find";
+        return true;
       } }
     ];
     let roll = Math.random();
@@ -1059,12 +1065,18 @@
   function combatUntilDeath() {
     if (state.location !== "combat" || !state.activeEnemy) return;
     if (recordTurn()) return;
+    // VERIFIED (2026-12-14): one click settles the whole fight and the page shows only the outcome
+    // ("You have killed the Level 2 Wounded Dragoon! You gain 15444 experience, and 522 credits."), with no line
+    // per hit. Only a won fight was recorded; a lost one is assumed to show the usual death lines.
+    const mark = state.logSeq || 0;
     let safety = 0;
     while (safety < 500) {
       const res = executeCombatRound();
       if (res !== "continue") break;
       safety++;
     }
+    const blow = /^(\*\*POWER HIT\*\*$|You hit the |You miss the |The .+ (hits you with|misses you))/;
+    state.logs = state.logs.filter((l) => !(l.seq > mark && blow.test(l.text)));
     saveAccounts();
     render();
   }
@@ -1103,17 +1115,27 @@
     const drop = getItem(state.pendingDrop.itemId);
     state.pendingDrop = null;
     if (!drop) return;
-    state.itemId = drop.id;
-    log(`You pick up the ${drop.name}.`, "gold");
+    state.itemId = drop.id; // VERIFIED: picking up replaces the item you carry
+    log(`You pickup the ${drop.name}`, "white"); // VERIFIED wording, no full stop
+    state.location = "wastelands";
+    log("You are in the wastelands.", "white");
     saveAccounts();
     render();
+  }
+
+  // "Use Current Item" on the find page. Never pressed in the recordings: using the carried item and staying on
+  // the page is a GUESS.
+  function useItemAtFind() {
+    if (!getItem(state.itemId)) return;
+    useItem();
   }
 
   function leavePendingDrop() {
     if (!state.pendingDrop) return;
     const drop = getItem(state.pendingDrop.itemId);
     state.pendingDrop = null;
-    if (drop) log(`You leave the ${drop.name} behind.`, "white");
+    state.location = "wastelands"; // leaving by the Wastelands link: no line of its own was recorded
+    log("You are in the wastelands.", "white");
     saveAccounts();
     render();
   }
@@ -1142,7 +1164,7 @@
       const rank = getRank(state.rankIndex);
       const prize = Math.max(50, Math.round(rank.creditBase * (1 + Math.random() * 8)));
       state.credits += prize;
-      log(`You scratch the Lottory Ticket and win $${prize}.00!`, "green");
+      log(`You scratch the Lottery Ticket and win $${prize}.00!`, "green"); // GUESS: never used in the recordings
       state.itemId = null;
     }
     saveAccounts();
@@ -1304,12 +1326,12 @@
       render();
       return;
     }
-    const perHp = (CFG.buyLifeCostBase || 3) + state.rankIndex; // VERIFIED at every rank up to Sergeant (8 a point)
-    // HYPOTHESIS (fits all six recorded purchases, but only one of them was cut short): one click buys at most
-    // 80% of the HP you have at that moment. At Sergeant the click bought 203 of 240 with 254 HP and 5,000
-    // credits on hand (254 x 0.8 = 203.2); the other five had enough HP for the whole amount
-    // (e.g. Specialist: 76 HP, bought all 60). A second click then bought the remaining 37.
-    const buyHp = Math.min(remainingHp, Math.floor(state.hp * 0.8));
+    const perHp = (CFG.buyLifeCostBase || 3) + state.rankIndex; // VERIFIED at every rank up to Staff Sergeant (9 a point)
+    // One click buys the whole remaining amount. RECORDED: eight purchases. Six bought everything on offer, among
+    // them a Specialist with only 61 HP who got all 60 points (so the earlier "at most 80% of current HP" idea is
+    // wrong). Two bought less, with 5,000 credits on hand, and nothing explains them yet: 203 of 240 at Sergeant
+    // (254 HP at the time) and 240 of 480 at Staff Sergeant (386 HP). A second click bought the rest at Sergeant.
+    const buyHp = remainingHp;
     const cost = buyHp * perHp;
     if (state.credits < cost) {
       // Not recorded live: what the original does when you cannot afford the click.
@@ -1901,6 +1923,13 @@
       ],
       wastelands: [
         { label: "SEARCH", action: searchWastelands },
+        { label: "BASE", action: () => go("base") }
+      ],
+      // VERIFIED menu of the item-find page (its title really reads MAIN BASE)
+      item_find: [
+        { label: "PICKUP", action: pickupPendingDrop },
+        { label: "USE CURRENT ITEM", action: useItemAtFind },
+        { label: "WASTELANDS", action: leavePendingDrop },
         { label: "BASE", action: () => go("base") }
       ],
       combat: [

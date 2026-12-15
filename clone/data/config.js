@@ -49,11 +49,12 @@ window.TL_DATA.config = {
 
   // Dark Corner (a bounty service: "I specialize in having people.. removed") unlock rank index
   // 0=Recruit, 1=Private, 2=PFC, 3=Specialist, 4=Corporal, 5=Sergeant
-  // VERIFIED: Specialist gets "There is nothing here..."; a Sergeant gets in (2026-12-14). Corporal was never tried.
-  darkCornerUnlockRankIndex: 5,
-  // MP Arena: the guard turns low ranks away ("unless you're a commander or better"), yet a Sergeant gets in
-  // (VERIFIED 2026-12-14: "You look into the Multi-Player Arena."). Corporal was never tried.
-  mpArenaUnlockRankIndex: 5,
+  // VERIFIED on a second account (2026-12-15): a Specialist gets "There is nothing here..."; the same marine,
+  // promoted to Corporal a minute later, meets the bounty man. So it opens at Corporal (it was 5 until v3.32).
+  darkCornerUnlockRankIndex: 4,
+  // MP Arena: VERIFIED on the same account: a Specialist is turned away by the guard ("unless you're a commander
+  // or better"), a Corporal gets in ("You look into the Multi-Player Arena."). So it opens at Corporal too.
+  mpArenaUnlockRankIndex: 4,
 
   // Wastelands SEARCH & Combat probabilities
   // VERIFIED: Items and VISA cards are found via SEARCH in the Wastelands (not post-combat drops).
@@ -63,9 +64,11 @@ window.TL_DATA.config = {
   searchAmexChance: 0.013,          // American Express card: a joke, nothing gained (VERIFIED text)
   searchSignChance: 0.016,          // "Stop Reading" sign: a joke, nothing lost (VERIFIED text)
   searchCaveChance: 0.014,          // Cave on a hillside: takes you into the Forbidden Armor Locker (any rank)
-  // Item finds come from the official FAQ but never happened in 2,895 searches up to Private First
-  // Class, so they are off. They may start at a higher rank: set e.g. 0.01 to try them.
-  searchItemFindChance: 0,
+  // MEASURED (2026-12-15): items start to drop at Staff Sergeant: 115 finds in 1,213 searches there (9.5%), and
+  // not one in more than 6,000 searches from Recruit to Sergeant.
+  searchItemFindChance: 0.095,
+  itemDropMinRankIndex: 6,          // Staff Sergeant
+  itemDropOnlySeen: true,          // hand out only the four items seen in live play (see items.js)
   // MEASURED: 11 times in 5,134 fight rounds (0.21%), at the start of a round or of a run:
   // "You have successfully dodged a blow that could have done N damage!" N is a normal roll of
   // the enemy before armor. Nothing else happens; the round goes on as usual.
