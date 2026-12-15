@@ -32,12 +32,14 @@ keep gathering data, move up ranks when needed, and **do not move ranks until al
    remotely; tell the owner (SendUserMessage + PushNotification).
 5. Close the tab. Save a short `.md` (and the raw report `.json`) to `/home/claude/work/remote/digests/` and, staged under
    `/mnt/user-data/outputs/tl/checkins/`, to `C:\Users\YOU\Documents\Terran Legacy\logs\checkins\` (device_commit_files).
-6. Publish **about every four hours, not at every check-in** (owner, 2026-12-14 05:31: "uploading check ins every
-   30 mins is a bit much, we should upload changes on Github every four hours or so"). Run
-   `/home/claude/work/remote/publish.sh "<subject>" "<body>"` at each check-in as before: it does nothing until
-   3 h 45 min have passed since the last push, then pushes everything that piled up (check-in notes, clone versions,
-   tools) as one commit. Write the subject and body as a summary of the whole period, not of one check-in.
-   Check-in notes are still saved to the owner's `logs\checkins` folder every time.
+6. Publish **only when there is a new clone version, and at most about every four hours** (owner, 2026-12-15
+   15:18: no check-in note on GitHub every 30 minutes; one consolidated recap with each clone update). The
+   30-minute notes are saved to the owner's `logs\checkins` folder only. Before a push, write ONE consolidated recap
+   of the main account's play since the last push to `/home/claude/work/remote/recap-next.md` (same rule as a note:
+   the bot's play only), then run `/home/claude/work/remote/publish.sh "<subject>" "<body>"`: it does nothing when
+   the clone version is unchanged or when less than 3 h 45 min have passed since the last push; otherwise it pushes
+   the clone, bots, tools, this runbook and the recap as one commit. Notes published before this rule stay as they
+   are.
 7. Post a short update with SendUserMessage: outcome first, plain language, numbers that matter, what happens next.
 8. Schedule the next check-in in 30 minutes with send_later; the message only needs to say "follow
    /home/claude/work/remote/RUNBOOK.md" plus the current phase. Do not edit existing scheduled tasks (that prompts the owner).
@@ -706,4 +708,71 @@ At each check-in: kills, rewards and my shot range for the four kinds; deaths sp
   Ticket nothing at 659 and 790. 34 dead clicks on 17 carried items since 15:26Z. Left as possible causes: the
   Anti-Bot page that came up on a [use] click and was backed out of, or the Lottery Ticket's use itself.
   `healBelowPct` removed at 16:38Z (default 60 again); no ordinary death while it was 45.
+- 12:17 (17:17Z): report count 3,026 (true 3,249), +246 searches in 39 min, 148 kills, no death (57 true = 54 power
+  + 3 ordinary). Bank 2,320,403. Report lastId 113,188. 17 item finds. [use]: 24 more dead clicks (6 Lottery
+  Tickets, 6 Turkey Dinners; one Turkey Dinner at 164 of 995 health), 58 dead clicks on 29 items since 15:26Z.
+  **BOT 3.16 LIVE since 17:17Z** (all mock tests run first; 3.15 stays on the device as
+  `bot\terran-legacy-recorder-3.15.user.js`). 3.16 = 3.15 +
+  (a) an Anti-Bot page after an item click goes to the captcha reader, never Back; (b) `tl-item-tests` gets `ok`
+  per kind (uses with a "You use the ..." line), `drop` per kind and `_dead` (use clicks in a row without a
+  result; from 4 on, one click per carried item); (c) on an item-find page "Use Current Item" is pressed once per
+  find while `_dead` >= 4, at most `findUseMax` (4) times per rank (`tl-item-tests._findUse`); (d) [drop] once per
+  item kind per rank (`dropTest`), only for an item whose kind already has a working use at the rank or whose [use]
+  was just tried without a result. Report: `rank.items` now reads `f/l/u/uf/ok/d` (found, looked, [use] clicks,
+  find-page uses, uses that worked, drops); item log kinds `usefind` and `drop`. Set by hand at 17:18Z:
+  `tl-item-tests` Staff Sergeant Turkey Dinner `ok` = 3 (the three uses that worked under 3.15), `_dead` = 4.
+- 12:32 (17:32Z): report count 3,090 (true 3,313), +64 searches in 15 min, 36 kills, 1 death (power, Level 4
+  Mutalisk 17:17:30Z): 58 true = 55 power + 3 ordinary. Bank 2,344,398. Report lastId 113,823.
+  **[drop] WORKS AND PRINTS NOTHING:** the page reads only "You are in the wastelands.", card "Item No item"
+  (Turkey Dinner 17:23Z, Lottery Ticket 17:26Z, Medium Stimpak 17:29Z). Dropping does NOT revive the card's [use]
+  (dead again at 17:25Z and 17:29Z on the next carried items).
+  **THE FIND PAGE'S "Use Current Item" WORKS** (17:26:11Z, ids 113,425-113,429): find page for a Lottery Ticket
+  with a Turkey Dinner carried; after the click the same find page comes back with "You use the Turkey Dinner w/
+  Potatoes..." / "Yummmm! Much better!" added, health 797 -> 995, card "Item No item", menu still "Pickup / Use
+  Current Item / Wastelands / Base"; Pickup then gave "You pickup the Lottery Ticket" / "You are in the
+  wastelands." So only the card's [use] link is dead. `findUseMax` set to 40 at 17:33Z (was 4) so Lottery Ticket,
+  Light Stimpak and Medium Stimpak get used that way; a find-page use needs `tl-item-tests._dead` >= 4, and a use
+  that worked sets it back to 0, so about every third find is used this way.
+- 13:11 (18:11Z): report count 3,268 (true 3,491), +178 searches in 39 min, 107 kills, 3 deaths, all power hits
+  (Level 2 Wounded Dragoon 17:35Z and 18:11Z, Level 3 Overlord 17:43Z): 61 true = 58 power + 3 ordinary. Bank
+  2,422,112. Report lastId 115,722. 13 item finds, 5 caves. **Medium Stimpak through Use Current Item (17:59:07Z):**
+  "You use the Medium Stimpak..." / "Yummmm! Much better!", 785 -> 995 (capped). Turkey Dinner the same way at
+  17:33Z (777 -> 995). **Light Stimpak dropped 17:43Z: no line** (all four kinds dropped now, none prints a line).
+  Ten more dead card [use] clicks. Uses that worked at this rank: Turkey Dinner 5, Medium Stimpak 1, Lottery Ticket
+  0, Light Stimpak 0. `dropTest` set to false at 18:12Z (leave it off: the bot would otherwise drop a kind once at
+  every rank, permanent items included).
+- 13:44 (18:44Z): report count 3,417 (true 3,640), +149 searches, 94 kills, no death (61 true = 58 power + 3
+  ordinary). Bank 2,489,516. Report lastId 117,443. **Lottery Ticket through Use Current Item:** 18:24:43Z "You use
+  the Lottery Ticket..." / "You feel 95 credits richer!" and 18:31:03Z "... You feel 995 credits richer!"; the
+  prize is added to the BANK (2,443,125 -> 2,443,220; 2,454,438 -> 2,455,433), credits on hand unchanged (ids
+  116,259-116,263 and 116,653-116,657). **Armor shop page at Staff Sergeant recorded** (id 116,605, opened by
+  hand 18:30:10Z): same seven armors and prices as at earlier ranks (Standard 15/3, Advanced 200/6, Firebat 800/12,
+  Level 1 Energy Shield 1,200/5 "Absorbs 1/2 damage from all attacks", Vulture 2,400/20, Goliath 5,200/35, Adamite
+  Vest 1,435,200/55): checklist point 4 complete. Four [use] clicks by hand in the colony (18:29Z, Medium Stimpak,
+  542 health): nothing, like the bot's; [?] answers there. Uses that worked: Turkey Dinner 6, Lottery Ticket 2,
+  Medium Stimpak 1, **Light Stimpak 0 = the last open item of checklist point 7**.
+  **BOT 3.17 LIVE on this account since 18:45Z** (full mock run first: logs317 equal to logs316). 3.17 = 3.16 +
+  `keepPermanentItems` (an item with no [use] link on the card is never dropped, never used through Use Current
+  Item, never replaced by a pickup) + `itemNoCardUse` (list of kinds whose card [use] is not pressed; empty here) +
+  `promoteRetryMs` + a level mode that is off unless localStorage `tl-level-on` is "1" (it must stay absent in
+  this profile). Settings unchanged: findUseMax 40, dropTest false.
+- 14:18 (19:18Z): report count 3,624 (true 3,847), +207 searches, 108 kills, no death (61 true = 58 power + 3
+  ordinary). Bank 2,567,503. Report lastId 119,501. 28 item finds in 207 searches (8 in 63 in the last ten
+  minutes: checked page by page, not a counting error). **Light Stimpak through Use Current Item:** 18:52:44Z "You
+  use the Light Stimpak..." / "Yummmm! Much better!", 663 -> 913 (= 250, uncapped); again 19:07Z and 19:13Z
+  (capped). **Lottery prizes so far: 42, 95, 425, 604, 995**, each added to the bank. Medium Stimpak 761 -> 995.
+  Uses that worked at Staff Sergeant: Turkey Dinner 7, Lottery Ticket 5, Light Stimpak 3, Medium Stimpak 2:
+  **checklist point 7 is met.** Not seen yet: a healing item used at full health. 24 more dead card clicks.
+  All seven checklist points are met at Staff Sergeant once the clone with these item facts is published.
+- 14:52 (19:52Z): report count 3,764 (true 3,987), +140 searches, 92 kills, 1 death (power, Level 4 Mutalisk
+  19:23Z): 62 true = 59 power + 3 ordinary. Bank 2,629,150. Report lastId 121,258. 7 item finds in 140 searches
+  (5%), 5 caves. Lottery prize 248 (19:22:59Z): six so far 42, 95, 248, 425, 604, 995. Medium Stimpak used at 987
+  of 995 (heals the 8 missing, item gone). Uses that worked: Turkey Dinner 7, Lottery Ticket 6, Light Stimpak 4,
+  Medium Stimpak 4. **The rank is held at Staff Sergeant to collect more Lottery prizes (about 25 wanted).**
+- 15:28 (20:28Z): report count 3,861 (true 4,084), +97 searches, 58 kills, 3 deaths, all power hits (Level 3
+  Mutalisk 20:00Z and 20:06Z, Level 2 Wounded Dragoon 20:19Z): 65 true = 62 power + 3 ordinary. Bank 2,671,003.
+  Report lastId 122,345. 9 item finds, no Lottery Ticket among them (six prizes so far: 42, 95, 248, 425, 604,
+  995). **BOT 3.18 LIVE since 20:27Z** (full mock run first: logs318 equal to logs317): 3.18 = 3.17 + setting
+  `findUseKinds` (item kinds used through Use Current Item at every find, without the `_dead` >= 4 wait); set to
+  ["Lottery Ticket"] at 20:28Z. Other settings unchanged (findUseMax 40, dropTest false, autoPromote false).
 

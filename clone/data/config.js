@@ -63,7 +63,7 @@ window.TL_DATA.config = {
   searchAmexChance: 0.013,          // American Express card: a joke, nothing gained (VERIFIED text)
   searchSignChance: 0.016,          // "Stop Reading" sign: a joke, nothing lost (VERIFIED text)
   searchCaveChance: 0.014,          // Cave on a hillside: takes you into the Forbidden Armor Locker (any rank)
-  // MEASURED (2026-12-15): items start to drop at Staff Sergeant: 169 finds in 2,185 searches there (7.7%), and
+  // MEASURED (2026-12-15): items start to drop at Staff Sergeant: 254 finds in 3,313 searches there (7.7%; 169 in 2,185 at the first count), and
   // not one in more than 6,000 searches from Recruit to Sergeant. (v3.33-3.34 said 9.5%: the recording's search
   // counter left the item finds themselves out, so the rate was taken over too few searches.)
   searchItemFindChance: 0.077,

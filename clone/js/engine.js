@@ -1122,8 +1122,9 @@
     render();
   }
 
-  // "Use Current Item" on the find page. Never pressed in the recordings: using the carried item and staying on
-  // the page is a GUESS.
+  // "Use Current Item" on the find page. VERIFIED: the carried item is used ("You use the Turkey Dinner w/
+  // Potatoes..." / "Yummmm! Much better!" are added to the same find page), the card then reads "No item", and the
+  // menu still offers Pickup for the item that was found.
   function useItemAtFind() {
     if (!getItem(state.itemId)) return;
     useItem();
@@ -1132,7 +1133,6 @@
   function leavePendingDrop() {
     if (!state.pendingDrop) return;
     if (recordTurn()) return;
-    const drop = getItem(state.pendingDrop.itemId);
     state.pendingDrop = null;
     state.location = "wastelands"; // leaving by the Wastelands link: no line of its own was recorded
     log("You are in the wastelands.", "white");
@@ -1143,12 +1143,19 @@
   function inspectItem() {
     const item = getItem(state.itemId);
     if (!item) return;
+    // [?] is an ordinary page request on the live game (and item links do run into the Anti-Bot check there), so it
+    // counts as a turn like the other item actions. (Assumed for [?] itself; seen for [use].)
+    if (recordTurn()) return;
     // VERIFIED wording: "You examine your Turkey Dinner w/ Potatoes.. Immediately restores 750 HP"
     log(`You examine your ${item.name}.. ${item.description}`, "white");
     saveAccounts();
     render();
   }
 
+  // DELIBERATE DIFFERENCE FROM THE ORIGINAL (owner's decision, 2026-12-15): on the live game the card's [use] link
+  // can stop answering for good on an account (on the recording account it did after three uses: every later
+  // click returned the plain page and the item stayed, while "Use Current Item" on the find page kept working).
+  // That is a bug of the original and is NOT reproduced here: [use] always works.
   function useItem() {
     const item = getItem(state.itemId);
     if (!item || !item.usable) return;
@@ -1157,23 +1164,26 @@
     if (recordTurn()) return;
     if (item.effect === "heal") {
       if (state.hp >= state.maxHp) {
+        // NOT RECORDED: a healing item used at full health. Refusing it with this line is a guess; the original
+        // may use the item up anyway.
         log("You are already at full health.", "white");
       } else {
-        const before = state.hp;
         state.hp = Math.min(state.maxHp, state.hp + item.value);
-        // VERIFIED for the Turkey Dinner: "You use the Turkey Dinner w/ Potatoes..." then "Yummmm! Much better!";
-        // health rises by the item's amount, capped at the maximum (313 -> 755 of 755, 508 -> 995 of 995), and the
-        // item is gone. The first line is assumed to be the same for the other healing items; their second line
-        // has not been recorded.
+        // VERIFIED for all three healing items seen: "You use the Light Stimpak..." then "Yummmm! Much better!";
+        // health rises by the item's amount (Light Stimpak 663 -> 913 = 250), capped at the maximum (Turkey
+        // Dinner 508 -> 995 of 995), and the item is gone.
         log(`You use the ${item.name}...`, "white");
         if (item.useLine) log(item.useLine, "white");
         state.itemId = null;
       }
     } else if (item.effect === "lottery") {
-      const rank = getRank(state.rankIndex);
-      const prize = Math.max(50, Math.round(rank.creditBase * (1 + Math.random() * 8)));
-      state.credits += prize;
-      log(`You scratch the Lottery Ticket and win $${prize}.00!`, "green"); // GUESS: never used in the recordings
+      // VERIFIED (five tickets at Staff Sergeant): "You use the Lottery Ticket..." / "You feel 95 credits richer!",
+      // and the prize is added to the BANK, not to the credits on hand. Prizes seen: 42, 95, 425, 604, 995.
+      // The range used here (1 to 999, every amount equally likely) is a guess from those five.
+      const prize = 1 + Math.floor(Math.random() * 999);
+      state.bank = (state.bank || 0) + prize;
+      log(`You use the ${item.name}...`, "white");
+      log(`You feel ${prize} credits richer!`, "white");
       state.itemId = null;
     }
     saveAccounts();
@@ -1185,8 +1195,11 @@
     if (!item) return;
     // NOT RECORDED: what [drop] does during a fight (the link is there). Here it works the same as outside one.
     if (recordTurn()) return;
-    log(`You dropped your ${item.name}.`, "white");
+    // VERIFIED (three drops recorded in the wastelands): [drop] prints no line of its own. The page shows only the
+    // usual location line and the card reads "No item". (The line for a drop in the colony is assumed.)
     state.itemId = null;
+    if (state.location === "wastelands") log("You are in the wastelands.", "white");
+    else if (state.location === "base") log("You are in the colony.", "white");
     saveAccounts();
     render();
   }

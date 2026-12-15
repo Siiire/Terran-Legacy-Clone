@@ -1,11 +1,12 @@
 // Terran Legacy — dropped items.
-// SEEN IN LIVE PLAY (Staff Sergeant, 2026-12-15, 115 finds): Medium Stimpak 38, Lottery Ticket 29, Light Stimpak 27,
-// Turkey Dinner w/ Potatoes 21. Each was announced as "common". Those four carry `seen: true` and their weight is
+// SEEN IN LIVE PLAY (Staff Sergeant, 2026-12-15, 254 finds in 3,313 searches = 7.7%): Medium Stimpak 73, Lottery
+// Ticket 62, Turkey Dinner w/ Potatoes 60, Light Stimpak 59. Each was announced as "common". Those four carry `seen: true` and their weight is
 // the number of finds. The other ten come from old forum posts and have never dropped in our recordings: they stay
 // in the list but are not handed out (config: itemDropOnlySeen).
-// RECORDED LIVE (2026-12-15): the [?] text of the four seen kinds, and the Turkey Dinner's use (three times: heals
-// 750, capped at maximum health; "You use the Turkey Dinner w/ Potatoes..." / "Yummmm! Much better!"). NOT recorded
-// yet: a Stimpak or a Lottery Ticket being used with a result. Everything else below is from the forum.
+// RECORDED LIVE (2026-12-15): the [?] text of the four seen kinds, and the Turkey Dinner's use (four times, once through the find page's
+// "Use Current Item": heals 750, capped at maximum health; "You use the Turkey Dinner w/ Potatoes..." / "Yummmm! Much better!"). Also recorded:
+// Light and Medium Stimpak used (same two lines; the Light one healed exactly 250), and five Lottery Tickets
+// ("You feel N credits richer!", N = 42, 95, 425, 604, 995, paid into the bank). Everything else is from the forum.
 window.TL_DATA = window.TL_DATA || {};
 
 window.TL_DATA.items = [
@@ -16,7 +17,7 @@ window.TL_DATA.items = [
     usable: true,
     effect: "lottery",
     value: 0,
-    weight: 29, // finds in live play
+    weight: 62, // finds in live play
     seen: true,
     rarity: "common",
     description: "Cash me in, you may win a prize!" // VERIFIED [?] text
@@ -27,10 +28,11 @@ window.TL_DATA.items = [
     usable: true,
     effect: "heal",
     value: 250,
-    weight: 27, // finds in live play
+    weight: 59, // finds in live play
     seen: true,
     rarity: "common",
-    description: "Immediately restores 250 HP" // VERIFIED [?] text
+    description: "Immediately restores 250 HP", // VERIFIED [?] text
+    useLine: "Yummmm! Much better!" // VERIFIED
   },
   {
     id: "medium_stimpak",
@@ -38,10 +40,11 @@ window.TL_DATA.items = [
     usable: true,
     effect: "heal",
     value: 500,
-    weight: 38, // finds in live play
+    weight: 73, // finds in live play
     seen: true,
     rarity: "common",
-    description: "Immediately restores 500 HP" // VERIFIED [?] text
+    description: "Immediately restores 500 HP", // VERIFIED [?] text
+    useLine: "Yummmm! Much better!" // VERIFIED
   },
   {
     id: "turkey_dinner",
@@ -49,7 +52,7 @@ window.TL_DATA.items = [
     usable: true,
     effect: "heal",
     value: 750,
-    weight: 21, // finds in live play
+    weight: 60, // finds in live play
     seen: true,
     rarity: "common",
     description: "Immediately restores 750 HP", // VERIFIED [?] text

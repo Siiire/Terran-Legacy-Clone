@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Terran Legacy Recorder + Autoplayer
 // @namespace    tl-clone-research
-// @version      3.15
+// @version      3.18
 // @description  Saves every Terran Legacy page you load and can play the Wastelands loop for you (search, fight, heal, repeat) so the log fills up on its own. Reads the bot-killer captcha once it has learned the letters from you.
 // @match        *://netnexus.com/*
 // @match        *://*.netnexus.com/*
@@ -69,6 +69,16 @@
     healRetryMinutes: 15,          // if healing does nothing (no credits), stop trying for this long,
                                    // or until your credits go up, whichever comes first
     pickUpItems: false,            // Wastelands item finds: true = pick up, false = leave it
+    // 3.17 level mode (second account; on when localStorage "tl-level-on" is "1", set by the levelling loader):
+    // promote straight up to levelTarget, wearing levelArmor from Corporal on, then stay there and earn money.
+    levelTarget: "Staff Sergeant", // the rank to stop at (the main account's measured rank: best known income, arena open)
+    levelArmor: "TANKA",           // armor (Forbidden Armor Locker code) that must be worn before promoting from Corporal on
+    levelRunFrom: ["Level 3 Dragoon"],   // at the target rank: enemies to run from on sight
+    itemNoCardUse: [],             // item kinds whose card [use] link is never pressed (level mode: the Lottery Ticket)
+    keepPermanentItems: true,      // 3.17: never drop, "Use Current Item" or replace an item whose card has no [use] link
+    dropTest: true,                // 3.16: press [drop] once per item kind per rank and record what the page says
+    findUseKinds: [],              // 3.18: item kinds to use through "Use Current Item" at every find, e.g. ["Lottery Ticket"]
+    findUseMax: 4,                 // 3.16: tries of the find page's "Use Current Item" per rank while [use] answers nothing
     useItems: true,                // 3.15: look at each item kind once per rank ([?]) and use what can be used ([use])
     autoPromote: false,            // true = go to TRAINING > PROMOTION when the game says you've earned one,
     searchesPerRank: 300,          // but only after this many searches at your current rank (for data at every rank),
@@ -76,6 +86,7 @@
     promoteMinSavings: 5000,       // and at least this many credits (on hand + bank) to buy better gear if the next rank is harder
     promoteFromRank: "",           // and only while your rank is exactly this (e.g. "Specialist"), so one go-ahead can
                                    // never promote twice. Empty = no such check
+    promoteRetryMs: 600000,        // 3.17: wait this long after a visit to the promotion desk before the next one
     promoteCash: 5000,             // credits to carry into the Training center (Buy Life after the promotion costs money)
     buyLifeAfterPromotion: true,   // after a promotion, click Buy Life: it raises your max HP toward the new rank's cap
                                    // (3.15: again while the game says "You can still buy N more HP" and the money is there)
@@ -101,7 +112,7 @@
       heal: ["HEAL ME", "HEAL", "RECIEVE A HEALING INJECTION", "ACT HEAL"],
       promote: ["PROMOTION", "ADVANCE RANK", "ACT PROMO", "ACT PROMOTE", "ACT PROMOTION"],
       buyLife: ["BUY LIFE", "BUY MORE HIT POINTS"],
-      pickUp: ["PICK UP"], leave: ["LEAVE IT"], stasis: ["AM I OUT OF STASIS YET"],
+      pickUp: ["PICK UP"], useCurrent: ["USE CURRENT ITEM", "ACT USE"], leave: ["LEAVE IT"], stasis: ["AM I OUT OF STASIS YET"],
       bank: ["BANK", "FIRST FEDRAL BANK", "DO BANK"],
       bobs: ["DO WEAPON", "BOB'S GUNS", "BOB'S GUNS: PREMIERE WEAPONRY SHOP"],
       armorShop: ["DO ARMOR", "DISCOUNT ARMOR", "ARMOR SHOP"],
@@ -130,7 +141,7 @@
   const SETTINGS_KEY = "tl-bot-settings", PLAN_KEY = "tl-bot-plan", PLAN_STATE_KEY = "tl-bot-plan-state";
   const STATUS_KEY = "tl-bot-status", COMMAND_KEY = "tl-bot-command", COMMAND_DONE_KEY = "tl-bot-command-done";
   const GEAR_NAMES_KEY = "tl-gear-names";
-  const VERSION = "3.15";
+  const VERSION = "3.18";
   const BOT_DEFAULTS = JSON.parse(JSON.stringify(Object.fromEntries(
     Object.entries(BOT).filter(([k, v]) => k !== "labels" && !(v instanceof RegExp)))));
   const readJson = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
@@ -205,6 +216,59 @@
     writeJson(PLAN_STATE_KEY, { id: st.id, index: st.index + 1, gearSince: null, searchesAtStart: null, tries: 0, skipped: why });
     alertUser("Test plan: skipped a step (" + why + ")");
   }
+  // ---------- level mode (3.17) ----------
+  const LEVEL_KEY = "tl-level-on";
+  const RANK_ORDER = ["Recruit", "Private", "Private First Class", "Specialist", "Corporal", "Sergeant", "Staff Sergeant", "Master Sergeant"];
+  const RANK_CAPS = { "Recruit": 65, "Private": 75, "Private First Class": 95, "Specialist": 155, "Corporal": 275, "Sergeant": 515, "Staff Sergeant": 995 };
+  const levelOn = () => { try { return localStorage.getItem(LEVEL_KEY) === "1"; } catch (e) { return false; } };
+  let levelPhase = null;
+  // Called after applySettings on every tick: sets the promotion / armor / money settings for where the marine is.
+  function applyLevel(text, s) {
+    if (!levelOn()) { levelPhase = null; return; }
+    const rank = readRank(text), i = RANK_ORDER.indexOf(rank), t = RANK_ORDER.indexOf(BOT.levelTarget);
+    BOT.maxActions = 1e9; BOT.dropTest = false; BOT.useItems = true; BOT.findUseMax = 0;
+    if (!(BOT.itemNoCardUse || []).length) BOT.itemNoCardUse = ["Lottery Ticket"];
+    if (!rank || i < 0 || t < 0) return;
+    BOT.lockerArmor = BOT.levelArmor || "";
+    const worn = gearParts(text).ARMOR, want = BOT.levelArmor ? (wornName("ARMOR", BOT.levelArmor) || "Seige Tank Armor") : null;
+    const armorOk = !want || (!!worn && normName(worn) === normName(want));
+    const hp = readHp(text), cap = RANK_CAPS[rank];
+    const lifeGap = cap && hp && hp.max < cap ? cap - hp.max : 0;          // health of this rank not bought yet
+    const perHp = (k) => k + 3;                                            // Buy Life: 6 a point at Specialist ... 9 at Staff Sergeant
+    if (i < t) {
+      const next = RANK_ORDER[i + 1], gap = RANK_CAPS[next] && cap ? RANK_CAPS[next] - cap : 0;
+      if (i >= 4 && !armorOk) { BOT.autoPromote = false; levelPhase = "waiting for a cave to buy the " + want; }
+      else {
+        BOT.autoPromote = true; BOT.promoteFromRank = rank; BOT.searchesPerRank = 0; BOT.promoteRetryMs = 60000; BOT.promoteMaxDeaths = 1e9; BOT.promoteMinSavings = 0;
+        BOT.promoteCash = Math.max(BOT.promoteCash, gap * perHp(i + 1) + lifeGap * perHp(i) + 600);
+        levelPhase = "promoting to " + next;
+      }
+    } else {
+      BOT.autoPromote = false; BOT.promoteFromRank = "";
+      if (i === t) BOT.alwaysRunFrom = BOT.levelRunFrom || [];
+      BOT.bankKeep = 2000; BOT.withdrawBelow = 500; BOT.bankAbove = 4000; BOT.bankTripAbove = 6000;
+      levelPhase = armorOk ? "earning money" : "earning money, waiting for a cave to buy the " + want;
+    }
+    // health left unbought at this rank: one Buy Life trip (again after half an hour if it did not work)
+    if (lifeGap > 0 && !s.lifePending && !s.promotePending && !s.lifeSession &&
+        (!s.levelLifeAt || Date.now() - s.levelLifeAt > 30 * 60000)) {
+      const credits = readCredits(text), bank = readBank(text);
+      if (credits !== null && (credits + (bank || 0)) >= lifeGap * perHp(i) + 300) {
+        BOT.promoteCash = Math.max(BOT.promoteCash, lifeGap * perHp(i) + 600);
+        Object.assign(s, patchBot({ lifePending: true, lifePendingAt: Date.now(), promoteCashTried: false, levelLifeAt: Date.now() }));
+      }
+    }
+  }
+  // Level mode starts by itself the first time it is switched on in a browser profile.
+  function handleLevelStart() {
+    if (!levelOn() || localStorage.getItem("tl-level-started") === "1") return;
+    localStorage.setItem("tl-level-started", "1");
+    if (!botState().running) {
+      patchBot({ running: true, repeats: 0, hist: [], lastSig: null, status: "Started (level mode)", deathLog: [] });
+      refreshBadge();
+    }
+  }
+
   // Locker mode: still looking for the cave (true until the locker armor is the one worn)
   const LOCKER_FAILED_KEY = "tl-locker-failed";
   function lockerWanted(text) {
@@ -860,7 +924,7 @@
     const links = {};
     for (const d of docs) for (const a of d.querySelectorAll("a")) {
       const t = (a.textContent || "").trim().toLowerCase();
-      if ((t === "[?]" || t === "[use]") && !links[t] && isVisible(a)) links[t] = a;
+      if ((t === "[?]" || t === "[use]" || t === "[drop]") && !links[t] && isVisible(a)) links[t] = a;
     }
     const all = readJson(ITEM_TESTS_KEY, {});
     const R = all[rank] || (all[rank] = {});
@@ -870,13 +934,37 @@
       patchBot({ itemClickAt: Date.now(), itemBare: 0, itemBackTries: 0 });
       return { el: links["[?]"], label: "Item: look at " + name };
     }
-    if (!links["[use]"]) return null;
-    if (HEAL_ITEM.test(name) && !needsHeal) return null;
     const tried = s.itemTry && s.itemTry.name === name ? s.itemTry.n : 0;
-    if (tried >= 2) return null;             // pressed twice and it is still on the card: leave this one alone
+    const maxTry = (all._dead || 0) >= 4 ? 1 : 2;
+    // 3.16: [drop] once per item kind per rank, to record what the page says. Only an item that is of no more use
+    // for the tests: its kind has already been used with a result at this rank, or [use] was pressed on this very
+    // item and it is still on the card (or it has no [use] at all).
+    if (BOT.dropTest !== false && links["[drop]"] && (T.drop || 0) < 1 &&
+        links["[use]"] && ((T.ok || 0) >= 1 || tried >= maxTry)) {   // 3.17: never an item without a [use] link
+      T.drop = (T.drop || 0) + 1; writeJson(ITEM_TESTS_KEY, all);
+      patchBot({ itemTry: null, itemClickAt: Date.now(), itemBare: 0, itemBackTries: 0 });
+      return { el: links["[drop]"], label: "Item: drop " + name };
+    }
+    if (!links["[use]"]) return null;
+    if ((BOT.itemNoCardUse || []).some((n) => n.toLowerCase() === name.toLowerCase())) return null;   // 3.17
+    if (HEAL_ITEM.test(name) && !needsHeal) return null;
+    // pressed twice and it is still on the card: leave this one alone. 3.16: once four clicks in a row brought no
+    // "You use the ..." line, one click per carried item is enough to see whether [use] answers again.
+    if (tried >= maxTry) return null;
     patchBot({ itemTry: { name, n: tried + 1 }, itemClickAt: Date.now(), itemBare: 0, itemBackTries: 0 });
-    T.use++; writeJson(ITEM_TESTS_KEY, all);
+    T.use++; all._dead = (all._dead || 0) + 1; writeJson(ITEM_TESTS_KEY, all);
     return { el: links["[use]"], label: "Item: use " + name };
+  }
+
+  // 3.16: the page after a use that worked says "You use the <item>...": count it (tl-item-tests "ok") once
+  function itemUseWorked(text, s, rank) {
+    const t = s.itemTry;
+    if (!t || t.ok || !rank || text.indexOf("You use the " + t.name) < 0) return;
+    const all = readJson(ITEM_TESTS_KEY, {});
+    const R = all[rank] || (all[rank] = {});
+    const T = R[t.name] || (R[t.name] = { look: 0, use: 0 });
+    T.ok = (T.ok || 0) + 1; all._dead = 0; writeJson(ITEM_TESTS_KEY, all);
+    s.itemTry = Object.assign({}, t, { ok: true }); patchBot({ itemTry: s.itemTry });
   }
 
   // ---------- deciding what to click ----------
@@ -937,14 +1025,40 @@
         (!BOT.promoteFromRank || (!!rankHere && rankHere === BOT.promoteFromRank)) &&
         (s.searchesAtRank || 0) >= BOT.searchesPerRank &&
         (s.deathsAtRank || 0) <= BOT.promoteMaxDeaths && savings >= BOT.promoteMinSavings &&
-        (!s.promoteTriedAt || Date.now() - s.promoteTriedAt > 10 * 60000)) {
+        (!s.promoteTriedAt || Date.now() - s.promoteTriedAt > (BOT.promoteRetryMs || 10 * 60000))) {
       patchBot({ promotePending: true });
       s.promotePending = true;
     }
 
     // Item found while searching
     const pick = btn("pickUp"), leave = btn("leave");
+    itemUseWorked(text, s, rankHere);
     if (s.itemTry && (pick || /^\s*Item\tNo item\s*$/m.test(text))) { patchBot({ itemTry: null }); s.itemTry = null; }
+    if (!pick && !leave && s.findUseTried) { patchBot({ findUseTried: false }); s.findUseTried = false; }
+    // 3.16: the find page's menu has "Use Current Item". While the card's [use] answers nothing, press it once on a
+    // find page (at most findUseMax times per rank) to see whether that way of using an item works.
+    if (pick && BOT.useItems !== false && rankHere && !s.findUseTried) {
+      const useCur = findButton(docs, L.useCurrent);
+      const all = readJson(ITEM_TESTS_KEY, {});
+      const F = all._findUse || (all._findUse = {});
+      const held = (text.match(/\(You already have an? (.+?)\. You can only carry one item\.\)/) || [])[1];
+      const heldUsable = docs.some((d) => [...d.querySelectorAll("a")].some((a) => (a.textContent || "").trim().toLowerCase() === "[use]"));
+      // 3.18: kinds listed in findUseKinds are used this way at every find, without waiting for dead [use] clicks
+      const always = (BOT.findUseKinds || []).some((n) => n.toLowerCase() === String(held || "").toLowerCase());
+      if (useCur && held && (heldUsable || BOT.keepPermanentItems === false) &&
+          (always || ((all._dead || 0) >= 4 && (F[rankHere] || 0) < (BOT.findUseMax == null ? 4 : BOT.findUseMax)))) {
+        F[rankHere] = (F[rankHere] || 0) + 1; writeJson(ITEM_TESTS_KEY, all);
+        patchBot({ findUseTried: true, itemTry: { name: held, n: 9 }, itemClickAt: Date.now(), itemBare: 0, itemBackTries: 0 });
+        return go(useCur, "Item: Use Current Item (" + held + ")");
+      }
+    }
+    // 3.17: an item with no [use] link on the card is a permanent one: keep it, walk on (the menu's Wastelands link)
+    if (pick && BOT.keepPermanentItems !== false && /\(You already have an? .+?\. You can only carry one item\.\)/.test(text) &&
+        /^\s*Item\t.+\[\?\]/m.test(text) &&
+        !docs.some((d) => [...d.querySelectorAll("a")].some((a) => (a.textContent || "").trim().toLowerCase() === "[use]"))) {
+      const on = btn("wastelands");
+      if (on) return go(on, "Item: keeping the one I carry");
+    }
     if (pick || leave) {
       if (BOT.pickUpItems && pick) return go(pick, L.pickUp);
       if (leave) return go(leave, L.leave);
@@ -1300,6 +1414,7 @@
       actions: s.actions || 0, searches: s.searches || 0, searchesAtRank: s.searchesAtRank || 0,
       deathsAtRank: s.deathsAtRank || 0, powerDeaths: s.powerDeaths || 0, captchaSolved: s.captchaSolved || 0,
       waitingForCaptcha: !!s.captchaAlerted, speed: currentSpeed(), timer: sleep.mode ? sleep.mode() : "plain",
+      level: levelOn() ? { target: BOT.levelTarget, phase: levelPhase } : null,   // 3.17
       locker: (() => { const a = readJson(SETTINGS_KEY, {}).lockerArmor; return a ? { armor: a, failed: localStorage.getItem(LOCKER_FAILED_KEY) === a, bought: !!wornName("ARMOR", a) } : null; })(),
       plan: P ? { id: P.plan.id, step: P.st.index, of: P.plan.steps.length, name: P.step ? P.step.name || null : "done",
         gearSince: P.st.gearSince, skipped: P.st.skipped || null } : null,
@@ -1402,11 +1517,12 @@
       // 3.15: a click on the card's [?] / [use] / [drop] (or "Use Current Item"): what the page said, and what changed
       const itemAct = live && r.action ? String(r.action.text || "").trim().match(/^\[(\?|use|drop)\]$|^(use) current item$/i) : null;
       const itemSeen = (lines) => {
-        const kind = (itemAct[1] || itemAct[2]).toLowerCase() === "?" ? "look" : (itemAct[1] || itemAct[2]).toLowerCase();
+        const kind = itemAct[2] ? "usefind" : itemAct[1] === "?" ? "look" : itemAct[1].toLowerCase();
         const R0 = rankOf(), name = (was && was.item) || "?";
         const I = (R0.items || (R0.items = {}))[name] || (R0.items[name] = { found: 0, look: 0, use: 0, drop: 0, said: {} });
         I[kind] = (I[kind] || 0) + 1;
         const said = lines.join(" / ").slice(0, 260);
+        if ((kind === "use" || kind === "usefind") && /You use the /.test(said)) I.ok = (I.ok || 0) + 1;   // 3.16: a use that worked
         I.said = I.said || {}; if (said && Object.keys(I.said).length < 6) I.said[kind + ": " + said] = (I.said[kind + ": " + said] || 0) + 1;
         if (N.items.length < 30) N.items.push(`${r.t.slice(11, 19)} ${kind} ${name}` + (was && cur ? ` hp${was.hp}->${cur.hp} cr${was.credits}->${cur.credits}` : "") + `: ${said}`);
       };
@@ -1514,7 +1630,7 @@
         gaps: `under1s ${g("a")} 1to1.8s ${g("b")} slower ${g("c")} (attacks/landed/power)`, enemies: en };
       // 3.15: per item kind: found / looked at / used at this rank, and what the pages said
       if (R.items && Object.keys(R.items).length) {
-        out.rank.items = Object.entries(R.items).map(([n, I]) => `${n} (${I.rarity || "?"}) f${I.found} l${I.look || 0} u${I.use || 0}`).join(" | ");
+        out.rank.items = Object.entries(R.items).map(([n, I]) => `${n} (${I.rarity || "?"}) f${I.found} l${I.look || 0} u${I.use || 0}${I.usefind ? " uf" + I.usefind : ""} ok${I.ok || 0} d${I.drop || 0}`).join(" | ");
         const said = {}; for (const [n, I] of Object.entries(R.items)) for (const [t, c] of Object.entries(I.said || {})) said[n + " " + t] = c;
         if (Object.keys(said).length) out.rank.itemSaid = said;
       }
@@ -1611,6 +1727,7 @@
     if (gear && s.gear && gear !== s.gear) Object.assign(s, patchBot({ foe: {}, hits: [], rankMaxHit: 0 }));
     const P0 = planNow(s, text);
     applySettings(P0 && P0.step && P0.step.settings);
+    applyLevel(text, s);
     applyLockerCarry(text);
     // a test-plan purchase just went through: remember what the game calls the item
     if (s.planBuy) {
@@ -1633,6 +1750,9 @@
     }
     // 3.15: the page after an item's [?] or [use] may be a bare page without the game's form (the Dark Corner's
     // error page is one): the menu is dead there until the browser goes back one page
+    // 3.16: an Anti-Bot page that comes up on an item click is not a "bare" page: the captcha reader answers it
+    // (3.15 went Back out of it, twice, on 2026-12-15).
+    if (s.itemClickAt && onCaptcha) Object.assign(s, patchBot({ itemClickAt: null, itemBare: 0 }));
     if (s.itemClickAt) {
       const hasForm = docs.some((d) => d.querySelector && d.querySelector("form[name=Form]"));
       const age = Date.now() - s.itemClickAt;
@@ -1717,6 +1837,7 @@
     for (;;) {
       if (!isGameTab()) { try { await handleCheckinRequest(); } catch (e) {} await sleep(1000); continue; }
       try { handleAutostart(); } catch (e) {}
+      try { handleLevelStart(); } catch (e) {}
       try { handleCommand(); } catch (e) {}
       if (Date.now() - lastStatusAt > 5000) { try { writeStatus(); } catch (e) {} }
       const s = botState();

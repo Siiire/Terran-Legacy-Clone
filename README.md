@@ -43,7 +43,7 @@ Download the repository and open `clone/index.html` in a browser.
 
 ## Status
 
-Updated 2026-12-15. Clone version: 3.36.
+Updated 2026-12-15. Clone version: 3.39.
 
 | Rank | State of the measurements |
 |---|---|
@@ -69,6 +69,21 @@ Measured from live play and built into the clone:
   and how often;
 - the base pages: the Dark Corner is a bounty service and opens at Corporal, as does the MP Arena; the Barracks
   with its Flirt, News, Top Marines, Pager and Casino pages.
+
+New in version 3.39: the Lottery Ticket and the Stimpaks as recorded. A ticket prints "You use the Lottery
+Ticket..." / "You feel 425 credits richer!" and pays its prize into the bank (five prizes recorded, 42 to 995);
+a Light Stimpak heals exactly 250.
+
+New in version 3.38, after a review of 3.37: looking at an item counts as a turn, and the four item kinds are
+handed out in the proportions of 254 recorded finds.
+
+New in version 3.37: dropping an item prints no line of its own, as in the original (the page shows only "You
+are in the wastelands." and the card reads "No item"), and "Use Current Item" on the item-find page is confirmed:
+it uses the item you carry and leaves the found one on offer.
+
+One bug of the original is left out on purpose: on the live game the [use] link on the character card can stop
+answering for good on an account (it did on the recording account after three uses). In the clone [use] always
+works.
 
 New in version 3.36: the first item texts from live play. Looking at an item answers in the original's words
 ("You examine your Turkey Dinner w/ Potatoes.. Immediately restores 750 HP"), a Turkey Dinner heals 750 up to the
@@ -96,9 +111,9 @@ Not seen in live play yet: the hidden weapon shop, betting in the Casino, sendin
 the MP Arena, and every rank above Staff Sergeant.
 
 Open questions: how much one Buy Life click can buy (six recorded purchases bought everything on offer, two
-bought less with money to spare, and no rule explains both), what a Stimpak or a Lottery Ticket does when used
-(the Turkey Dinner is recorded; later clicks on [use] did nothing and the reason is not known yet), what [use] and
-[drop] do during a fight, and how often enemy power hits come. Settled by a second test: the Dark Corner keeps half of the bounty as its fee.
+bought less with money to spare, and no rule explains both), the range of the Lottery Ticket's prize (five recorded), why the card's [use] link stopped answering on the
+recording account after three uses while "Use Current Item" on the find page still works, what a healing item does
+at full health, what [use] and [drop] do during a fight, and how often enemy power hits come. Settled by a second test: the Dark Corner keeps half of the bounty as its fee.
 
 This is a fan preservation project and is not affiliated with NetNexus or
 Blizzard Entertainment.

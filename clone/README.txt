@@ -1,4 +1,4 @@
-TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.36, ZERO NODE)
+TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.39, ZERO NODE)
 ==========================================================================
 
 HOW TO RUN
@@ -7,6 +7,30 @@ Extract this ZIP and double-click `index.html` in any browser.
 No Node, Python, or web server required!
 Default account: User ID `marine` (blank password), or click "Create a new character".
 Any v1 or v2 localStorage saves are migrated automatically.
+
+WHAT'S NEW IN v3.39 (Lottery Ticket and Stimpaks as recorded)
+------------------------------------------------------------
+- Using a Lottery Ticket prints the original's lines ("You use the Lottery Ticket..." / "You feel 425 credits
+  richer!") and pays the prize into the bank, as the original does. Five prizes were recorded (42 to 995); the
+  clone draws 1 to 999.
+- Light and Medium Stimpak print "Yummmm! Much better!" after their use line, like the Turkey Dinner.
+
+WHAT'S NEW IN v3.38 (small fixes from a review of v3.37)
+-------------------------------------------------------
+- Looking at an item with "[?]" now counts as a turn, like the other item clicks.
+- The four item kinds are handed out in the proportions of 254 recorded finds (Medium Stimpak 73, Lottery Ticket
+  62, Turkey Dinner w/ Potatoes 60, Light Stimpak 59) instead of the first 115.
+- Two unused variables removed. The refusal of a healing item at full health is marked as a guess: that case has
+  not been recorded yet.
+
+WHAT'S NEW IN v3.37 (dropping an item, and "Use Current Item")
+-------------------------------------------------------------
+- "[drop]" prints no line of its own, as in the original: the page shows only "You are in the wastelands." and the
+  card reads "No item". (Three drops recorded. The made-up line "You dropped your ..." is gone.)
+- "Use Current Item" on the item-find page is now confirmed: it uses the item you carry, adds its lines to the same
+  page and leaves "Pickup" on offer for the item you found.
+- One bug of the original is left out on purpose: on the live game the card's "[use]" link can stop answering for
+  good on an account (it did on the recording account after three uses). In the clone "[use]" always works.
 
 WHAT'S NEW IN v3.36 (first item texts from live play)
 ----------------------------------------------------
