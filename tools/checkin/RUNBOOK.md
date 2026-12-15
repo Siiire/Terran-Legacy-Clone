@@ -372,3 +372,91 @@ too small (see the Status log). Whether that also explains the Overlord case is 
   weaker-armor pass like Corporal Phase 4b, Vulture suit, quota 35 hits; Level 3/4 Hydralisk are already measured at
   Corporal and need nothing). Then Phase 3 (150+ searches in the Seige Tank Armor without an ordinary death, checklist
   written out) before any promotion. Do NOT promote before all of that.
+- 2026-12-14 16:55 local: **first campaign logs** (owner put them in `logs\campaign`; staged copy under
+  /mnt/user-data/uploads/Terran Legacy/logs/campaign/). The campaign works on the real game: started 20:52Z, tour OK
+  (Dark Corner "There is nothing here..." and the MP Arena guard line at Recruit and Private; Flirt "As you stare around
+  the room, the barmaid catches your eye."; Casino "Welcome to the Vespene Nugget.. Loosest slots in town!"; Top Marines
+  "Top 25 in something... / There are N active marines / View the Hall of Fame here! / Most Experienced / You are
+  ranked N with X"; News lines "<Name> has joined the Marine Corps." / "has been killed by an <enemy>." / "has found
+  the Forbidden Armor Locker." / "has been promoted to the rank of Private"), a new account starts with 50 credits,
+  45/45 HP, Standard Weapon + Standard Armor; Buy Life at Recruit 20 HP for 60. Recruit took 706 searches and 55
+  minutes (2 deaths), promoted 21:46:44Z, Buy Life +10 for 40 with 62 HP. Offline tallies:
+  `node scripts/campaign_report.js <log.jsonl>` (runs the bot's own tlCheckinCore over a log). Recruit, no armor:
+  L1 Zergling 3-5, L2 Zergling 7-9, L3 Zergling 12-14, L1 Drone 1-2 (30 of 86 miss), L1 Hydralisk 1-14, L1 Pair of
+  Broodlings 1-4, L2 Pair of Broodlings 4-7, L1 Rogue Marine 1-9 (4 of 72 miss), L1 Overlord 6-24 (8 hits). Fist hits
+  0-3 (139 hits). TODO: clone update from these (Recruit pool: 10 kinds with weights; damage ranges; Fist; start money).
+- 2026-12-14 18:21 local: Phase 4a at 23:21Z: L2 Dragoon 109 met / 24 killed (x9324-23976 c495-549), L3 Wounded Dragoon
+  61/11 (x7068-17832 c501-575), L2 Guardian 69/4 (x6948-15324 c503-541). Dragoon is done, so
+  `tl-bot-settings.alwaysRunFrom = ["Level 2 Dragoon"]` was added (two of four deaths that half hour were Dragoon power
+  hits). REMOVE alwaysRunFrom together with fightForData when Phase 4a ends.
+- 2026-12-14 18:35 local: owner asked to scrape the forums. Read all 42 threads the live index lists (in-tab fetch +
+  get_page_text on a page built from the cleaned text) and /tlclassic/faq2.html, HoF.html. Facts (no names) are in
+  /home/claude/work/research/forum-notes.md = owner's research\\forum-notes.md. KEY: (1) a moderator (2020) calls bots
+  and auto-clickers illegal, bot accounts were removed from Top Marines; the owner was told at 18:35 and decides;
+  nothing was changed. (2) Items start dropping at Staff Sergeant. (3) full 27-rank list, weapon and armor tables,
+  high-rank exp/HP, contraband shop via Flirt ("Propose to Erica"), 7.5% transfer fee. NOT done: older threads
+  (index shows only 40, no paging; web.archive.org is blocked for WebFetch and must not be reached another way);
+  enumerating thread ids 672285-676036 from the owner's browser needs the owner's OK first (asked 18:36).
+  TODO clone: fold forum-notes into data (ranks list, weapons, armor, items' effects) marked as forum-sourced.
+- 2026-12-14 18:45 local: owner (18:34): "Let's try and archive every single possible thread, but let's not upload them
+  to github". Probed first: a thread opens only under its root post's number; reply numbers and unused numbers return
+  an empty shell (about 13 KB), so "every thread" means trying all ~676,000 numbers. The site's robots.txt reads
+  `User-agent: * Disallow: /` with only Googlebot and Bingbot allowed. DECISION (Claude): no automated sweep of thread
+  numbers, not the full range and not the 3,750-number slice offered earlier; told the owner why and what the
+  alternatives are (ask the admin on the NetNexus Discord for an export or permission; read specific threads whose
+  addresses the owner supplies). NEVER publish forum thread text or forum-notes.md to GitHub (publish.sh does not copy
+  the research folder: keep it that way). Reading single forum pages at a person's pace is fine; no enumeration.
+- 2026-12-14 18:53 local: Phase 4a at 23:53Z: L3 Wounded Dragoon 65 met / 13 killed (done), L2 Dragoon 116/24 (done),
+  L2 Guardian 70/5 (x6768-15324 c499-541). alwaysRunFrom is now ["Level 2 Dragoon", "Level 3 Wounded Dragoon"];
+  only the Guardian is still fought to the danger zone. Ends at 01:45Z or at 8 Guardian kills: then REMOVE
+  fightForData and alwaysRunFrom. The owner's `tools\archive_tl_forums.py` (a link-following crawler, not Claude's)
+  was reviewed at 18:50: honours robots.txt so it fetches nothing here; drops this forum's bare-number thread links
+  (parse_qsl keep_blank_values=False); offered to fix, not asked yet.
+- 2026-12-14 19:00 local: second campaign log (an unconfirmed Chrome download in logs\campaign, complete: 15,219
+  pages to 23:57Z). Private done in 914 searches, 3 deaths; promoted to Private First Class about 23:40Z; measuring
+  there in no armor. Private, no armor: L2 Zergling 7-9, L1 Zergling 3-5 (one stray 30 = unlabelled power hit),
+  L1 Hydralisk 1-14 (87 hits), L2 Hydralisk 11-24, L2 Rogue Marine 7-16, L2 Pair of Broodlings 4-7, L3 Pair of
+  Broodlings 8-11, L1 Drone 1-2 with 17 of 49 missing (as at Recruit: a roll of 0-2), L1 Overlord 5-24 (35 hits).
+  PFC so far: L4 Pair of Broodlings 10-13, L1 Zealot 12-19 (23 hits), L3 Hydralisk 26-36, L2 Mutalisk 35-44.
+- 2026-12-14 19:15 local: owner's `tools\archive_tl_forums_v2.py` (Wayback-first forum archiver, not Claude's) reviewed
+  and, at the owner's request, patched (four fixes: thread = page with "said on:" posts, not HTTP status; Wayback
+  falls back to older captures when the newest is empty, and groups non-thread captures by full address; state file
+  archive_state_v2.db; export keeps one record per thread). Offline test `tools\tests\test_archiver.py` (canned pages,
+  no network) passes. Original kept as `tools\old\archive_tl_forums_v2_original.py`. Work copy:
+  /home/claude/work/archiver/. Claude does not run it: web.archive.org is blocked for Claude's tools, and the live
+  mode against NetNexus is the owner's decision (robots.txt there disallows crawlers). Its output must not go to GitHub.
+- 2026-12-14 19:26 local: **Sergeant Phase 4a finished** at 00:25Z: Level 2 Guardian 78 met / 13 killed (x6588-17712
+  c499-552, 135 hits taken 21-30, 1 power hit), Level 2 Dragoon 24 kills, Level 3 Wounded Dragoon 13. fightForData and
+  alwaysRunFrom REMOVED from tl-bot-settings. Sergeant: 1,461 searches, 11 kinds, 44 deaths (all power hits).
+  **Sergeant Phase 4b started at 00:26Z** (low rolls of the Level 5 Hydralisk; the Corporal Phase 4b recipe, bot file
+  unchanged so corpplan_test.py was not re-run): plan `sergeant-sampling-1`
+    step 0 "Sergeant sampling (Vulcan + Vulture)": weapon VULCAN, armor VULTURE, settings lockerArmor "", fightForData
+      true, runWhenHitsLeft 4, healWhenHitsLeft 4, deathBrake 8 in 50, alwaysRunFrom [Level 3 Overlord, Level 3
+      Mutalisk, Level 4 Mutalisk, Level 2 Dragoon, Level 3 Wounded Dragoon, Level 2 Wounded Dragoon, Level 2 Guardian,
+      Level 2 Rogue Wraith Fighter] (so only Level 5, 4 and 3 Hydralisks are fought; expected through armor 20:
+      L5 18-31 if its range is 38-51, L4 8-21, L3 4-17);
+    step 1 "Goliath, then Seige Tank Armor at the cave": VULCAN + GOLIATH, lockerArmor "TANKA".
+  The bot sells the Seige Tank Armor (half price back) and buys the Vulture suit by itself.
+  QUOTA: Level 5 Hydralisk 35 hits taken in the Vulture suit (`F[Vulture ...]` in rank.enemies). When met: set
+  localStorage tl-bot-plan-state = {id:"sergeant-sampling-1", index:1, gearSince:null, searchesAtStart:null, tries:0}
+  (buys Goliath, then the Seige Tank Armor at the next cave). Give up after 3 hours (03:30Z) with what there is.
+  If the brake trips (8 deaths in 50 searches) twice, move to step 1 at once. Then Phase 3: 150+ searches in the
+  Seige Tank Armor without an ordinary death, checklist written out, and only then the promotion to Staff Sergeant
+  (where items start to drop, per the forum).
+- 2026-12-14 19:57 local: Phase 4b at 00:57Z: bot is in the Vulture suit (sold Tank armor 6,250, paid 2,400).
+  L5 Hydralisk 18 hits in Vulture, 18-31, no miss = roll 38-51 (the clone's estimate confirmed); L4 9-21 (16 hits),
+  L3 6-16 (13 hits). 264 searches in the half hour, 1 death (power hit from an L5 Hydralisk). Quota 35: likely met at
+  the next check-in -> plan state index 1. Owner's archiver: SSL context without VERIFY_X509_STRICT added at the
+  owner's request (their fix text), TLS errors not retried; owner confirmed "works fine now" at 19:54.
+- 2026-12-14 20:00 local: owner asked to update the README's status section. Done in the repository working tree
+  (/home/claude/terran-legacy-clone/README.md, "## Status": a per-rank table, what is measured, what is gathered but
+  not yet in the clone, what was never seen, open questions). It goes out with the next regular push (no FORCE).
+  KEEP IT CURRENT: update that section whenever a rank is finished or a clone version ships. The README's first
+  paragraph still says the game is "abandoned: nobody administers it"; the forum shows that is not quite true
+  (owner told at 20:00). Reworded at 20:05 on the owner's yes: still running, small community (142 active marines), little upkeep (last announced update 2020).
+- 2026-12-14 20:30 local: **Phase 4b quota met** at 01:29Z: L5 Hydralisk 43 hits in Vulture, 18-31, no miss
+  = [38,51] VERIFIED; L4 26 hits 9-21. Plan state set to index 1 at 01:30Z (Goliath now, Seige Tank Armor at the next
+  cave). No death in the half hour. The owner clicked "Until Death" (a fight button the forum mentions), Barracks and
+  Top Marines by hand about 20:15: look at those pages in the next exported log (what "Until Death" does).
+  README opening + Status rewritten at the owner's request (20:00-20:07): preservation project first, no player count.
+  NEXT: confirm Goliath, then the Seige Tank Armor; then Phase 3 (150 searches, checklist, promotion per the RUNBOOK).
