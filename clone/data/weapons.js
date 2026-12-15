@@ -15,8 +15,10 @@ window.TL_DATA.weapons = [
     name: "Fist", // VERIFIED: the stats box says "Fist" after selling your weapon
     shop: "none",
     cost: 0,
-    minDmg: 0, // damage not measured: rolls 1-3 (GUESS) under the "minimum + 1" rule
-    maxDmg: 3,
+    minDmg: 0, // rolls 1-5 under the "minimum + 1" rule. MEASURED with a second account (about 200 hits): it does up to
+               // 3 to Zerglings (armor 2), 4 to Drones (armor 1), 2 to Hydralisks (armor 3), and its power hits are x5.
+               // The lowest roll is not pinned down (a low roll simply misses).
+    maxDmg: 5,
     hits: 1,
     targetType: "both",
     psiPenalty: false,

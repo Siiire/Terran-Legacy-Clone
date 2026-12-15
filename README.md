@@ -44,7 +44,7 @@ Download the repository and open `clone/index.html` in a browser.
 
 ## Status
 
-Updated 2026-12-14. Clone version: 3.31.
+Updated 2026-12-14. Clone version: 3.32.
 
 | Rank | State of the measurements |
 |---|---|
@@ -53,15 +53,16 @@ Updated 2026-12-14. Clone version: 3.31.
 | Private First Class | Measured in armor; the no-armor pass on the second account is in progress. |
 | Specialist | Measured, in several armors. |
 | Corporal | Measured: 2,669 searches, ten enemy kinds, every kind with kills, rewards and damage range. |
-| Sergeant | Measured: 1,725 searches so far, eleven enemy kinds, every kind with kills, rewards and damage range. Last checks before the promotion. |
-| Staff Sergeant and above | Not reached yet. The clone uses estimates there. |
+| Sergeant | Measured: 2,350 searches, eleven enemy kinds, every kind with kills, rewards and damage range. |
+| Staff Sergeant | Reached on 2026-12-14; measuring has just started. Known so far: maximum HP 995, Buy Life 9 credits a point, hospital 3.5 a point, enemy HP seven times the base. Not in the clone yet. |
+| Master Sergeant and above | Not reached yet. The clone uses estimates there. |
 
 Measured from live play and built into the clone:
 
 - which enemies appear at each rank and how often, their HP, armor and shields, and the damage range of every
   enemy level met (the newest: Level 5 Hydralisk 38-51, Level 4 Mutalisk 65-74, Level 2 Guardian 66-75,
   Level 2 Rogue Wraith Fighter 48-67);
-- experience and credits per kill for every enemy kind up to Sergeant;
+- experience and credits per kill for every enemy kind up to Sergeant, including the three the recording used to run from;
 - weapons up to the Vulcan Cannon and armor up to the Seige Tank Armor, including energy shields, weapons that are
   weak against ground or air targets, and power hits in both directions;
 - hospital and Buy Life prices, maximum HP per rank up to Sergeant (515), experience needed per rank;
@@ -70,17 +71,22 @@ Measured from live play and built into the clone:
 - the base pages: the Dark Corner is a bounty service and opens at Sergeant, as does the MP Arena; the Barracks
   with its Flirt, News, Top Marines, Pager and Casino pages.
 
-Gathered but not in the clone yet (next version): the second account's no-armor numbers for Recruit and Private
-(the low ends that armor used to hide, such as Level 1 Hydralisk 1-14 and the Drone's 1-2 with a third of its
-attacks missing), fist damage (0-3), what a new account starts with, and the rewards of the Level 2 Guardian.
+New in version 3.32, from the second account's fights with no armor and bare hands: the low ends that armor
+used to hide (Level 1 Hydralisk 1-14, Level 1 Pair of Broodlings 1-4, the Drone's roll of 0-2 where a 0 is a
+miss), fist damage (rolls 1-5), and enemy lists for Recruit and Private that count both accounts' fights.
 
-Not seen in live play yet: carried items (none dropped in more than 6,000 searches from Recruit to Sergeant; players
-report that they start at Staff Sergeant), the hidden weapon shop, betting in the Casino, sending pages, fights in
-the MP Arena, and every rank above Sergeant.
+Carried items start to drop at Staff Sergeant, about one search in thirteen (none dropped in more than 6,000
+searches from Recruit to Sergeant). Seen so far: Medium Stimpak, Light Stimpak, Lottery Ticket and
+Turkey Dinner w/ Potatoes; a marine carries
+one at a time. What they do when used is not recorded yet, and they are not in the clone yet.
 
-Open questions: whether one Buy Life click really buys at most 80% of current HP (it fits all recorded purchases
-but has been decisive only once), whether the Dark Corner's fee is a flat 5,000 or half the bounty, and how
-often enemy power hits come.
+Not seen in live play yet: the hidden weapon shop, betting in the Casino, sending pages, fights in
+the MP Arena, and every rank above Staff Sergeant.
+
+Open questions: how much one Buy Life click can buy (one purchase stopped at 80% of current HP, but at the
+Staff Sergeant promotion a click bought exactly half of the 480 points on offer, which 80% does not explain), and
+how often enemy power hits come. Settled by a second test: the Dark
+Corner keeps half of the bounty as its fee.
 
 This is a fan preservation project and is not affiliated with NetNexus or
 Blizzard Entertainment.

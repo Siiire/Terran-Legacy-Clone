@@ -42,6 +42,20 @@ keep gathering data, move up ranks when needed, and **do not move ranks until al
 8. Schedule the next check-in in 30 minutes with send_later; the message only needs to say "follow
    /home/claude/work/remote/RUNBOOK.md" plus the current phase. Do not edit existing scheduled tasks (that prompts the owner).
 
+## What goes into a check-in note (owner's rule, 2026-12-14 20:47)
+
+A check-in note is a recap of what the bot did in the game during that half hour, and nothing else: searches, kills,
+deaths, enemies and their numbers, finds, money, gear and plan changes the bot made, captchas, what the rank still
+lacks. It is NOT a record of the conversation or of other work. Leave out: anything the owner said, asked, did or
+decided; the forum, the archiver script, the README, GitHub pushes, clone builds, the second account's bot and its
+bug reports, Claude's own to-do list. Those belong in the reply to the owner (and, where needed for continuity, in
+`/home/claude/work/remote/private-notes.md`, which is never published), never in the note.
+
+The owner confirmed at 20:50: leave the old notes as they are; from now on keep such things out. The same goes for
+this runbook's status log, because the runbook is published: from 2026-12-14 20:50 on, status-log entries cover the
+bot and the game only. Anything about the conversation, the owner's requests, the forum, the archiver, the second
+account's delivery or Claude's to-do list goes into private-notes.md instead.
+
 ## Never
 
 - Never promote outside the rule below. Never set `autoPromote` without `promoteFromRank`.
@@ -460,3 +474,46 @@ too small (see the Status log). Whether that also explains the Overlord case is 
   Top Marines by hand about 20:15: look at those pages in the next exported log (what "Until Death" does).
   README opening + Status rewritten at the owner's request (20:00-20:07): preservation project first, no player count.
   NEXT: confirm Goliath, then the Seige Tank Armor; then Phase 3 (150 searches, checklist, promotion per the RUNBOOK).
+- 2026-12-14 20:40 local: owner tested the Dark Corner a second time: **the fee is half of the bounty**, not a flat
+  5,000 (the first test, 10,000, could not tell the two apart). README open question closed. For clone v3.32: say so
+  in README.txt and wherever the fee is described; the exact amounts of the second test are still to be asked/read
+  from the next exported log (to see how an odd amount is rounded).
+- 2026-12-14 21:03 local: the bot is back in the Seige Tank Armor (cave at 01:57:45Z; Vulture -> Goliath at 01:30Z).
+  Two power-hit deaths in Goliath. Sergeant 2,190 searches, 47 deaths (all power hits). **Phase 3 count starts at
+  2,190: due at 2,340** (150 searches in the Seige Tank Armor without an ordinary death). Then the checklist and the
+  promotion steps of "Phase 3: promotion to the next rank".
+- 2026-12-14 21:35 local: Sergeant 2,267 searches, 51 deaths (all power hits; 4 this half hour), Seige Tank Armor on.
+  Phase 3 count 77 of 150 (due at 2,340). Totals met/killed: L3 Overlord 595/422, L3 Mutalisk 240/154, L5 Hydralisk
+  208/206, L2 Dragoon 199/24, L2 Wounded Dragoon 192/124, L2 Rogue Wraith Fighter 122/81, L4 Hydralisk 121/121,
+  L2 Guardian 118/14, L3 Wounded Dragoon 112/14, L3 Hydralisk 110/110, L4 Mutalisk 105/65.
+- 2026-12-14 22:11 local: **Sergeant complete at 2,350 searches** (160 searches in the Seige Tank Armor since 2,190,
+  54 deaths, all power hits). Checklist written out in checkin-2026-12-14-2211.md (Guardian and Level 3 Wounded Dragoon
+  at 14 kills each, one under 15: standing gear cannot kill them reliably). **Promoted to Staff Sergeant at 03:12:56Z.**
+  Health 386/515 at Buy Life; one click: "You pay 2160 credits. You can still buy 240 more HP for more 2160 credits"
+  -> cap 995, Buy Life 9 a point, 240 of 480 bought. The 80%-of-health idea predicted 308: NOT confirmed (half of the
+  gap instead; the earlier 203-of-240 case still fits 80%). Hospital 3.5 a point (1,291 for 369). expNext 836,690.
+  Enemy health x7 (L5 Hydralisk 175, L3 Mutalisk 525). New kind: Level 3 Dragoon, 1,225 health; its first attack was a
+  power hit for 7,410 (= 65 x 114: top roll 113?), dead at 03:13:39Z. Rewards about 900 credits a kill.
+  autoPromote false, promoteFromRank "", searchesPerRank/promoteMaxDeaths removed, speed fast. 240 points (2,160
+  credits) still to buy. **Phase 4 at Staff Sergeant starts from zero**: 1,000 searches for the list, watch ordinary
+  deaths (brake: 3 in 50 searches), watch for item finds ("You have found a rare ...").
+- 2026-12-14 22:47 local: Staff Sergeant, 105 searches, 11 kinds (new: Level 3 Dragoon 1,225 health, Level 4 Wounded
+  Dragoon 612, Level 4 Rogue Wraith Fighter 700), 2 deaths (both power hits), max health 755. Hits in the Seige Tank
+  Armor: L3 Dragoon 51-68, L4 Wounded Dragoon 52-66, L4 RWF 49 (1 hit), Guardian 21-28. Rewards 880-942 credits.
+  **ITEMS DROP HERE**: 9 finds in 105 searches (Medium Stimpak 5, Lottery Ticket 2, Light Stimpak 2, all "common").
+  Find page menu: Pickup / Use Current Item / Wastelands / Base. Bot 3.13 presses Pickup every time (replaces the
+  carried item) and never Use; item survives death; card shows "Item <name> [?] [use] [drop]". Item effects unseen.
+- 2026-12-14 23:20 local: Staff Sergeant 219 searches, same 11 kinds, 4 deaths (all power hits), bank 1,178,041,
+  max health 755. Items: 17 finds in 219 searches, still only Medium Stimpak / Lottery Ticket / Light Stimpak, all
+  "common", all picked up, none used. Met/killed: L3 Overlord 50/48, L5 Hydralisk 27/27, L2 Guardian 27/0,
+  L3 Dragoon 23/0, L2 Wounded Dragoon 17/17, L3 Mutalisk 16/14, L4 Mutalisk 14/14, L4 Wounded Dragoon 11/0,
+  L4 Hydralisk 9/9, L3 Hydralisk 6/6, L4 Rogue Wraith Fighter 3/1.
+- 2026-12-14 23:52 local: Staff Sergeant 287 searches, same 11 kinds, 7 deaths (all power hits; three from a Level 2
+  Wounded Dragoon within 15 minutes), bank 1,198,615, max health 755. New item: Turkey Dinner w/ Potatoes ("common",
+  2 finds); 24 finds in 287 searches, none used. L4 Rogue Wraith Fighter 48-64 in the Seige Tank Armor (7 hits), bot
+  runs from it; L4 Wounded Dragoon 49-66; Guardian 21-29.
+- 2026-12-15 00:24 local: Staff Sergeant 385 searches, same 11 kinds, 9 deaths (all power hits), bank 1,240,164,
+  max health 755. Items: 34 finds in 385 searches, four kinds (Medium Stimpak, Light Stimpak, Lottery Ticket, Turkey
+  Dinner w/ Potatoes), none used. Met/killed: L3 Overlord 98/93, L3 Dragoon 45/0, L2 Guardian 43/0, L5 Hydralisk
+  41/41, L2 Wounded Dragoon 36/32, L3 Mutalisk 22/20, L4 Mutalisk 22/22, L4 Wounded Dragoon 17/0, L4 Hydralisk 16/16,
+  L3 Hydralisk 11/11, L4 Rogue Wraith Fighter 9/1.

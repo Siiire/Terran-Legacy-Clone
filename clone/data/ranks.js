@@ -20,8 +20,8 @@ window.TL_DATA.ranks = [
   { name: "Corporal",            maxHpCap: 275,      expNext: 99036,        enemyTier: 4,  creditBase: 335,   creditSpread: 40 /*~*/, verified: true  },
   // VERIFIED live 2026-12-14: "You are now a Sergeant". One Buy Life click paid 1,624 credits for +203 HP (8 a point)
   // and left "You can still buy 37 more HP for more 296 credits": cap 515. 234,339 experience to the next rank.
-  // The hospital charged 3 a point. 487 kills paid 495-566 credits (the enemy list in enemies.js has each kind's own range).
-  { name: "Sergeant",            maxHpCap: 515,      expNext: 234339,       enemyTier: 5,  creditBase: 530,   creditSpread: 70, verified: true },
+  // The hospital charged 3 a point. 1,321 kills paid 495-575 credits (the enemy list in enemies.js has each kind's own range).
+  { name: "Sergeant",            maxHpCap: 515,      expNext: 234339,       enemyTier: 5,  creditBase: 535,   creditSpread: 80, verified: true },
   // VERIFIED (old forum note): Staff Sergeant = 1000 HP. Buyable HP doubled three ranks running (+60, +120, +240),
   // which would give +480 = 995 here: check when the rank is reached.
   { name: "Staff Sergeant",      maxHpCap: 1000,     expNext: 1200000,      enemyTier: 6,  creditBase: 680,   creditSpread: 280, verified: true  },

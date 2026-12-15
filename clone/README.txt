@@ -1,4 +1,4 @@
-TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.31, ZERO NODE)
+TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.32, ZERO NODE)
 ==========================================================================
 
 HOW TO RUN
@@ -7,6 +7,30 @@ Extract this ZIP and double-click `index.html` in any browser.
 No Node, Python, or web server required!
 Default account: User ID `marine` (blank password), or click "Create a new character".
 Any v1 or v2 localStorage saves are migrated automatically.
+
+WHAT'S NEW IN v3.32 (Sergeant complete; the low ranks measured again with no armor and bare hands)
+-------------------------------------------------
+- Sergeant is fully measured (2,267 searches, 2,122 fights, eleven enemy kinds):
+    the three kinds the recording had always run from now have kills and rewards: Level 2 Guardian (14 kills,
+      6,588-17,712 experience, 499-552 credits), Level 2 Dragoon (24 kills, 9,324-23,976 experience, the best-paying
+      kind again) and Level 3 Wounded Dragoon (14 kills, credits up to 575);
+    Level 5 Hydralisk 38-51 is confirmed: 43 hits through the Vulture suit, 18-31, never a miss (it had been an
+      estimate from the 1-6 it lands through armor 45);
+    Level 2 Guardian 66-75 is confirmed through three armors (21-30, 33-40, 46-55).
+- A second account replayed Recruit (706 searches) and Private (914) with no armor, so every damage roll shows in
+  full. Confirmed: Zergling Levels 1-3 (3-5, 7-9, 12-14), Level 2 Hydralisk 11-24, Level 2 Rogue Marine 7-16, Pair of
+  Broodlings Levels 2-3, Level 1 Overlord 5-24. Corrected low ends that armor had hidden:
+    Level 1 Hydralisk          1-14 (was 2-14)
+    Level 1 Pair of Broodlings 1-4  (was 2-4)
+    Level 1 Drone              rolls 0-2 (was 1-3): it hits for 1 or 2, and a third of its attacks miss even with no armor
+    Level 1 Rogue Marine       rolls 0-9 (was 1-9): a few of its attacks miss with no armor
+- Fists (no weapon) now roll 1-5 instead of the guessed 1-3: up to 3 against Zerglings, 4 against Drones, 2 against
+  Hydralisks, with power hits of x5. A hit that armor swallows reads "You miss the <enemy>".
+- The enemy lists for Recruit and Private now count both accounts' fights (about 1,040 and 1,670).
+- The Dark Corner's fee is half of the bounty, not a flat 5,000: 10,000 placed a bounty of 5,000 and 15,000 one of
+  7,500 ("After my fee (7500), a bounty of 7500 has been placed on <Name> (<NAME>)").
+- No item has dropped anywhere from Recruit to Sergeant (more than 6,000 searches), so item drops in the clone below
+  Staff Sergeant are an open point: they are left as they were until the next rank shows how they behave.
 
 WHAT'S NEW IN v3.31 (Sergeant's enemies after 1,041 searches)
 -------------------------------------------------
@@ -58,7 +82,7 @@ WHAT'S NEW IN v3.29 (the Dark Corner and the MP Arena, seen for the first time)
       "After my fee (5000), a bounty of 5000 has been placed on <Name> (<NAME>)"
   The first two charge nothing. Offline there are no other players, so the clone answers the minimum-price line or
   the unknown-name error (in the message box; it does not break the page as the original does).
-  Not known: whether the 5,000 fee is fixed or half of the price, and what a bounty does afterwards.
+  The fee turned out to be half of the price (v3.32). Not known: what a bounty does afterwards.
 - The MP Arena lets a Sergeant in ("You look into the Multi-Player Arena."), although the guard tells lower ranks
   "unless you're a commander or better". The clone had kept it shut until Commander. The page is titled
   MULTI-PLAYER ARENA: "Select a user to attack", a list reading "No one is here", and the buttons "Attack!" and

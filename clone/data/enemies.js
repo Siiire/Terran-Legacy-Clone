@@ -238,12 +238,12 @@ window.TL_DATA.enemyTemplates = [
 //     The enemy's power hit multiplies by the highest roll + 1 (see engine.js).
 // =====================================================================
 window.TL_DATA.enemySpecies = {
-  "Zergling":           { id: "zergling",     unitType: "Ground", weapon: "Claw",            armorName: "Hide",           baseHp: 15,   armor: 2, damageByLevel: { 1: [3, 5] /*~*/, 2: [7, 9], 3: [12, 14] } },
-  "Drone":              { id: "drone",        unitType: "Ground", weapon: "Acid Spit",       armorName: "Hide",           baseHp: 12.5, armor: 1, damageByLevel: { 1: [1, 3] /*~ never got through armor 3*/ } },
-  "Pair of Broodlings": { id: "broodling",    unitType: "Ground", weapon: "Incisors",        armorName: "Carapace",       baseHp: 17.5, armor: 2, damageByLevel: { 1: [2, 4], 2: [4, 7], 3: [8, 11], 4: [10, 13] } },
-  "Hydralisk":          { id: "hydralisk",    unitType: "Ground", weapon: "Toxic Spike",     armorName: "Carapace",       baseHp: 25,   armor: 3, damageByLevel: { 1: [2, 14] /*~*/, 2: [11, 24], 3: [24, 37] /*VERIFIED: 69 hits through Firebat, 24-37; same at Corporal (15 hits through Vulture, 25-37)*/, 4: [28, 41] /*VERIFIED at Corporal: 68 hits through the Vulture suit (armor 20), 8-21; never got through armor 45*/, 5: [38, 51] /*Sergeant: 83 attacks on armor 45, 41 landed for 1-6 (top roll 51), 42 missed; the low end is an estimate (~). The step from Level 4 is +10, not the +4 of Level 3 to 4*/ } },
-  "Rogue Marine":       { id: "rogue_marine", unitType: "Ground", weapon: "Standard Weapon", armorName: "Standard Armor", baseHp: 50,   armor: 4, damageByLevel: { 1: [1, 9] /*~*/, 2: [7, 16] } },
-  "Overlord":           { id: "overlord",     unitType: "Air",    weapon: "Psychic Attack",  armorName: "Hide",           baseHp: 50,   armor: 6, damageByLevel: { 1: [5, 24], 2: [22, 41] /*VERIFIED: 72 hits through Firebat*/, 3: [43, 62] /*VERIFIED at Corporal: 86 hits through the Vulture suit, 23-42; power hits x63*/ } },
+  "Zergling":           { id: "zergling",     unitType: "Ground", weapon: "Claw",            armorName: "Hide",           baseHp: 15,   armor: 2, damageByLevel: { 1: [3, 5] /*VERIFIED: 198 hits with no armor*/, 2: [7, 9] /*VERIFIED: 219 hits with no armor*/, 3: [12, 14] /*VERIFIED: 36 hits with no armor*/ } },
+  "Drone":              { id: "drone",        unitType: "Ground", weapon: "Acid Spit",       armorName: "Hide",           baseHp: 12.5, armor: 1, damageByLevel: { 1: [0, 2] /*VERIFIED with no armor: it hits for 1-2 and 47 of 135 attacks miss (a third), so the roll is 0-2 and a 0 is a miss*/ } },
+  "Pair of Broodlings": { id: "broodling",    unitType: "Ground", weapon: "Incisors",        armorName: "Carapace",       baseHp: 17.5, armor: 2, damageByLevel: { 1: [1, 4] /*VERIFIED: 42 hits with no armor, 1-4*/, 2: [4, 7], 3: [8, 11], 4: [10, 13] } },
+  "Hydralisk":          { id: "hydralisk",    unitType: "Ground", weapon: "Toxic Spike",     armorName: "Carapace",       baseHp: 25,   armor: 3, damageByLevel: { 1: [1, 14] /*VERIFIED: 138 hits with no armor at Recruit and Private, 1-14, never a miss*/, 2: [11, 24], 3: [24, 37] /*VERIFIED: 69 hits through Firebat, 24-37; same at Corporal (15 hits through Vulture, 25-37)*/, 4: [28, 41] /*VERIFIED at Corporal: 68 hits through the Vulture suit (armor 20), 8-21; never got through armor 45*/, 5: [38, 51] /*VERIFIED at Sergeant: 43 hits through the Vulture suit (armor 20), 18-31, never a miss; in armor 45 it lands 1-6 and misses half the time. The step from Level 4 is +10, not the +4 of Level 3 to 4*/ } },
+  "Rogue Marine":       { id: "rogue_marine", unitType: "Ground", weapon: "Standard Weapon", armorName: "Standard Armor", baseHp: 50,   armor: 4, damageByLevel: { 1: [0, 9] /*no armor: 67 hits of 1-9 and 4 misses in 72 attacks, so the roll reaches 0 (~: a 0 should come 1 time in 10)*/, 2: [7, 16] /*VERIFIED: 69 hits with no armor*/ } },
+  "Overlord":           { id: "overlord",     unitType: "Air",    weapon: "Psychic Attack",  armorName: "Hide",           baseHp: 50,   armor: 6, damageByLevel: { 1: [5, 24] /*VERIFIED: 43 hits with no armor at Recruit and Private*/, 2: [22, 41] /*VERIFIED: 72 hits through Firebat*/, 3: [43, 62] /*VERIFIED at Corporal: 86 hits through the Vulture suit, 23-42; power hits x63*/ } },
   // First met at Private First Class (Dec 2026). Mutalisk: armor 7 (Laser Pistol 18-22 did 11-15).
   "Mutalisk":           { id: "mutalisk",     unitType: "Air",    weapon: "Glave Wurm",      armorName: "Carapace",       baseHp: 75,   armor: 7 /*VERIFIED directly: Hellfire 46-60 did 39-53*/, damageByLevel: { 1: [17, 26] /*VERIFIED: 220 hits*/, 2: [35, 44] /*VERIFIED: 35 hits through Firebat, plus Goliath*/, 3: [58, 67] /*VERIFIED at Corporal: 169 hits through armor 45, power hits x68*/, 4: [65, 74] /*VERIFIED at Sergeant: 233 hits through armor 45, 20-29, never a miss*/ } },
   // Zealot: its Shield works like your Energy Shield - armor 8, then half of the rest
@@ -254,34 +254,34 @@ window.TL_DATA.enemySpecies = {
   // Dragoons' Shield Battery works like a shield: armor, then half of the rest.
   "Dragoon":            { id: "dragoon",      unitType: "Ground", weapon: "Antimatter Cannon", armorName: "Shield Battery", baseHp: 175, armor: 13, hasEnergyShield: true, damageByLevel: { 1: [25, 44] /*VERIFIED: 25-43 in 67 hits through Firebat, 44 through Goliath, power hits x45*/, 2: [56, 75] /*VERIFIED at Corporal: 112 hits through armor 45 and 11 through Vulture, 56-75*/ } },
   "Wounded Dragoon":    { id: "wounded_dragoon", unitType: "Ground", weapon: "Antimatter Cannon", armorName: "Shield Battery", baseHp: 87.5, armor: 11, hasEnergyShield: true, damageByLevel: { 1: [20, 39] /*VERIFIED: 58 hits through Firebat, 20-39*/, 2: [48, 67] /*VERIFIED at Corporal: 1,425 hits, power hits x68*/, 3: [82, 101] /*Corporal: 19 hits (armor 45 and Vulture), rolls 82-101, never a miss*/ } },
-  "Guardian":           { id: "guardian",     unitType: "Air",    weapon: "Bio Toxins",      armorName: "Carapace",       baseHp: 100,  armor: 11 /*VERIFIED directly: Hellfire 46-60 did 35-49*/, damageByLevel: { 1: [35, 44] /*VERIFIED: 43 hits through Firebat*/, 2: [66, 75] /*Sergeant: 31 hits through armor 45, 21-30 (~: few hits, the bot runs from it)*/ } },
+  "Guardian":           { id: "guardian",     unitType: "Air",    weapon: "Bio Toxins",      armorName: "Carapace",       baseHp: 100,  armor: 11 /*VERIFIED directly: Hellfire 46-60 did 35-49*/, damageByLevel: { 1: [35, 44] /*VERIFIED: 43 hits through Firebat*/, 2: [66, 75] /*VERIFIED at Sergeant: 140 hits through armor 45 (21-30), 15 through the Vulture suit (46-55)*/ } },
   "Rogue Wraith Fighter": { id: "rogue_wraith", unitType: "Air",  weapon: "Ground Blast Laser", armorName: "Cloaking",     baseHp: 100,  armor: 4 /*VERIFIED directly: Hellfire did 42-56*/, damageByLevel: { 1: [20, 39] /*VERIFIED: 70 hits through Firebat, 20-39 (was 18-39)*/, 2: [48, 67] /*VERIFIED at Sergeant: 324 hits through armor 45, 3-22*/ } }
 };
 
 // Which enemies you meet at each rank. weight = times met in the logs.
 // exp / credits = range seen per kill (experience varies a lot from kill to kill).
 window.TL_DATA.rankEnemyPools = {
-  0: [ // Recruit (~380 fights)
-    { species: "Zergling",           level: 1, weight: 120, exp: [30, 88],  credits: [15, 17] },
-    { species: "Zergling",           level: 2, weight: 98,  exp: [30, 88],  credits: [15, 21] },
-    { species: "Drone",              level: 1, weight: 66,  exp: [30, 82],  credits: [15, 15] },
-    { species: "Pair of Broodlings", level: 1, weight: 27,  exp: [34, 92],  credits: [15, 15] },
-    { species: "Zergling",           level: 3, weight: 24,  exp: [30, 82],  credits: [16, 26] },
-    { species: "Hydralisk",          level: 1, weight: 18,  exp: [32, 90],  credits: [15, 15] },
-    { species: "Rogue Marine",       level: 1, weight: 13,  exp: [40, 146], credits: [15, 15] },
-    { species: "Pair of Broodlings", level: 2, weight: 11,  exp: [58, 92],  credits: [15, 18] },
-    { species: "Overlord",           level: 1, weight: 4,   exp: [90, 90],  credits: [17, 17] }
+  0: [ // Recruit (about 1,040 fights on two accounts)
+    { species: "Zergling",             level: 1, weight: 313,  exp: [30, 88],         credits: [15, 17] },
+    { species: "Zergling",             level: 2, weight: 304,  exp: [30, 88],         credits: [15, 21] },
+    { species: "Drone",                level: 1, weight: 153,  exp: [30, 82],         credits: [15, 15] },
+    { species: "Pair of Broodlings",   level: 1, weight: 62,   exp: [32, 92],         credits: [15, 15] },
+    { species: "Hydralisk",            level: 1, weight: 56,   exp: [30, 90],         credits: [15, 15] },
+    { species: "Zergling",             level: 3, weight: 55,   exp: [30, 88],         credits: [16, 26] },
+    { species: "Pair of Broodlings",   level: 2, weight: 41,   exp: [36, 92],         credits: [15, 18] },
+    { species: "Rogue Marine",         level: 1, weight: 40,   exp: [40, 152],        credits: [15, 15] },
+    { species: "Overlord",             level: 1, weight: 14,   exp: [90, 90],         credits: [17, 18] /*2 kills*/ }
   ],
-  1: [ // Private (821 fights). Enemies the bot always ran from have no kill data (~ = estimate)
-    { species: "Zergling",           level: 2, weight: 229, exp: [88, 292],  credits: [22, 28] },
-    { species: "Zergling",           level: 1, weight: 131, exp: [88, 292],  credits: [22, 24] },
-    { species: "Hydralisk",          level: 1, weight: 115, exp: [88, 364],  credits: [22, 22] },
-    { species: "Pair of Broodlings", level: 2, weight: 84,  exp: [88, 312],  credits: [22, 25] },
-    { species: "Rogue Marine",       level: 2, weight: 82,  exp: [112, 452], credits: [22, 28] },
-    { species: "Hydralisk",          level: 2, weight: 67,  exp: [100, 368], credits: [22, 32] },
-    { species: "Drone",              level: 1, weight: 49,  exp: [92, 272],  credits: [22, 22] },
-    { species: "Overlord",           level: 1, weight: 37,  exp: [168, 520], credits: [22, 26] },
-    { species: "Pair of Broodlings", level: 3, weight: 27,  exp: [132, 280], credits: [23, 27] }
+  1: [ // Private (about 1,670 fights on two accounts)
+    { species: "Zergling",             level: 2, weight: 429,  exp: [88, 292],        credits: [22, 28] },
+    { species: "Zergling",             level: 1, weight: 257,  exp: [88, 292],        credits: [22, 24] },
+    { species: "Hydralisk",            level: 1, weight: 254,  exp: [88, 364],        credits: [22, 22] },
+    { species: "Rogue Marine",         level: 2, weight: 177,  exp: [92, 552],        credits: [22, 28] },
+    { species: "Pair of Broodlings",   level: 2, weight: 170,  exp: [88, 312],        credits: [22, 25] },
+    { species: "Hydralisk",            level: 2, weight: 139,  exp: [100, 368],       credits: [22, 32] },
+    { species: "Drone",                level: 1, weight: 93,   exp: [88, 272],        credits: [22, 22] },
+    { species: "Overlord",             level: 1, weight: 80,   exp: [104, 520],       credits: [22, 26] },
+    { species: "Pair of Broodlings",   level: 3, weight: 70,   exp: [104, 304],       credits: [22, 29] }
   ],
   2: [ // Private First Class (911 fights). Kill rewards are random over a wide range:
        // 456-2,172 exp and 76-106 credits; Mutalisks pay a little more.
@@ -320,18 +320,17 @@ window.TL_DATA.rankEnemyPools = {
     { species: "Wounded Dragoon",      level: 3, weight: 63,  exp: [3840, 9540] /*6 kills*/, credits: [342, 409] /*6 kills*/ },
     { species: "Rogue Wraith Fighter", level: 1, weight: 33,  exp: [3490, 11380], credits: [330, 348] }
   ],
-  5: [ // Sergeant (1,041 searches, 975 fights, 2026-12-14). Kills pay 495-566 credits.
-    // Everything here was fought in the Seige Tank Armor (45): Level 3 and 4 Hydralisks never get through it.
-    { species: "Overlord",             level: 3, weight: 275, exp: [5952, 15468], credits: [495, 537] },
-    { species: "Mutalisk",             level: 3, weight: 111, exp: [6192, 16992], credits: [495, 552] },
-    { species: "Hydralisk",            level: 5, weight: 92,  exp: [5964, 13656], credits: [495, 532] },
-    { species: "Wounded Dragoon",      level: 2, weight: 86,  exp: [5940, 18168], credits: [495, 542] },
-    { species: "Dragoon",              level: 2, weight: 85,  exp: [15216, 20028] /*5 kills*/, credits: [498, 546] /*5 kills*/ },
-    { species: "Guardian",             level: 2, weight: 62,  exp: [6000, 18000] /*~ no kill yet*/, credits: [495, 545] /*~ no kill yet*/ },
-    { species: "Rogue Wraith Fighter", level: 2, weight: 62,  exp: [6228, 19044], credits: [495, 542] },
-    { species: "Hydralisk",            level: 4, weight: 55,  exp: [5964, 13668], credits: [495, 522] },
-    { species: "Hydralisk",            level: 3, weight: 50,  exp: [5964, 13560], credits: [495, 518] },
-    { species: "Wounded Dragoon",      level: 3, weight: 49,  exp: [7068, 17184] /*5 kills*/, credits: [516, 566] /*5 kills*/ },
-    { species: "Mutalisk",             level: 4, weight: 48,  exp: [6492, 17232], credits: [495, 559] }
+  5: [ // Sergeant (2,267 searches, 2,122 fights, 2026-12-14). Kills pay 495-575 credits.
+    { species: "Overlord",             level: 3, weight: 595,  exp: [5952, 15468],    credits: [495, 537] },
+    { species: "Mutalisk",             level: 3, weight: 240,  exp: [6000, 17268],    credits: [495, 552] },
+    { species: "Hydralisk",            level: 5, weight: 208,  exp: [5964, 13656],    credits: [495, 532] },
+    { species: "Dragoon",              level: 2, weight: 199,  exp: [9324, 23976],    credits: [495, 549] /*24 kills: the best-paying kind*/ },
+    { species: "Wounded Dragoon",      level: 2, weight: 192,  exp: [5940, 18168],    credits: [495, 542] },
+    { species: "Rogue Wraith Fighter", level: 2, weight: 122,  exp: [6228, 19044],    credits: [495, 542] },
+    { species: "Hydralisk",            level: 4, weight: 121,  exp: [5964, 13668],    credits: [495, 522] },
+    { species: "Guardian",             level: 2, weight: 118,  exp: [6588, 17712],    credits: [499, 552] /*14 kills*/ },
+    { species: "Wounded Dragoon",      level: 3, weight: 112,  exp: [7068, 17832],    credits: [501, 575] /*14 kills*/ },
+    { species: "Hydralisk",            level: 3, weight: 110,  exp: [5964, 13644],    credits: [495, 518] },
+    { species: "Mutalisk",             level: 4, weight: 105,  exp: [6492, 17232],    credits: [495, 559] }
   ]
 };
