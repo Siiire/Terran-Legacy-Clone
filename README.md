@@ -43,7 +43,7 @@ Download the repository and open `clone/index.html` in a browser.
 
 ## Status
 
-Updated 2026-12-15. Clone version: 3.39.
+Updated 2026-12-16. Clone version: 3.44.
 
 | Rank | State of the measurements |
 |---|---|
@@ -54,8 +54,9 @@ Updated 2026-12-15. Clone version: 3.39.
 | Corporal | Measured: 2,669 searches, ten enemy kinds, every kind with kills, rewards and damage range. |
 | Sergeant | Measured: 2,350 searches, eleven enemy kinds, every kind with kills, rewards and damage range. |
 | Staff Sergeant | Measured: about 2,200 searches, eleven enemy kinds (three new: Level 3 Dragoon, Level 4 Wounded Dragoon, Level 4 Rogue Wraith Fighter), every kind with kills, rewards and damage range. Maximum HP 995, Buy Life 9 credits a point, hospital 3.5 a point, enemy HP seven times the base, 880-971 credits a kill. Last checks before the promotion. |
-| Master Sergeant | Measured: about 1,800 searches and 1,500 fights, eleven enemy kinds (four new levels: Level 4 Overlord, Level 6 Hydralisk, Level 5 Mutalisk, Level 3 Guardian), every kind with kills, rewards and damage range, the weaker kinds checked in a second armor. Maximum HP 1,955, Buy Life 10 credits a point in clicks of 279, hospital 4 a point, enemy HP eight times the base, 1,200-1,303 credits a kill, 2,654,450 experience to the next rank. Two "uncommon" permanent items first dropped here. Last checks before the promotion. |
-| Sergeant Major and above | Not reached yet. The clone uses estimates there. |
+| Master Sergeant | Measured: 2,236 searches in all (the enemy list was built from the first 1,503 fights), eleven enemy kinds (four new levels: Level 4 Overlord, Level 6 Hydralisk, Level 5 Mutalisk, Level 3 Guardian), every kind with kills, rewards and damage range, the weaker kinds checked in a second armor. Maximum HP 1,955, Buy Life 10 credits a point in clicks of 279, hospital 4 a point, enemy HP eight times the base, 1,200-1,303 credits a kill, 2,654,450 experience to the next rank. Two "uncommon" permanent items first dropped here. Bob's Guns checked (same ten weapons and prices). Closed at 2,236 searches. |
+| Sergeant Major | Reached 2026-12-16. Recorded at the promotion: maximum HP 3,875 (the clone had 4,200), Buy Life 11 credits a point in six clicks of 320, hospital 4.5 a point, 13,576,270 experience to the next rank, enemy HP nine times the base. So far the same eleven enemy kinds as at Master Sergeant, in the same damage ranges; kills pay about 2,100-2,190 credits. The enemy list is being measured. |
+| Warrant Officer and above | Not reached yet. The clone uses estimates there. |
 
 Measured from live play and built into the clone:
 
@@ -65,11 +66,16 @@ Measured from live play and built into the clone:
 - experience and credits per kill for every enemy kind up to Master Sergeant, including the ones the recording used to run from;
 - weapons up to the Vulcan Cannon and armor up to the Seige Tank Armor, including energy shields, weapons that are
   weak against ground or air targets, and power hits in both directions;
-- hospital and Buy Life prices, maximum HP per rank up to Master Sergeant (1,955), experience needed per rank;
+- hospital and Buy Life prices, maximum HP per rank up to Sergeant Major (3,875), experience needed per rank;
 - what the Wastelands hand out besides fights (Visa and Amex cards, signs, the cave to the Forbidden Armor Locker)
   and how often;
 - the base pages: the Dark Corner is a bounty service and opens at Corporal, as does the MP Arena; the Barracks
   with its Flirt, News, Top Marines, Pager and Casino pages.
+
+New in version 3.44: Sergeant Major as recorded at the live promotion: maximum HP 3,875, 13,576,270 experience to
+the next rank, Buy Life at 11 credits a point in six clicks of 320. Selling a weapon or an armor asks "Do you really
+want to sell that?" first, as the original does. Item and Lottery Ticket counts brought up to the end of Master
+Sergeant.
 
 New in version 3.43: Master Sergeant has its own measured enemy list (eleven kinds with the share each was met at,
 its health, its damage range and its own reward range) in place of the general formula; four new enemy levels; and
@@ -125,15 +131,16 @@ Carried items start to drop at Staff Sergeant, about one search in thirteen (non
 searches from Recruit to Sergeant). Seen so far: Medium Stimpak, Light Stimpak, Lottery Ticket and Turkey Dinner w/
 Potatoes; a marine carries one at a time. The clone hands out these four in the measured proportions. The Stimpaks and
 the Turkey Dinner heal 250, 500 and 750; a Lottery Ticket pays a prize into the bank. From Master Sergeant on, about
-one find in forty is a permanent item instead: a Poor Rejuvenator (100 HP for each second between two pages) or a
+one find in sixty is a permanent item instead: a Poor Rejuvenator (100 HP for each second between two pages) or a
 Small Shield Generator (5 off every enemy hit). A permanent item has no [use] link and is replaced by the next pickup.
 
 Not seen in live play yet: the hidden weapon shop, betting in the Casino, sending pages, fights in
-the MP Arena, and every rank above Master Sergeant.
+the MP Arena, and every rank above Sergeant Major.
 
-Open questions: where the Buy Life step sizes come from (203 a click at Sergeant, 240 at Staff Sergeant, 279 at
-Master Sergeant, everything in one click below Sergeant) and what they are at higher ranks, the range of the Lottery Ticket's prize (36
-recorded at two ranks, 26 to 995, never 1,000 or more), why the card's [use] link stopped answering on the recording account after three uses while
+Open questions: whether the Buy Life step sizes keep following the rule that fits the four recorded ones (203 a click
+at Sergeant, 240 at Staff Sergeant, 279 at Master Sergeant, 320 at Sergeant Major: (rank number + 2) x (rank number + 24);
+everything in one click below Sergeant), the range of the Lottery Ticket's prize (45
+recorded at three ranks, 26 to 995, never 1,000 or more), why the card's [use] link stopped answering on the recording account after three uses while
 "Use Current Item" on the find page still works, what [use] and [drop] do during a fight, and how often enemy power hits come. Settled by a second test: the Dark Corner keeps half of the bounty as its fee.
 
 This is a fan preservation project and is not affiliated with NetNexus or

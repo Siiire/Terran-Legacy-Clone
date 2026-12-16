@@ -1187,8 +1187,8 @@
     } else if (item.effect === "lottery") {
       // VERIFIED (five tickets at Staff Sergeant): "You use the Lottery Ticket..." / "You feel 95 credits richer!",
       // and the prize is added to the BANK, not to the credits on hand. Prizes seen: 14 at Staff Sergeant (42 to
-      // 995) and 22 at Master Sergeant (26 to 937), spread evenly, never 1,000 or more and no higher at the higher
-      // rank. The range used here (1 to 999, every amount equally likely) fits those 36; its exact ends are a guess.
+      // 995) and 30 at Master Sergeant (26 to 986), spread evenly, never 1,000 or more and no higher at the higher
+      // rank. The range used here (1 to 999, every amount equally likely) fits those 44; its exact ends are a guess.
       const prize = 1 + Math.floor(Math.random() * 999);
       state.bank = (state.bank || 0) + prize;
       log(`You use the ${item.name}...`, "white");
@@ -1260,6 +1260,10 @@
 
   // === SHOPS ===
   function sellEquipped(kind) {
+    // VERIFIED: the original's Sell link asks "Do you really want to sell that?" in a browser dialog before anything
+    // is sent, in the weapon shop and in the armor shops; Cancel leaves everything as it was. The dialog belongs to
+    // the link itself, so it is shown here too when there is nothing to sell (not recorded for that case).
+    if (!window.confirm("Do you really want to sell that?")) return;
     if (recordTurn()) return;
     if (kind === "weapon") {
       if (state.weaponId === "fists") {
@@ -1365,12 +1369,16 @@
       render();
       return;
     }
-    const perHp = (CFG.buyLifeCostBase || 3) + state.rankIndex; // VERIFIED at every rank up to Staff Sergeant (9 a point)
+    const perHp = (CFG.buyLifeCostBase || 3) + state.rankIndex; // VERIFIED at every rank up to Sergeant Major (11 a point)
     // One click buys at most a fixed number of points, set by the rank (ranks.js, buyLifePerClick). VERIFIED on two
     // accounts with different health and money at the time: Sergeant 203 then 37 (of 240), Staff Sergeant 240 then
     // 240 (of 480); on one account: Master Sergeant 279, 279, 279, 123 (of 960). Up to Corporal the whole amount
-    // came in one click (Specialist 60, Corporal 120), so those ranks carry no limit here. Where 203, 240 and 279
-    // come from is not known; ranks above Master Sergeant have no recorded limit yet and buy everything at once.
+    // came in one click (Specialist 60, Corporal 120), so those ranks carry no limit here. Sergeant Major: six
+    // clicks of 320 (VERIFIED 2026-12-16). The four recorded limits fit (n + 2) x (n + 24) for rank index n
+    // (203, 240, 279, 320 for n = 5 to 8); 320 was predicted that way before it was seen. Below Sergeant the
+    // formula's limit is larger than everything there is to buy, which matches the single click recorded there.
+    // The formula is NOT used here: ranks above Sergeant Major have no recorded limit and keep buying everything
+    // in one click until a promotion there confirms the step (owner's decision, 2026-12-16).
     const perClick = rank.buyLifePerClick || remainingHp;
     const buyHp = Math.min(remainingHp, perClick);
     const cost = buyHp * perHp;

@@ -1,4 +1,4 @@
-TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.43, ZERO NODE)
+TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.44, ZERO NODE)
 ==========================================================================
 
 HOW TO RUN
@@ -7,6 +7,23 @@ Extract this ZIP and double-click `index.html` in any browser.
 No Node, Python, or web server required!
 Default account: User ID `marine` (blank password), or click "Create a new character".
 Any v1 or v2 localStorage saves are migrated automatically.
+
+WHAT'S NEW IN v3.44 (Sergeant Major as recorded)
+------------------------------------------------
+- Sergeant Major from the live promotion: maximum health 3,875 (the clone had 4,200), 13,576,270 experience to the
+  next rank (the clone had 15,000,000), Buy Life at 11 credits a point in six clicks of 320.
+- The Buy Life steps recorded so far (203, 240, 279, 320 a click from Sergeant to Sergeant Major) fit one rule,
+  (rank number + 2) x (rank number + 24); the 320 was predicted with it before the promotion. The rule is noted in
+  the code but not used: ranks above Sergeant Major, which have not been played yet, are unchanged until a
+  promotion there confirms it.
+- Counts brought up to the end of Master Sergeant: 173 item finds there (3 of them the two uncommon kinds, whose
+  drop weights are a little lower now), 30 Lottery prizes from 26 to 986.
+- Selling a weapon or an armor asks "Do you really want to sell that?" first, in a browser dialog, as the original
+  does. Cancel keeps the item.
+- Sergeant Major has a first measured enemy list (485 fights in 569 searches): the same eleven kinds as at Master
+  Sergeant in other shares, with the same damage ranges and nine times the base health; kills pay 2,100-2,189
+  credits and about 38,000-91,000 experience. Two rows are estimates so far: the Level 3 Dragoon (no kill recorded
+  at this rank yet) and the Level 3 Guardian (one kill). The list will be redone when more play is recorded.
 
 WHAT'S NEW IN v3.43 (Master Sergeant enemies as measured)
 ---------------------------------------------------------
@@ -18,9 +35,9 @@ WHAT'S NEW IN v3.43 (Master Sergeant enemies as measured)
   hits. Enemy health at this rank is the species base x 8 (a Level 3 Dragoon has 1,400).
 - Two permanent items were found at Master Sergeant and are handed out from that rank on, each announced as
   "uncommon": the Poor Rejuvenator and the Small Shield Generator ("Lowers damage done to you by 5", confirmed: every
-  enemy hit came in 5 lower while it was carried). They are rare: 3 of 130 finds. Below Master Sergeant only the
+  enemy hit came in 5 lower while it was carried). They are rare: 3 of 173 finds by the end of that rank. Below Master Sergeant only the
   four common items drop, as recorded (none of the two in about 340 finds at Staff Sergeant).
-- Lottery Tickets at Master Sergeant paid 26 to 937 credits in 22 tickets, the same range as at Staff Sergeant.
+- Lottery Tickets at Master Sergeant paid 26 to 986 credits in 30 tickets, the same range as at Staff Sergeant.
 
 WHAT'S NEW IN v3.42 (bank transfers, as recorded)
 ------------------------------------------------

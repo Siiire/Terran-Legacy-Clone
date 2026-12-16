@@ -326,6 +326,26 @@ itself after 300 searches. If the brake trips twice, move to step 1 at once.
 Afterwards (Phase 3): 150 searches in the Seige Tank Armor without an ordinary death, the checklist written out,
 the clone with this rank's numbers published, then the promotion.
 
+### Phase 6: Sergeant Major (promoted 2026-12-16 03:09 local, 08:09:02Z)
+
+Facts from the promotion: card says "Sergeant Major"; experience needed 13,576,270; Buy Life 11 a point, 320 points
+a click (six clicks of 3,520 credits), cap 3,875 (1,955 + 1,920); hospital 4.5 a point (full heal 11,673 at
+1,281/3,875). Enemy health is nine times the species base (Mutalisk 675, Overlord 450, Hydralisk 225). First kills
+paid 2,103-2,163 credits and 37,890-81,864 experience. First enemies: Level 5 Mutalisk (42 through the Seige Tank
+Armor), Level 6 Hydralisk, Level 4 Overlord (14-19), Level 4 Mutalisk (21-26): kinds known from Master Sergeant.
+
+Settings at the start: Vulcan + Seige Tank Armor, normal speed (`tl-bot-speed` = "normal"), `autoPromote` false,
+`promoteFromRank` "", no plan (tl-bot-plan and tl-bot-plan-state removed), `alwaysRunFrom` [], `findUseMax` 40,
+`findUseKinds` ["Lottery Ticket"], `dropTest` true, bank: `bankKeep` 20000, `withdrawBelow` 6000, `bankAbove`
+30000, `bankTripAbove` 40000 (a full heal can cost about 17,000 at this cap).
+
+Order of work, as at every rank (Phase 4): 1,000 searches for the enemy list, cards, rewards and which kinds get
+through armor 45; after the first 100 searches without an ordinary death the speed may go to "fast"; then the kills
+of kinds the bot runs from and the armor sampling for damage ranges; every item kind looked at, used and dropped at
+this rank; then the Phase 3 checklist. The bot's brake (3 ordinary deaths in 50 searches) applies: if it trips
+twice, leave the bot stopped. Counting: this rank's report count needs no correction (bot 3.18 from the first
+search). No promotion from this rank without the owner's word.
+
 ## Known facts for decisions
 
 - Armor values: Standard 3, Advanced 6, Firebat 12, L1 Energy Shield 5 + halves, Vulture 20, Goliath 35, Seige Tank 45.
@@ -980,3 +1000,47 @@ the clone with this rank's numbers published, then the promotion.
   986).
 - 2026-12-16 03:07 (08:07Z): Master Sergeant, report count 2,236 searches (+100), 67 kills, no deaths: 31 at this
   rank, all power hits. Bank 3,778,155. Report lastId 152,656. Lottery prize 588: 30 at this rank (26 to 986).
+- 2026-12-16 03:09 (08:09:02Z): **PROMOTED to Sergeant Major** (id 152,703) from Master Sergeant at 2,236 searches
+  and 31 deaths (all power hits). Experience needed 13,576,270. Buy Life 11 a point, 320 a click, six clicks: cap
+  3,875 (ids 152,705-152,715). Hospital 4.5 a point. Promotion settings removed at 08:09:50Z (autoPromote false,
+  promoteFromRank ""), plan removed, run list empty, normal speed, bankKeep 20000. First fights: Level 5 Mutalisk
+  42, Level 4 Mutalisk 21-26, Level 4 Overlord 14-19, Level 6 Hydralisk 4 through the Seige Tank Armor; enemy health
+  x9; kills 2,103-2,163 credits. Bank 3,763,170. See "Phase 6".
+- 2026-12-16 03:45 (08:45Z): Sergeant Major, report count 82 searches, 61 kills since 08:07Z, no deaths at this
+  rank. Bank 3,807,400. Report lastId 153,763. Eleven kinds met, the same as at Master Sergeant (Level 4 Overlord
+  16, Level 3 Wounded Dragoon 12, Level 3 Dragoon 6, ...), same hit ranges through armor 45, health x9; kills
+  2,100-2,189 credits, about 38,000-88,000 experience. Lottery prize 409 (first at this rank). Speed still normal.
+- 2026-12-16 04:17 (09:17Z): Sergeant Major, report count 141 searches (+59), 39 kills, 1 death (power hit, Level 3
+  Wounded Dragoon; the first at this rank). Bank 3,853,690. Report lastId 154,514. Still the same eleven kinds, same
+  hit ranges; kills 2,100-2,189 credits. The bot leaves Level 3 Dragoon and Level 3 Guardian fights it would lose:
+  Dragoon 0 kills of 11, Guardian 1 of 6. **Speed set to "fast" at 09:17:50Z** (141 searches, no ordinary death).
+- 2026-12-16 04:49 (09:49Z): Sergeant Major, report count 271 searches (+130), 87 kills, 1 death (power hit, Level
+  4 Wounded Dragoon): 2 at this rank, both power hits. Bank 3,980,398. Report lastId 155,856. Same eleven kinds, same
+  hit ranges; kills 2,100-2,189 credits, 37,890-88,920 experience. Level 3 Dragoon 0 kills of 21, Level 3 Guardian
+  1 of 21 (the bot leaves fights it would lose).
+- 2026-12-16 05:10 (10:10Z): the recorder was emptied and the browser restarted at about 10:08Z; the bot is running
+  again (bot 3.18, same settings, fast speed, no plan). Recorder ids go on from 156,246 (first page 10:08:51Z).
+  **TALLY NOTE for Sergeant Major:** ids 155,857-156,245 (09:49:35Z-10:08:06Z) are in the saved log
+  terran-legacy-log-202612161008.jsonl but not in the report's rank count: add 36 searches, 23 kills (2,100-2,181
+  credits), 3 finds (Turkey Dinner, Medium Stimpak, Light Stimpak) and 1 death (09:56:54Z, power hit, Level 5
+  Mutalisk for 4,042 = 43 x 94). After the restart: death at 10:09:33Z, power hit, Level 3 Wounded Dragoon for 4,794
+  (47 x 102). Deaths at this rank: 4, all power hits (report count will say one fewer).
+- 2026-12-16 05:21 (10:21Z): Sergeant Major, report count 362 searches (true 398 with the 36 of the saved log), 48
+  kills since the restart, 1 death since (power hit, Level 3 Wounded Dragoon 4,794): report says 3 deaths, true 4,
+  all power hits. Bank 4,054,495. Report lastId 157,253. Same eleven kinds, same hit ranges; kills 2,100-2,189
+  credits. Since the restart the bot also runs from the Level 3 Wounded Dragoon (7 fights left, none before): its
+  per-enemy statistics started from zero at the restart and its first fight with that kind ended in the 4,794 power
+  hit; probable cause, not confirmed: that hit was taken as the kind's biggest ordinary hit (the filter for an
+  unlabelled power hit only works after eight hits). Level 3 Dragoon 0 kills of 32, Level 3 Guardian 1 of 28.
+  Items at this rank: 24 finds (Light Stimpak 9, Turkey Dinner 7, Medium Stimpak 7, Lottery Ticket 1), no uncommon
+  kind.
+- 2026-12-16 05:54 (10:54Z): **BOT STUCK since 10:37:06Z** (id 159,265): it clicked the card's "[use]" (Light
+  Stimpak, health 1,895/3,875) and got the Anti-Bot page; no page and no status change since; a start command at
+  10:55Z was not taken (removed again). Before that, 10:21-10:37Z: 207 searches, 124 kills, no death. Sergeant Major
+  report count 569 searches (true 605), deaths report 3 (true 4, all power hits). Bank 4,214,748. Report lastId
+  159,266. Same eleven kinds; kills 2,100-2,189 credits. Lottery prizes 250, 315: three at this rank (250, 315,
+  409). Finds at this rank 39, no uncommon kind.
+- 2026-12-16 06:28 (11:29Z): still stuck on the Anti-Bot page since 10:37:06Z (last game page id 159,265); no
+  start command sent. Counts unchanged: 605 searches at Sergeant Major, 4 deaths, bank 4,214,748.
+- 2026-12-16 07:02 (12:02Z): still stuck on the Anti-Bot page since 10:37:06Z; no start command sent. Counts
+  unchanged: 605 searches at Sergeant Major, 4 deaths, bank 4,214,748.

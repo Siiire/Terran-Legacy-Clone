@@ -7,9 +7,10 @@
 // "Use Current Item": heals 750, capped at maximum health; "You use the Turkey Dinner w/ Potatoes..." / "Yummmm! Much better!"). Also recorded:
 // Light and Medium Stimpak used (same two lines; the Light one healed exactly 250), and five Lottery Tickets
 // ("You feel N credits richer!", N = 42, 95, 425, 604, 995, paid into the bank). Everything else is from the forum.
-// MASTER SERGEANT (2026-12-16, 130 finds in 1,672 searches = 7.8%): the same four common kinds (127 finds) and, new
-// at this rank, two "uncommon" permanent kinds: Poor Rejuvenator (1 find) and Small Shield Generator (2 finds).
-// They carry `seen: true` and `minRankIndex: 7`. Lottery prizes there, 20 tickets: 26 to 937, none of 1,000 or more.
+// MASTER SERGEANT (closed 2026-12-16: 173 finds in 2,236 searches = 7.7%): the same four common kinds (170 finds:
+// Turkey Dinner 53, Lottery Ticket 46, Medium Stimpak 36, Light Stimpak 35) and, new at this rank, two "uncommon"
+// permanent kinds: Poor Rejuvenator (1 find) and Small Shield Generator (2 finds). They carry `seen: true` and
+// `minRankIndex: 7`. Lottery prizes there, 30 tickets: 26 to 986, none of 1,000 or more.
 window.TL_DATA = window.TL_DATA || {};
 
 window.TL_DATA.items = [
@@ -78,7 +79,7 @@ window.TL_DATA.items = [
     usable: false,
     effect: "regen",
     value: 100,
-    weight: 2, // ~ one find among 130 at Master Sergeant; none in about 340 finds at Staff Sergeant
+    weight: 1.5, // ~ one find among 173 at Master Sergeant (the two uncommon kinds together: 3 of 173); none in about 340 finds at Staff Sergeant
     seen: true,
     rarity: "uncommon", // VERIFIED wording: "You have found a uncommon Poor Rejuvenator."
     minRankIndex: 7,    // MEASURED: first dropped at Master Sergeant
@@ -141,7 +142,7 @@ window.TL_DATA.items = [
     usable: false,
     effect: "defense",
     value: 5,
-    weight: 4, // ~ two finds among 130 at Master Sergeant; none in about 340 finds at Staff Sergeant
+    weight: 3, // ~ two finds among 173 at Master Sergeant; none in about 340 finds at Staff Sergeant
     seen: true,
     rarity: "uncommon", // VERIFIED wording: "You have found a uncommon Small Shield Generator."
     minRankIndex: 7,    // MEASURED: first dropped at Master Sergeant

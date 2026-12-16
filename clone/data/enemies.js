@@ -361,5 +361,21 @@ window.TL_DATA.rankEnemyPools = {
     { species: "Rogue Wraith Fighter", level: 4, weight: 74,   exp: [19312, 50512],   credits: [1200, 1291] },
     { species: "Mutalisk",             level: 5, weight: 69,   exp: [19440, 47856],   credits: [1201, 1283] },
     { species: "Mutalisk",             level: 4, weight: 65,   exp: [19488, 47952],   credits: [1203, 1261] }
+  ],
+  8: [ // Sergeant Major (first 569 searches, 485 fights, 2026-12-16; still being measured). Kills pay 2,100-2,189
+       // credits. The same eleven kinds as at Master Sergeant, in other shares, with the same damage ranges (all
+       // seen again through armor 45). Enemy HP is the species base x 9 here (Level 3 Dragoon 1,575, Guardian and
+       // Rogue Wraith Fighter 900, Wounded Dragoon 787, Mutalisk 675, Overlord 450, Hydralisk 225).
+    { species: "Overlord",             level: 4, weight: 131,  exp: [37836, 83520],   credits: [2100, 2149] },
+    { species: "Wounded Dragoon",      level: 3, weight: 50,   exp: [38106, 88290],   credits: [2100, 2174] /*23 kills*/ },
+    { species: "Dragoon",              level: 3, weight: 49,   exp: [40000, 88000] /*~ ESTIMATE: no kill recorded at this rank yet; the range of the other shielded kinds*/, credits: [2100, 2186] /*~ ESTIMATE, same reason*/ },
+    { species: "Guardian",             level: 3, weight: 47,   exp: [40000, 90000] /*~ ESTIMATE: one kill recorded (49,914)*/, credits: [2100, 2189] /*~ ESTIMATE: one kill (2,179)*/ },
+    { species: "Hydralisk",            level: 6, weight: 44,   exp: [37836, 79578],   credits: [2103, 2143] },
+    { species: "Hydralisk",            level: 4, weight: 38,   exp: [37944, 79632],   credits: [2100, 2124] },
+    { species: "Hydralisk",            level: 5, weight: 32,   exp: [38070, 79632],   credits: [2101, 2136] },
+    { species: "Mutalisk",             level: 4, weight: 27,   exp: [42480, 87210],   credits: [2104, 2163] },
+    { species: "Mutalisk",             level: 5, weight: 24,   exp: [38646, 86238],   credits: [2102, 2183] },
+    { species: "Rogue Wraith Fighter", level: 4, weight: 24,   exp: [41022, 90864],   credits: [2100, 2189] },
+    { species: "Wounded Dragoon",      level: 4, weight: 19,   exp: [40536, 88920],   credits: [2107, 2186] /*11 kills*/ }
   ]
 };
