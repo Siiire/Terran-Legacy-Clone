@@ -54,15 +54,15 @@ Updated 2026-12-15. Clone version: 3.39.
 | Corporal | Measured: 2,669 searches, ten enemy kinds, every kind with kills, rewards and damage range. |
 | Sergeant | Measured: 2,350 searches, eleven enemy kinds, every kind with kills, rewards and damage range. |
 | Staff Sergeant | Measured: about 2,200 searches, eleven enemy kinds (three new: Level 3 Dragoon, Level 4 Wounded Dragoon, Level 4 Rogue Wraith Fighter), every kind with kills, rewards and damage range. Maximum HP 995, Buy Life 9 credits a point, hospital 3.5 a point, enemy HP seven times the base, 880-971 credits a kill. Last checks before the promotion. |
-| Master Sergeant | Reached 2026-12-15. Recorded at the promotion: maximum HP 1,955, Buy Life 10 credits a point in clicks of 279, hospital 4 a point, 2,654,450 experience to the next rank. Enemies and rewards are being measured; the clone still uses estimates for them. |
+| Master Sergeant | Measured: about 1,800 searches and 1,500 fights, eleven enemy kinds (four new levels: Level 4 Overlord, Level 6 Hydralisk, Level 5 Mutalisk, Level 3 Guardian), every kind with kills, rewards and damage range, the weaker kinds checked in a second armor. Maximum HP 1,955, Buy Life 10 credits a point in clicks of 279, hospital 4 a point, enemy HP eight times the base, 1,200-1,303 credits a kill, 2,654,450 experience to the next rank. Two "uncommon" permanent items first dropped here. Last checks before the promotion. |
 | Sergeant Major and above | Not reached yet. The clone uses estimates there. |
 
 Measured from live play and built into the clone:
 
 - which enemies appear at each rank and how often, their HP, armor and shields, and the damage range of every
-  enemy level met (the newest, from Staff Sergeant: Level 3 Dragoon 94-113, Level 4 Wounded Dragoon 92-111,
-  Level 4 Rogue Wraith Fighter 92-111);
-- experience and credits per kill for every enemy kind up to Staff Sergeant, including the ones the recording used to run from;
+  enemy level met (the newest, from Master Sergeant: Level 4 Overlord 50-69, Level 6 Hydralisk 44-57, Level 5
+  Mutalisk 84-93, Level 3 Guardian 104-113);
+- experience and credits per kill for every enemy kind up to Master Sergeant, including the ones the recording used to run from;
 - weapons up to the Vulcan Cannon and armor up to the Seige Tank Armor, including energy shields, weapons that are
   weak against ground or air targets, and power hits in both directions;
 - hospital and Buy Life prices, maximum HP per rank up to Master Sergeant (1,955), experience needed per rank;
@@ -70,6 +70,11 @@ Measured from live play and built into the clone:
   and how often;
 - the base pages: the Dark Corner is a bounty service and opens at Corporal, as does the MP Arena; the Barracks
   with its Flirt, News, Top Marines, Pager and Casino pages.
+
+New in version 3.43: Master Sergeant has its own measured enemy list (eleven kinds with the share each was met at,
+its health, its damage range and its own reward range) in place of the general formula; four new enemy levels; and
+the two permanent items found at that rank, the Poor Rejuvenator and the Small Shield Generator, are handed out from
+Master Sergeant on as rare "uncommon" finds (the Small Shield Generator's 5 points off every enemy hit is confirmed).
 
 New in version 3.42: the bank's Transfer button works between the accounts saved in the browser, with the original's
 lines recorded from live transfers: the 15% fee charged on top of the amount, the minimum of 10 credits, the
@@ -119,14 +124,16 @@ account's no-armor pass through Private First Class, which confirmed the ranges 
 Carried items start to drop at Staff Sergeant, about one search in thirteen (none dropped in more than 6,000
 searches from Recruit to Sergeant). Seen so far: Medium Stimpak, Light Stimpak, Lottery Ticket and Turkey Dinner w/
 Potatoes; a marine carries one at a time. The clone hands out these four in the measured proportions. The Stimpaks and
-the Turkey Dinner heal 250, 500 and 750; a Lottery Ticket pays a prize into the bank.
+the Turkey Dinner heal 250, 500 and 750; a Lottery Ticket pays a prize into the bank. From Master Sergeant on, about
+one find in forty is a permanent item instead: a Poor Rejuvenator (100 HP for each second between two pages) or a
+Small Shield Generator (5 off every enemy hit). A permanent item has no [use] link and is replaced by the next pickup.
 
 Not seen in live play yet: the hidden weapon shop, betting in the Casino, sending pages, fights in
 the MP Arena, and every rank above Master Sergeant.
 
 Open questions: where the Buy Life step sizes come from (203 a click at Sergeant, 240 at Staff Sergeant, 279 at
-Master Sergeant, everything in one click below Sergeant) and what they are at higher ranks, the range of the Lottery Ticket's prize (thirteen
-recorded, 29 to 995), why the card's [use] link stopped answering on the recording account after three uses while
+Master Sergeant, everything in one click below Sergeant) and what they are at higher ranks, the range of the Lottery Ticket's prize (36
+recorded at two ranks, 26 to 995, never 1,000 or more), why the card's [use] link stopped answering on the recording account after three uses while
 "Use Current Item" on the find page still works, what [use] and [drop] do during a fight, and how often enemy power hits come. Settled by a second test: the Dark Corner keeps half of the bounty as its fee.
 
 This is a fan preservation project and is not affiliated with NetNexus or

@@ -30,8 +30,9 @@ window.TL_DATA.ranks = [
   { name: "Staff Sergeant",      maxHpCap: 995,      buyLifePerClick: 240, expNext: 836690,       enemyTier: 6,  creditBase: 925,   creditSpread: 92, verified: true  },
   // VERIFIED live 2026-12-15: "You are now a Master Sergeant". Experience line 2,654,450. Buy Life 10 a point in
   // clicks of 279 (279, 279, 279, then the last 123): cap 1,955, not the 2,000 assumed before. The hospital quoted
-  // 4,648 for 1,162 points (4 a point). Rewards and enemies at this rank are not measured yet.
-  { name: "Master Sergeant",     maxHpCap: 1955,     buyLifePerClick: 279, expNext: 2654450, enemyTier: 7,  creditBase: 1050,  creditSpread: 400, verified: true  },
+  // 4,648 for 1,162 points (4 a point). Kills paid 1,200-1,303 credits (the enemy list in enemies.js has each kind's
+  // own range). Enemy health is the species base x 8 here.
+  { name: "Master Sergeant",     maxHpCap: 1955,     buyLifePerClick: 279, expNext: 2654450, enemyTier: 7,  creditBase: 1251,  creditSpread: 104, verified: true  },
   { name: "Sergeant Major",      maxHpCap: 4200,     expNext: 15000000,     enemyTier: 8,  creditBase: 1550,  creditSpread: 550, verified: false },
   // VERIFIED: Warrant Officer = 7620 HP, expNext 47304728
   { name: "Warrant Officer",     maxHpCap: 7620,     expNext: 47304728,     enemyTier: 9,  creditBase: 2200,  creditSpread: 700, verified: true  },

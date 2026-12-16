@@ -295,6 +295,37 @@ At each check-in: kills, rewards and my shot range for the two kinds; deaths spl
 After Phase 5a: the Vulture Combat Suit stretch for the three Hydralisk kinds (Level 4: every attack misses in the
 Seige Tank Armor; Level 5 and Level 6: part of the range is hidden), then back to the Seige Tank Armor.
 
+### Phase 5b: Master Sergeant, the Level 6 Hydralisk's low rolls (plan `mastersergeant-sampling-1`, started 2026-12-15 23:54 local, 04:54Z)
+
+Why: armor 45 hides part of the Level 6 Hydralisk's range (204 attacks: 26 misses, hits 1-12, so rolls 46-57 are
+seen and anything at 45 or below is not). Hydralisks have gone by level, not rank, with a spread of 14: Level 3
+24-37, Level 4 28-41, Level 5 38-51 (measured at Corporal and Sergeant). Here Level 4 misses every time (103 of 103)
+and Level 5 hits 1-6 with two misses in three, exactly as those ranges predict, so only Level 6 is unmeasured.
+Expected 44-57: two rolls in fourteen miss in armor 45 (seen: 26 in 204).
+
+How: Goliath Mech Armor (armor 35, shop code GOLIATH, 5,200) is low enough: the Level 6 Hydralisk should hit for
+9-22 with no miss. That is a smaller step down than the Vulture suit used at earlier ranks (other kinds hit 10
+harder instead of 25). During the stretch the bot fights only the three Hydralisk kinds and runs from the other
+eight on sight.
+
+```js
+localStorage.setItem("tl-bot-plan", JSON.stringify({ id: "mastersergeant-sampling-1", steps: [
+  { name: "Master Sergeant sampling (Vulcan + Goliath)", weapon: "VULCAN", armor: "GOLIATH", searches: 300,
+    settings: { lockerArmor: "", alwaysRunFrom: ["Level 4 Overlord", "Level 3 Guardian", "Level 3 Dragoon",
+      "Level 4 Mutalisk", "Level 5 Mutalisk", "Level 3 Wounded Dragoon", "Level 4 Wounded Dragoon",
+      "Level 4 Rogue Wraith Fighter"] } },
+  { name: "Goliath, then Seige Tank Armor at the cave", weapon: "VULCAN", armor: "GOLIATH",
+    settings: { lockerArmor: "TANKA", alwaysRunFrom: ["Level 3 Guardian", "Level 3 Dragoon"] } } ] }));
+```
+
+The bot walks to the armor shop itself, sells the Seige Tank Armor (half price back) and buys the Goliath.
+Quota: 35 Level 6 Hydralisk hits taken in the Goliath (`F[Goliath ...]` in rank.enemies), no miss expected. When
+met: plan state to index 1 (`tl-bot-plan-state` = {id:"mastersergeant-sampling-1", index:1, gearSince:null,
+searchesAtStart:null, tries:0}); the bot then buys the Seige Tank Armor at the next cave. The step also ends by
+itself after 300 searches. If the brake trips twice, move to step 1 at once.
+Afterwards (Phase 3): 150 searches in the Seige Tank Armor without an ordinary death, the checklist written out,
+the clone with this rank's numbers published, then the promotion.
+
 ## Known facts for decisions
 
 - Armor values: Standard 3, Advanced 6, Firebat 12, L1 Energy Shield 5 + halves, Vulture 20, Goliath 35, Seige Tank 45.
@@ -901,3 +932,51 @@ Seige Tank Armor; Level 5 and Level 6: part of the range is hidden), then back t
   kills on record, its power hits (3 in 167 hits) all deadly -> alwaysRunFrom ["Level 3 Guardian"] in tl-bot-settings
   and in the plan step since 04:19Z. Level 3 Dragoon: first kill (1 of 1): 1,221 credits, 21k experience, hits 49-68,
   my shots 14-18; fought until 05:46Z or 8 kills.
+- 23:52 (04:52Z): Master Sergeant, report count 1,347 searches (+72), 55 kills, 3 deaths, all power hits (Level 4
+  Wounded Dragoon twice, Level 3 Dragoon): 25 at this rank. Bank 3,519,097. Report lastId 144,015. Phase 5a DONE:
+  Level 3 Dragoon 7 kills in 7 fights (one death to its power hit), rewards 1,202-1,279 credits, 21k-46k experience,
+  hits 49-68 (142 hits), my shots 14-18; Level 3 Guardian 24 kills. fightForData and healBelowPct removed 04:52Z;
+  alwaysRunFrom ["Level 3 Guardian", "Level 3 Dragoon"] in tl-bot-settings and the plan step. Lottery prize 87:
+  thirteen at this rank. Turkey Dinner used at 1,955/1,955: spent, no gain (second time seen). Phase 5b plan set
+  04:54Z (the bot sold the Seige Tank Armor and bought the Goliath at once).
+- 2026-12-16 00:28 (05:28Z): Master Sergeant, report count 1,672 searches (+325), 72 kills, no deaths: 25 at this
+  rank. Bank 3,568,514. Report lastId 146,172. PHASE 5b QUOTA MET: Level 6 Hydralisk in the Goliath Mech Armor 38
+  attacks, no miss, hits 9-22 (34) plus 4, 6, 7, 8 while a second Small Shield Generator was carried
+  (05:04:26-05:06:41Z): rolls 44-57 VERIFIED. Level 5 Hydralisk 3-16 (38-51 confirmed), Level 4 1-6 with misses
+  (28-41 fits). Step 0 ended by itself after 300 searches; plan step 1 is active (Goliath until the next cave, then
+  the Seige Tank Armor). Lottery prizes 154, 26, 917, 59, 210, 502, 716: twenty at this rank. All eleven enemy
+  cards read (health 200-1,400).
+- 2026-12-16 01:01 (06:01Z): Master Sergeant, report count 1,774 searches (+102), 68 kills, 2 deaths, both power
+  hits (Level 4 Overlord 1,960 = 28 x 70 in the Goliath; Level 4 Wounded Dragoon 6,384 = 57 x 112): 27 at this rank,
+  none ordinary. Bank 3,586,268. Report lastId 147,496. SEIGE TANK ARMOR BACK ON at 05:45:01Z (id 146,837) at
+  about search 1,722: the 150 quiet searches of Phase 3 point 5 end at about 1,872. Goliath sampling final: Level 6
+  Hydralisk 46 attacks, no miss, 9-22; every kind 10 harder than in armor 45. Lottery prizes 330, 194: 22 at this
+  rank.
+- 2026-12-16 01:34 (06:34Z): Master Sergeant, report count 1,900 searches (+126), 90 kills, 1 death (power hit,
+  Level 3 Wounded Dragoon): 28 at this rank, none ordinary. Bank 3,656,962. Report lastId 148,993. Quiet stretch in
+  the Seige Tank Armor: 178 searches since 05:45Z with no ordinary death (point 5 met). Lottery prizes 560, 904: 24
+  at this rank.
+  **Hellfire step (checklist point 4: Bob's Guns at this rank), set at 06:35:42Z:** tl-bot-plan =
+  { id: "mastersergeant-wrapup-1", steps: [ { name: "Hellfire check at Master Sergeant", weapon: "MISSILE",
+  searches: 40, settings: { lockerArmor: "TANKA", alwaysRunFrom: ["Level 3 Guardian", "Level 3 Dragoon", "Level 3
+  Wounded Dragoon", "Level 4 Wounded Dragoon", "Level 4 Rogue Wraith Fighter"] } }, { name: "Vulcan + Seige Tank
+  Armor", weapon: "VULCAN", settings: { lockerArmor: "TANKA", alwaysRunFrom: ["Level 3 Guardian", "Level 3
+  Dragoon"] } } ] }. Hellfire bought at 06:36:12Z; armor untouched. Expected Hellfire hits (46-60 minus the kind's
+  armor, halved on ground): Overlord 40-54, Mutalisk 39-53, Hydralisk about 21-28.
+- 2026-12-16 02:08 (07:08Z): Master Sergeant, report count 2,016 searches (+116), 65 kills, 2 deaths (power hits:
+  Level 5 Mutalisk, Level 3 Wounded Dragoon): 30 at this rank, none ordinary. Bank 3,690,067. Report lastId 150,156.
+  Hellfire step done (06:36:12Z-06:43:32Z, 40 searches): Bob's Guns opened at this rank (ids 149,044-149,048 and
+  149,423-149,427): same ten weapons and prices; sold Vulcan 4,500, Hellfire 5,999, sold Hellfire 2,999, Vulcan
+  9,000. Hellfire hits: Level 4 Overlord 40-54 (67 shots), Level 4 Mutalisk 39-53 (79), Level 5/6 Hydralisk 22-28:
+  all as 46-60 minus the known armor (halved on ground). Plan mastersergeant-wrapup-1 is at step 1 (Vulcan + Seige
+  Tank Armor, run list Guardian + Dragoon). Lottery prizes 847, 768: 26 at this rank (26 to 937): the quota of 25
+  is met and `keepPermanentItems` was deleted from tl-bot-settings at 07:10Z (permanent items are kept again).
+  CHECKLIST at 2,016 searches: 1 yes; 2 yes (Level 3 Dragoon 7 kills, accepted); 3 yes; 4 yes (hospital 4 a point,
+  stasis 5 minutes, armor shop 04:54Z, Bob's Guns 06:36Z, bank, Training); 5 yes (no ordinary death at this rank);
+  7 yes.
+- 2026-12-16 02:41 (07:41Z): Master Sergeant, report count 2,136 searches (+120), 80 kills, 1 death (power hit,
+  Level 3 Wounded Dragoon): 31 at this rank, none ordinary. Bank 3,742,287. Report lastId 151,469. VISA amounts
+  seen at this rank: 458, 620, 683, 798 (expected 240-800). Lottery prizes 331, 986, 611: 29 at this rank (26 to
+  986).
+- 2026-12-16 03:07 (08:07Z): Master Sergeant, report count 2,236 searches (+100), 67 kills, no deaths: 31 at this
+  rank, all power hits. Bank 3,778,155. Report lastId 152,656. Lottery prize 588: 30 at this rank (26 to 986).

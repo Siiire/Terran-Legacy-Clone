@@ -1,4 +1,4 @@
-TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.42, ZERO NODE)
+TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.43, ZERO NODE)
 ==========================================================================
 
 HOW TO RUN
@@ -7,6 +7,20 @@ Extract this ZIP and double-click `index.html` in any browser.
 No Node, Python, or web server required!
 Default account: User ID `marine` (blank password), or click "Create a new character".
 Any v1 or v2 localStorage saves are migrated automatically.
+
+WHAT'S NEW IN v3.43 (Master Sergeant enemies as measured)
+---------------------------------------------------------
+- Master Sergeant now has its own enemy list, measured in 1,774 searches and 1,503 fights of live play: eleven
+  kinds, each with the share it was met at and its own reward range (kills pay 1,200-1,303 credits and about
+  19,200-51,000 experience). Before, this rank used the general formula.
+- New enemy levels, each measured through two armors: Level 4 Overlord (rolls 50-69), Level 6 Hydralisk (44-57),
+  Level 5 Mutalisk (84-93), Level 3 Guardian (104-113). The Level 3 Wounded Dragoon (82-101) is confirmed in 700
+  hits. Enemy health at this rank is the species base x 8 (a Level 3 Dragoon has 1,400).
+- Two permanent items were found at Master Sergeant and are handed out from that rank on, each announced as
+  "uncommon": the Poor Rejuvenator and the Small Shield Generator ("Lowers damage done to you by 5", confirmed: every
+  enemy hit came in 5 lower while it was carried). They are rare: 3 of 130 finds. Below Master Sergeant only the
+  four common items drop, as recorded (none of the two in about 340 finds at Staff Sergeant).
+- Lottery Tickets at Master Sergeant paid 26 to 937 credits in 22 tickets, the same range as at Staff Sergeant.
 
 WHAT'S NEW IN v3.42 (bank transfers, as recorded)
 ------------------------------------------------

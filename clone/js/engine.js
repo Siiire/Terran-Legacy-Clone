@@ -834,7 +834,10 @@
 
   function rollWeightedItem() {
     const seenOnly = CFG.itemDropOnlySeen !== false && D.items.some((it) => it.seen);
-    const pool = seenOnly ? D.items.filter((it) => it.seen) : D.items;
+    // minRankIndex: a kind that first dropped at a higher rank than the common four (MEASURED: the two "uncommon"
+    // permanent kinds first appeared at Master Sergeant) is left out below that rank.
+    const ranked = D.items.filter((it) => it.minRankIndex == null || state.rankIndex >= it.minRankIndex);
+    const pool = seenOnly ? ranked.filter((it) => it.seen) : ranked;
     const total = pool.reduce((s, it) => s + it.weight, 0);
     let r = Math.random() * total;
     for (const it of pool) {
@@ -1183,8 +1186,9 @@
       state.itemId = null;
     } else if (item.effect === "lottery") {
       // VERIFIED (five tickets at Staff Sergeant): "You use the Lottery Ticket..." / "You feel 95 credits richer!",
-      // and the prize is added to the BANK, not to the credits on hand. Prizes seen: 42, 95, 425, 604, 995.
-      // The range used here (1 to 999, every amount equally likely) is a guess from those five.
+      // and the prize is added to the BANK, not to the credits on hand. Prizes seen: 14 at Staff Sergeant (42 to
+      // 995) and 22 at Master Sergeant (26 to 937), spread evenly, never 1,000 or more and no higher at the higher
+      // rank. The range used here (1 to 999, every amount equally likely) fits those 36; its exact ends are a guess.
       const prize = 1 + Math.floor(Math.random() * 999);
       state.bank = (state.bank || 0) + prize;
       log(`You use the ${item.name}...`, "white");
