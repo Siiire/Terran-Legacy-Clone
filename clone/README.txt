@@ -1,4 +1,4 @@
-TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.41, ZERO NODE)
+TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.42, ZERO NODE)
 ==========================================================================
 
 HOW TO RUN
@@ -7,6 +7,25 @@ Extract this ZIP and double-click `index.html` in any browser.
 No Node, Python, or web server required!
 Default account: User ID `marine` (blank password), or click "Create a new character".
 Any v1 or v2 localStorage saves are migrated automatically.
+
+WHAT'S NEW IN v3.42 (bank transfers, as recorded)
+------------------------------------------------
+- The bank's Transfer button works between the accounts saved in this browser. Enter the other account's User ID
+  and an amount. All lines are the original's, recorded from live transfers:
+  "You have transfered $20 dollars to Staff Sergeant <Name> (<id>)" / "There was a 15% transfer fee ($3 dollars)" /
+  "You have 3075881 credits in the bank." The fee is charged on top of the amount and the money comes out of the
+  bank. The receiver reads "$20 dollars were transfered to your account from ..." on their next page.
+- The refusals are the original's too: zero ("You can't transfer zero dollars!"), under 10 ("You must transfer at
+  least $10 credits."), a receiver below Corporal, an unknown User ID ("Error: That username is not in our
+  database!"; a marine's name does not work, only the ID), and more than the bank can pay ("There is a $N credit
+  fee associated with this transaction.").
+- A transfer to your own User ID goes through and prints both lines. In the original the amount never arrives
+  (recorded: amount and fee are both lost); that is treated as a bug and not copied: here you lose the fee only.
+- Fractions are rounded to the nearest credit, as in the original. Its card briefly shows "Bank $2925137.5.00"
+  after such a transfer; the clone leaves that slip out.
+- Poor Rejuvenator: confirmed in live play (permanent item, 100 HP for each second between two pages).
+- Dropping a permanent item (one without "[use]", such as the Poor Rejuvenator) asks "Do you really want to drop
+  that?" first. This is the clone's own addition: in the original "[drop]" did nothing for it (recorded).
 
 WHAT'S NEW IN v3.41 (Master Sergeant as recorded)
 ------------------------------------------------

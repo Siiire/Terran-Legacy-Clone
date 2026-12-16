@@ -264,6 +264,37 @@ ranges; every item kind looked at, used and dropped at this rank; then the Phase
 (3 ordinary deaths in 50 searches) applies: if it trips twice, leave the bot stopped and tell the owner.
 Counting: this rank's report count needs no correction (bot 3.18 from the first search).
 
+### Phase 5a: Master Sergeant, kills of the kinds the bot runs from (started 2026-12-15 21:40 local, 02:40Z)
+
+Why: at 976 searches the enemy list is stable (the same eleven kinds since search 226), but two kinds have no
+rewards on record: Level 3 Guardian (92 met, 1 killed: the bot's own rule walks away from the long fight) and Level 3
+Dragoon (91 met, 0 killed: `alwaysRunFrom`).
+
+Cards: Level 3 Guardian, air, 800 health, Bio Toxins, Carapace; it hits for 59-68 through the Seige Tank Armor.
+Level 3 Dragoon, ground, 1,400 health, Antimatter Cannon, Shield Battery; it hits for 49-68.
+
+Reasoning (as in Phase 4a): the Vulcan fires twice a click and about 7.5% of its shots are power hits (shot x 50).
+Against the Guardian my shots are 15-19, so a power hit does 750-950 of its 800 health: about 7 clicks until the
+first one, about 450 health lost per kill out of 1,955. The Dragoon needs two power hits or one plus many clicks:
+about 14 clicks and 800 health per kill. Any power hit of theirs kills; at about 1.3% of enemy hits that is roughly
+one death per 11 Guardian fights and one per 6 Dragoon fights.
+
+Step 1 (now): `tl-bot-settings.fightForData = true`, `alwaysRunFrom` stays ["Level 3 Dragoon"]; nothing else
+changes (Vulcan + Seige Tank Armor, fast speed, promotion off). Done when the Guardian has 15 kills, or after
+3 hours (00:40 local) with whatever there is.
+
+Step 2: `alwaysRunFrom` removed for up to 2 hours or 8 Level 3 Dragoon kills, whichever comes first; if it has no
+kill after 25 fights, stop and record the kind as not killable with this gear.
+
+Stop rule for both steps: if ORDINARY deaths trip the brake (3 in 50 searches) twice, set `fightForData` false and
+put the kind that caused them into `alwaysRunFrom`. When done: `fightForData` deleted, `alwaysRunFrom` back to
+["Level 3 Dragoon"] unless the Dragoon proved easy.
+
+At each check-in: kills, rewards and my shot range for the two kinds; deaths split into power and ordinary.
+
+After Phase 5a: the Vulture Combat Suit stretch for the three Hydralisk kinds (Level 4: every attack misses in the
+Seige Tank Armor; Level 5 and Level 6: part of the range is hidden), then back to the Seige Tank Armor.
+
 ## Known facts for decisions
 
 - Armor values: Standard 3, Advanced 6, Firebat 12, L1 Energy Shield 5 + halves, Vulture 20, Goliath 35, Seige Tank 45.
@@ -828,3 +859,45 @@ Counting: this rank's report count needs no correction (bot 3.18 from the first 
   Wounded Dragoon, Level 5 Mutalisk, Level 4 Rogue Wraith Fighter): 8 at this rank, 0 ordinary. Bank 3,053,450.
   Report lastId 132,902. Poor Rejuvenator still carried; it restores 100 a second by the clock (2 s between pages =
   +200), up to the maximum. Hospital quirk after a revival: "You pay 1 credits. (for 0 HP)".
+- 19:54 (00:54Z): Master Sergeant, report count 647 searches (+172), 109 kills, 1 death, a power hit (Level 3 Wounded
+  Dragoon 00:35Z): 9 at this rank, 0 ordinary. Bank 3,184,194. Report lastId 134,714. Poor Rejuvenator still carried
+  (one death in 172 searches with it, against eight in the first 475). Eleven kinds, none new.
+- 20:27 (01:27Z): Master Sergeant, report count 727 searches (+80), 49 kills, 4 deaths, all power hits (Level 4
+  Rogue Wraith Fighter, Level 5 Mutalisk, Level 4 Wounded Dragoon, Level 3 Wounded Dragoon): 13 at this rank, 0
+  ordinary. Bank 3,239,083. Report lastId 135,684. Poor Rejuvenator still carried. Eleven kinds, none new. The bot
+  showed "Stopped by you" for about two minutes around 01:06Z.
+- 21:03 (02:03Z): Master Sergeant, report count 876 searches (+149), 100 kills, 1 death, a power hit (Level 3 Wounded
+  Dragoon 01:45Z): 14 at this rank, 0 ordinary. Bank 3,349,343. Report lastId 137,534. Poor Rejuvenator: [drop]
+  pressed ten times without effect (01:50-01:51Z); replaced at 01:54:09Z (ids 136,925-136,927) by picking up a
+  Lottery Ticket. Setting keepPermanentItems false since 01:52Z (one-use items are picked up again; Lottery prizes
+  are being collected). Lottery prizes 818, 284: six at this rank (168, 284, 772, 818, 849, 901).
+- 21:36 (02:36Z): Master Sergeant, report count 976 searches (+100), 65 kills, 1 death, a power hit (Level 4
+  Overlord 02:09Z): 15 at this rank, 0 ordinary. Bank 3,387,980. Report lastId 139,187. NEW ITEM KIND 02:27:30Z (ids
+  138,633-138,637): "You have found a uncommon Small Shield Generator."; card "[?] [drop]" (permanent); [?] "Lowers
+  damage done to you by 5"; carried for two minutes (Level 4 Mutalisk hit for 15-24 instead of 20-29), then replaced
+  by a Lottery Ticket at 02:29:34Z. NOTE FOR THE TALLIES: hits recorded 02:27:32-02:29:34Z are 5 lower than the
+  armor alone gives (Overlord "1-24 with one miss" and Mutalisk "15-29" in the report come from those two minutes;
+  the ranges through armor 45 remain 5-24 and 20-29). Lottery prize 167: seven at this rank. Phase 5a step 1 started
+  02:40Z (fightForData true).
+- 21:40 (02:40Z): the bot left the hospital at 1,166 of 1,955 with no credits (a full heal cost 4,376; it carried
+  1,220 and bought 100-point pieces) and died to a Level 4 Overlord from 1,081 at 02:37:34Z. Settings changed so it
+  can pay for a full heal at 4 credits a point: bankKeep 6000 (was 2000), withdrawBelow 2000, bankAbove 10000,
+  bankTripAbove 14000. Dying takes half of what is on hand.
+- 22:11 (03:11Z): Master Sergeant, report count 1,124 searches (+148), 104 kills, 1 death (the Level 4 Overlord power
+  hit of 02:37Z): 16 at this rank, 0 ordinary. Bank 3,437,995. Report lastId 140,934. Phase 5a step 1: Level 3
+  Guardian 13 kills (12 of 12 since 02:40Z), rewards 1,206-1,303 credits, 20k-51k experience, hits 59-68, my shots
+  15-19. Step 2 started 03:11Z: alwaysRunFrom emptied (Level 3 Dragoon is fought; limit 05:11Z or 8 kills; no kill
+  in 25 fights = stop). Lottery prizes 78, 344: nine at this rank.
+- 22:44 (03:44Z): Master Sergeant, report count 1,235 searches (+111), 83 kills, 2 deaths (Level 3 Wounded Dragoon,
+  Level 4 Wounded Dragoon; both counted as power hits): 18 at this rank. Bank 3,489,209. Report lastId 142,341.
+  Phase 5a step 1 DONE: Level 3 Guardian 22 kills, rewards 1,201-1,303 credits, 19k-51k experience. Step 2 had not
+  started: the plan in tl-bot-plan (staffsergeant-wrapup-1, last step "Vulcan + Seige Tank Armor") carries its own
+  alwaysRunFrom ["Level 3 Dragoon"], and a plan step's settings override tl-bot-settings. Fixed 03:45Z by emptying
+  that list in the plan step; step 2 runs from 03:46Z (limit 05:46Z, 8 kills, or 25 fights without a kill). Also
+  healBelowPct 75 while fightForData is on. Lottery prizes 937, 273, 430: twelve at this rank.
+  LESSON: when a setting seems ignored, look at tl-bot-plan: an unfinished last plan step keeps overriding.
+- 23:19 (04:19Z): Master Sergeant, report count 1,275 searches (+40), 30 kills, 4 deaths, all power hits (Level 4
+  Mutalisk; Level 3 Guardian three times): 22 at this rank. Bank 3,495,185. Report lastId 143,012. Guardian: 23
+  kills on record, its power hits (3 in 167 hits) all deadly -> alwaysRunFrom ["Level 3 Guardian"] in tl-bot-settings
+  and in the plan step since 04:19Z. Level 3 Dragoon: first kill (1 of 1): 1,221 credits, 21k experience, hits 49-68,
+  my shots 14-18; fought until 05:46Z or 8 kills.

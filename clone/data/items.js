@@ -76,7 +76,9 @@ window.TL_DATA.items = [
     effect: "regen",
     value: 100,
     weight: 5,
-    description: "Restores 100 HP per second"
+    description: "Restores 100 HP per second" // VERIFIED live 2026-12-15 at Master Sergeant: found as "a uncommon Poor
+    // Rejuvenator", card "[?] [drop]" (no [use]), this [?] text; health rose by 100 for each second between two
+    // pages (two seconds: +200), up to the maximum, also during a fight.
   },
   {
     id: "rejuvenator",

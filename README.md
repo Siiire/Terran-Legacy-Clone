@@ -71,6 +71,12 @@ Measured from live play and built into the clone:
 - the base pages: the Dark Corner is a bounty service and opens at Corporal, as does the MP Arena; the Barracks
   with its Flirt, News, Top Marines, Pager and Casino pages.
 
+New in version 3.42: the bank's Transfer button works between the accounts saved in the browser, with the original's
+lines recorded from live transfers: the 15% fee charged on top of the amount, the minimum of 10 credits, the
+refusals (zero, a receiver below Corporal, an unknown User ID, more than the bank can pay) and the line the receiver
+reads on their next page. The Poor Rejuvenator (a permanent item, 100 HP a second) is confirmed in live play. A permanent item can be
+dropped after a confirmation; that is the clone's own addition (in the original its [drop] link did nothing).
+
 New in version 3.41: Master Sergeant as recorded at the live promotion: maximum HP 1,955 (the clone had 2,000),
 2,654,450 experience to the next rank, Buy Life in clicks of 279.
 

@@ -455,6 +455,12 @@
   }
 
   function recordTurn() {
+    // lines waiting for this marine (a bank transfer sent to yourself) appear on the next page, as in the original
+    if (state && state.pendingNotices && state.pendingNotices.length) {
+      state.pendingNotices.forEach((line) => log(line, "white"));
+      state.pendingNotices = [];
+      if (state.pendingSelfCredit) { state.bank += state.pendingSelfCredit; state.pendingSelfCredit = 0; }
+    }
     if (!state || !CFG.captchaEnabled) return false;
     state.turnsSinceCaptcha = (state.turnsSinceCaptcha || 0) + 1;
     const limit = state.nextCaptchaTurns || 800;
@@ -487,6 +493,9 @@
     state = Object.assign(createDefaultState(uid, acct.name, acct.password), acct);
     if (CFG.vipEnabled && !state.vip) state.vip = true;
     state.textSidebars = Boolean(useTextSidebars);
+    // lines that arrived while this marine was away (bank transfers): shown on the first page, as in the original
+    (state.pendingNotices || []).forEach((line) => log(line, "white"));
+    state.pendingNotices = [];
     accounts[uid] = state;
     saveAccounts();
 
@@ -1189,6 +1198,12 @@
   function dropItem() {
     const item = getItem(state.itemId);
     if (!item) return;
+    // CLONE ADDITION (owner's request, 2026-12-15): a permanent item (one without a [use] link) can be dropped, after
+    // a confirmation in a browser dialog worded like the original's sale prompt ("Do you really want to sell that?").
+    // In the original, [drop] did nothing at all for a carried Poor Rejuvenator (six clicks recorded, in the
+    // wastelands and in the colony: the plain page came back and the item stayed); the only way to lose it there is
+    // to pick up another item. Cancel leaves everything as it was and does not count as a turn.
+    if (item.usable === false && !window.confirm("Do you really want to drop that?")) return;
     // NOT RECORDED: what [drop] does during a fight (the link is there). Here it works the same as outside one.
     if (recordTurn()) return;
     // VERIFIED (three drops recorded in the wastelands): [drop] prints no line of its own. The page shows only the
@@ -1378,15 +1393,86 @@
   }
 
   // === BANK ===
-  function bankAction(type, amountStr) {
+  // Bank transfer to another account saved in this browser. RECORDED live 2026-12-15 (ten hand transfers and
+  // refusals between two accounts):
+  //  - success, sender's page: "You have transfered $10 dollars to Staff Sergeant <Name> (<id>)" / "There was a 15%
+  //    transfer fee ($1.5 dollars)" / "You have 2925137.5 credits in the bank." The fee comes ON TOP of the amount
+  //    (10 cost 11.5; 20 cost 23; 11 cost 12.65) and the money leaves the bank, not the credits on hand.
+  //  - the bank is rounded to the nearest credit on the next page (…137.5 became …138, …459.35 became …459). The
+  //    original's card reads "Bank $2925137.5.00" on the transfer page itself; that display slip is not reproduced.
+  //  - receiver, on their next page: "$11 dollars were transfered to your account from Staff Sergeant <Name> (<ID>)",
+  //    a plain line, and the amount is added to their bank.
+  //  - "You can't transfer zero dollars!"; "You must transfer at least $10 credits."; "You cannot transfer money to a
+  //    player of lower rank than Corporal."; an unknown ID (a marine's display name does not work either) replaces
+  //    the page with "Error: That username is not in our database!" (printed as a line here, as in the Dark Corner);
+  //    more than the bank can pay: only "There is a $149999999.85 credit fee associated with this transaction."
+  //  - every refusal is followed by "You have N credits in the bank."
+  // The 15% is the "User to Anybody" rate of the bank's own fee table; 7.5% (Vip to User) and 1% (Vip to Vip) are
+  // taken from that table and were not seen applied.
+  //  - to yourself (RECORDED, 20 sent): the same sender lines, 23 leave the bank, and the next page prints "$20
+  //    dollars were transfered to your account from Master Sergeant <Name> (<ID>)" - but in the original the bank
+  //    does not get the 20 back (it stayed at 3,208,811 through the following pages): amount and fee are both lost.
+  //    DELIBERATE DIFFERENCE (the owner's rule: the original's bugs are noted, not copied): here the 20 does arrive
+  //    with that line, so a transfer to yourself costs the fee only.
+  // GUESSES: the order of the checks, and where exactly "cannot pay" begins (here: amount + fee above the bank).
+  function bankTransfer(recipientRaw, amountStr) {
+    const bankLine = () => log(`You have ${fmtInt(state.bank)} credits in the bank.`, "white");
+    const done = () => { saveAccounts(); render(); };
+    const typed = String(recipientRaw || "").trim();
+    const rid = typed.toLowerCase();
+    const target = rid ? accounts[rid] : null;
+    if (!target) {
+      log("Error: That username is not in our database!", "white");
+      return done();
+    }
+    const amt = Math.floor(Number(amountStr));
+    if (!Number.isFinite(amt) || amt <= 0) {
+      log("You can't transfer zero dollars!", "white");
+      bankLine();
+      return done();
+    }
+    if (amt < 10) {
+      log("You must transfer at least $10 credits.", "white");
+      bankLine();
+      return done();
+    }
+    if ((target.rankIndex || 0) < 4) {
+      log("You cannot transfer money to a player of lower rank than Corporal.", "white");
+      bankLine();
+      return done();
+    }
+    const pct = state.vip ? (target.vip ? 1 : 7.5) : 15;
+    const fee = Math.round(amt * pct) / 100; // exact to the cent: 10 -> 1.5, 11 -> 1.65, 20 -> 3
+    if (amt + fee > state.bank) {
+      log(`There is a $${fee} credit fee associated with this transaction.`, "white");
+      bankLine();
+      return done();
+    }
+    const exact = Math.round((state.bank - amt - fee) * 100) / 100;
+    const toRank = getRank(target.rankIndex || 0).name;
+    log(`You have transfered $${amt} dollars to ${escapeHtml(toRank)} ${formatMarineName(target.name, target.vip)} (${escapeHtml(typed)})`, "white", true);
+    log(`There was a ${pct}% transfer fee ($${fee} dollars)`, "white");
+    log(`You have ${exact} credits in the bank.`, "white");
+    state.bank = Math.round(exact); // VERIFIED: nearest credit, half up
+    state.bankHistory.unshift(`Transferred $${amt}.00 to ${rid} (Balance: $${state.bank}.00)`);
+    if (state.bankHistory.length > 20) state.bankHistory.pop();
+    const fromRank = getRank(state.rankIndex).name;
+    const notice = `$${amt} dollars were transfered to your account from ${fromRank} ${stripNameTags(state.name)} (${String(activeUserId).toUpperCase()})`;
+    if (rid === activeUserId) {
+      // the line comes on the next page (VERIFIED); the amount comes with it (the original loses it: see above)
+      state.pendingNotices = (state.pendingNotices || []).concat([notice]);
+      state.pendingSelfCredit = (state.pendingSelfCredit || 0) + amt;
+    } else {
+      target.bank = (target.bank || 0) + amt;
+      target.pendingNotices = (target.pendingNotices || []).concat([notice]);
+    }
+    done();
+  }
+
+  function bankAction(type, amountStr, recipientRaw) {
     if (recordTurn()) return;
     const amt = Math.floor(Number(amountStr));
-    if (type === "transfer") {
-      log("Credit transfers are disabled in single-player offline mode.", "white");
-      saveAccounts();
-      render();
-      return;
-    }
+    if (type === "transfer") return bankTransfer(recipientRaw, amountStr);
     if (!Number.isFinite(amt) || amt <= 0) {
       log("Please enter a valid positive amount.", "white");
       saveAccounts();
@@ -2368,7 +2454,7 @@
       bankDiv.innerHTML = `
         <div class="tl-bank-row">
           <label for="tl-bank-recip">Transfer recipient</label>
-          <input id="tl-bank-recip" class="tl-input" type="text" style="width:165px" placeholder="(Offline)">
+          <input id="tl-bank-recip" class="tl-input" type="text" style="width:165px" placeholder="User ID">
         </div>
         <div class="tl-bank-row">
           <label for="tl-bank-amount">Amount</label>
@@ -2403,7 +2489,7 @@
         bankAction("withdraw", document.getElementById("tl-bank-amount").value);
       });
       document.getElementById("tl-bank-trf").addEventListener("click", () => {
-        bankAction("transfer", document.getElementById("tl-bank-amount").value);
+        bankAction("transfer", document.getElementById("tl-bank-amount").value, document.getElementById("tl-bank-recip").value);
       });
     }
 
