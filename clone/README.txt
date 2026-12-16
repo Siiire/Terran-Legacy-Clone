@@ -1,4 +1,4 @@
-TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.44, ZERO NODE)
+TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.45, ZERO NODE)
 ==========================================================================
 
 HOW TO RUN
@@ -7,6 +7,30 @@ Extract this ZIP and double-click `index.html` in any browser.
 No Node, Python, or web server required!
 Default account: User ID `marine` (blank password), or click "Create a new character".
 Any v1 or v2 localStorage saves are migrated automatically.
+
+WHAT'S NEW IN v3.45 (Sergeant Major closed; Assisted Aim; attacking yourself in the arena)
+------------------------------------------------------------------------------------------
+- DIFFERENCES.md, next to this file, lists every place where the clone knowingly departs from the live game
+  (bugs of the original that are fixed, display slips left out, what cannot exist offline) and the quirks that are
+  copied on purpose.
+- Sergeant Major's enemy list is final: 1,959 fights in 2,302 searches. Every kind has kills and its own rewards
+  now, the Level 3 Dragoon (16 kills, 39,510-103,662 experience) and the Level 3 Guardian (16 kills) included.
+  Kills pay 2,100-2,194 credits. Bob's Guns and the armor shop sell the same goods at the same prices as at every
+  rank below. The three Hydralisk kinds were measured through a second armor and hit as at Master Sergeant.
+- Assisted Aim: found in live play at Sergeant Major, announced as "uncommon", a permanent item ("[?] [drop]").
+  "Increases damage you do by 5" is exact: every shot was 5 higher with two different weapons. The 5 is added after
+  a halving (a shielded Dragoon, or a ground enemy hit by the Hellfire), not before it as the clone had it. It is
+  handed out from Sergeant Major on and is rare (1 of 158 finds there). The Small Shield Generator dropped there too.
+- "Use Current Item" on the find page with a permanent item answers "This item is not a single use item" and
+  changes nothing, as recorded with two items.
+- Lottery Tickets at Sergeant Major paid 2 to 937 credits in 35 tickets. Still never 1,000 or more.
+- MP Arena: "Wait for a challenge" answers "You are in the Multi-Player Arena, waiting for a challenge" and puts
+  your own marine in the list, as recorded. Attacking yourself prints the recorded lines ("Attacking yourself is NOT
+  an option!" / "This 'll keep you from hurting yourself." / "You can not play for 30 seconds.") and puts you in
+  stasis; afterwards you stand in the hospital with nothing lost. One difference on purpose: in the original the 30
+  seconds are not enforced (the stasis button frees you at once); here they are. See DIFFERENCES.md, A6.
+- The News words a death as the live game does: "<name> has been killed by an Level 4 Overlord." Finding the cave
+  adds "<name> has found the Forbidden Armor Locker."
 
 WHAT'S NEW IN v3.44 (Sergeant Major as recorded)
 ------------------------------------------------

@@ -5,6 +5,17 @@ keep gathering data, move up ranks when needed, and **do not move ranks until al
 
 ## Each check-in
 
+Cadence: once an hour (owner, 2026-12-16 09:27; it was every 30 minutes before). `maxActions` is therefore raised by
+20,000 at each check-in, not 6,000: at fast speed the bot makes about 8,000 actions an hour.
+
+Bot 3.23 (live file since 2026-12-16 09:28 local) has a watchdog in the game's outer page. It writes localStorage
+`tl-watchdog` = { v, t, beatAge, who, running, takeover, runs, feature } every five seconds while the game tab is
+open. Read it with the status: a `tl-bot-status` that is minutes old while `tl-watchdog.t` is fresh means the game
+page's own loop is silent; the watchdog takes over by itself after 90 seconds, and
+`tl-bot-command` = { id, cmd: "kick" } makes it do so at once. Both stale = the tab itself is closed, frozen or on
+a page without the script: only the owner can help. The watchdog exists only after the game tab was loaded with
+3.23 on disk.
+
 1. Open a new Claude-in-Chrome tab on `http://www.netnexus.com/tlclassic/navbar.html` (never the game itself;
    never log in; never type the password). The bot (3.13+) is loaded in that tab too and answers requests.
 2. Run this (keep any wait under 40 s; results over ~1,000 characters are cut, so read in 900-character slices;
@@ -14,7 +25,7 @@ keep gathering data, move up ranks when needed, and **do not move ranks until al
    const id = "q" + Date.now();
    const s = JSON.parse(localStorage.getItem("tl-bot-status"));
    const set = JSON.parse(localStorage.getItem("tl-bot-settings") || "{}");
-   set.maxActions = (s.actions || 0) + 6000; localStorage.setItem("tl-bot-settings", JSON.stringify(set));
+   set.maxActions = (s.actions || 0) + 20000; localStorage.setItem("tl-bot-settings", JSON.stringify(set));
    if (!s.running) localStorage.setItem("tl-bot-command", JSON.stringify({ id: "start-" + Date.now(), cmd: "start" }));
    localStorage.setItem("tl-checkin-request", JSON.stringify({ id }));   // add  detail: "L1 Guardian"  for one enemy's full tallies
    let rep = null;
@@ -345,6 +356,24 @@ of kinds the bot runs from and the armor sampling for damage ranges; every item 
 this rank; then the Phase 3 checklist. The bot's brake (3 ordinary deaths in 50 searches) applies: if it trips
 twice, leave the bot stopped. Counting: this rank's report count needs no correction (bot 3.18 from the first
 search). No promotion from this rank without the owner's word.
+
+### Phase 6a: Sergeant Major, kills of the kinds the bot walks away from (started 2026-12-16 12:53 local, 17:53Z)
+
+Why: at 1,030 searches the enemy list is stable (the same eleven kinds as at Master Sergeant), but four kinds have
+few or no rewards on record, because the bot's own rule leaves a fight that would take more than 20 rounds
+(`maxRounds`; these kinds have 787 to 1,575 health here and the Vulcan does about 34 a round to them without a
+power hit): Level 3 Dragoon 0 kills of 94 met, Level 3 Guardian 1 of 80, Level 4 Wounded Dragoon 11 of 45, Level 3
+Wounded Dragoon 23 of 94 (enough).
+
+Step (as Phase 5a): `tl-bot-settings.fightForData = true`; nothing else changes (Vulcan + Seige Tank Armor, fast
+speed, promotion off, no run list). Done when the Level 3 Guardian and the Level 4 Wounded Dragoon have 15 kills
+each and the Level 3 Dragoon 8, or after 4 hours with whatever there is; if the Dragoon has no kill after 25 fights,
+put it on `alwaysRunFrom` and record it as not killable with this gear. Any power hit of these kinds kills (5,586 and
+more against 3,875 health), so more deaths are expected: about one fight in four or five.
+
+Stop rule: if ORDINARY deaths trip the brake (3 in 50 searches) twice, set `fightForData` false and put the kind
+that caused them on `alwaysRunFrom`. When done: delete `fightForData`; `alwaysRunFrom` = the kinds whose fights cost
+more than they bring (decide from the deaths).
 
 ## Known facts for decisions
 
@@ -1044,3 +1073,86 @@ search). No promotion from this rank without the owner's word.
   start command sent. Counts unchanged: 605 searches at Sergeant Major, 4 deaths, bank 4,214,748.
 - 2026-12-16 07:02 (12:02Z): still stuck on the Anti-Bot page since 10:37:06Z; no start command sent. Counts
   unchanged: 605 searches at Sergeant Major, 4 deaths, bank 4,214,748.
+- 2026-12-16 07:54 (12:54Z): still stuck on the Anti-Bot page since 10:37:06Z; no start command sent. Counts
+  unchanged.
+- 2026-12-16 09:28 (14:28Z): still stuck on the Anti-Bot page since 10:37:06Z. Bot 3.23 written to the live bot file
+  (no effect until the game loads a page): card [use] never pressed, watchdog in the outer page, power hits kept
+  out of the per-enemy biggest hit. `tl-bot-settings.maxActions` 30000; `tl-bot-autostart` set (valid 36 hours): the
+  bot starts by itself on the first game page after the next login. Check-ins are hourly from now on.
+- 2026-12-16 09:38 (14:38Z): still stuck on the Anti-Bot page since 10:37:06Z (status still from 3.18; no
+  tl-watchdog yet: the game tab has not been reloaded). Counts unchanged.
+- 2026-12-16 10:40 (15:40Z): still stuck on the Anti-Bot page since 10:37:06Z (the game tab has not been reloaded:
+  no tl-watchdog). Counts unchanged.
+- 2026-12-16 11:42 (16:42Z): still stuck on the Anti-Bot page since 10:37:06Z (no tl-watchdog: the game tab has not
+  been reloaded). Counts unchanged.
+- 2026-12-16 12:17 (17:17Z): **RUNNING AGAIN since 17:16:33Z, on bot 3.23** (game loaded anew; the Anti-Bot page of
+  17:16:38Z answered by the reader; first new id 159,275). Standstill 10:37:06Z-17:16:33Z. tl-watchdog fresh: who
+  "feature", takeover false, runs 0. Report count 580 searches at Sergeant Major (true 616), deaths report 3 (true
+  4). Bank 4,230,758. Report lastId 159,373. Items through the find page: Light Stimpak 3,725 -> 3,875, Lottery
+  prize 727 (four at this rank: 250, 315, 409, 727). maxActions = actions + 20000.
+- 2026-12-16 12:52 (17:52Z): Sergeant Major on bot 3.23, report count 994 searches (true 1,030), +414 in 35 minutes,
+  203 kills, 1 death (power hit, Level 5 Mutalisk): report 4 deaths, true 5, all power hits. Bank 4,546,469. Report
+  lastId 163,224. Watchdog: who "feature", runs 0. Card [use] not pressed (u counts unchanged); an Anti-Bot page
+  after "Use Current Item" at 17:38:57Z was answered. Same eleven kinds. The bot left all Level 3 Dragoon (0 kills of
+  94), Level 3 Guardian (1 of 80) and Wounded Dragoon fights (Level 3: 23 of 94, Level 4: 11 of 45): the maxRounds
+  rule (more than 20 rounds), not the spoiled biggest hit assumed at 05:21. **Phase 6a started 17:53Z:
+  fightForData true.** findUseMax 40 -> 100000 (the rank's 40 find-page uses were used up). Lottery prizes 937, 522,
+  40, 698, 329, 755, 531, 11, 833, 225: fourteen at this rank. 69 finds, no uncommon kind.
+- 2026-12-16 13:56 (18:56Z): Sergeant Major, report count 1,216 searches (true 1,252), 186 kills, 6 deaths, all
+  power hits (Guardian, Dragoon x2, Level 5 Mutalisk, Level 4 Wounded Dragoon x2): report 10, true 11. Bank
+  4,676,026. Report lastId 166,680. **PHASE 6a DONE in one hour:** Level 3 Dragoon 15 kills (2,103-2,186 credits,
+  39,510-103,662 experience), Level 3 Guardian 15 (2,110-2,194; 39,186-88,596), Level 4 Wounded Dragoon 24, Level 3
+  Wounded Dragoon 36. fightForData deleted at 18:58Z; alwaysRunFrom = those four kinds (numbers in; five of the six
+  deaths came from their fights). **NEW ITEM KIND at 18:50:07Z (id 166,147): "You have found a uncommon Assisted
+  Aim."**; card "[?] [drop]" (permanent); [?] "You examine your Assisted Aim.. Increases damage you do by 5";
+  verified: every Vulcan shot +5 (Overlord 22-27, Guardian 20-24, Dragoon 19-23: added after the shield's halving).
+  The bot keeps it and leaves other finds. TALLY NOTE: my-shot ranges from 18:50Z on are 5 high while it is carried.
+  Lottery prizes 132, 667, 705: seventeen at this rank. 79 finds.
+  **Hellfire step (checklist point 4: Bob's Guns at this rank), set at 19:02Z:** tl-bot-plan =
+  { id: "sergeantmajor-wrapup-1", steps: [ { name: "Hellfire check at Sergeant Major", weapon: "MISSILE",
+  searches: 40, settings: { lockerArmor: "TANKA", alwaysRunFrom: ["Level 3 Guardian", "Level 3 Dragoon", "Level 3
+  Wounded Dragoon", "Level 4 Wounded Dragoon", "Level 4 Rogue Wraith Fighter"] } }, { name: "Vulcan + Seige Tank
+  Armor", weapon: "VULCAN", settings: { lockerArmor: "TANKA", alwaysRunFrom: ["Level 3 Dragoon", "Level 3
+  Guardian", "Level 3 Wounded Dragoon", "Level 4 Wounded Dragoon"] } } ] }. Hellfire bought by 19:02:33Z; armor
+  untouched. The Assisted Aim is carried during the step: expected Hellfire hits 5 above the usual ones (Overlord
+  45-59 instead of 40-54, Mutalisk 44-58 instead of 39-53, Hydralisk about 27-33 instead of 22-28) if the bonus is
+  a flat 5 with any weapon.
+- 2026-12-16 14:20 (19:20Z): Hellfire step done (19:02:33Z-19:07:19Z, 40 searches, Assisted Aim carried): Bob's
+  Guns opened at this rank (ids 167,120-167,126 and 167,624-167,628): same ten weapons and prices; sold Vulcan
+  4,500, Hellfire 5,999, sold Hellfire 2,999, Vulcan bought back. Hellfire hits with the Assisted Aim: Level 4
+  Overlord 45-59 (67 shots), Level 5 Mutalisk 44-58 (64), Level 4 Mutalisk 45-56 (24), Level 6 Hydralisk 26-33
+  (90), Level 5 Hydralisk 26-32 (13): each exactly 5 above the usual Hellfire figures, so the bonus is a flat +5
+  with any weapon, added after the halving on ground enemies. Vulcan with it: Wraith 23-28 (was 18-23). One death,
+  19:10:36Z, power hit by a Level 4 Rogue Wraith Fighter for 5,376 (= 48 x 112), at 2,684 health; the Assisted Aim
+  was still on the card after the stasis (a permanent item survives a death). Plan sergeantmajor-wrapup-1 is at
+  step 1 (Vulcan + Seige Tank Armor, run list of the four Dragoon/Guardian kinds). 19:21Z: `keepPermanentItems`
+  set to false: at the next find the bot presses "Use Current Item" with the Assisted Aim held, then Pickup, which
+  replaces it; Lottery Tickets are cashed again from then on.
+- 2026-12-16 15:00 (20:00Z): Sergeant Major, report count 1,660 searches (true 1,696), +444, 247 kills, 4 deaths,
+  all power hits (Level 4 Rogue Wraith Fighter, Level 5 Mutalisk x3): report 14, true 15. Bank 5,010,904. Report
+  lastId 171,155. **Assisted Aim replaced at 19:22:37Z (ids 168,651-168,653):** "Use Current Item" with it carried
+  answers "This item is not a single use item" and changes nothing; "Pickup" of the found Medium Stimpak replaced
+  it. Lottery prizes again: 34, 2, 227 (twenty at this rank; 2 is the lowest seen at any rank). 104 finds. VISA
+  cards this hour: 325, 429, 443, 612, 642, 711, 711, 875 (inside 30-100 x 9 = 270-900).
+  **Goliath step set at 20:01Z** (the bot was in stasis; it starts when that ends): tl-bot-plan =
+  { id: "sergeantmajor-sampling-1", steps: [ { name: "Sergeant Major sampling (Vulcan + Goliath)", weapon:
+  "VULCAN", armor: "GOLIATH", searches: 150, settings: { lockerArmor: "", alwaysRunFrom: ["Level 4 Overlord",
+  "Level 3 Guardian", "Level 3 Dragoon", "Level 4 Mutalisk", "Level 5 Mutalisk", "Level 3 Wounded Dragoon", "Level 4
+  Wounded Dragoon", "Level 4 Rogue Wraith Fighter"] } }, { name: "Goliath, then Seige Tank Armor at the cave",
+  weapon: "VULCAN", armor: "GOLIATH", settings: { lockerArmor: "TANKA", alwaysRunFrom: ["Level 3 Dragoon", "Level 3
+  Guardian", "Level 3 Wounded Dragoon", "Level 4 Wounded Dragoon"] } } ] }. Expected in the Goliath (armor 35):
+  Level 6 Hydralisk 9-22 with no miss, Level 5 Hydralisk 3-16, Level 4 Hydralisk 1-6 with misses.
+- 2026-12-16 16:03 (21:03Z): Sergeant Major, report count 2,302 searches (true 2,338), +642, 249 kills, NO death
+  (report 14, true 15, all power hits). Bank 5,417,551. Report lastId 176,328. **Goliath step done
+  (20:04:43Z-20:14:47Z):** armor shop at this rank = the same seven armors and prices; sold Seige Tank Armor 6,250,
+  Goliath 5,200, sold Goliath 2,600 in the locker, Seige Tank Armor back at 20:14:47Z (id 172,110). Hydralisk hits
+  in the Goliath with no item carried: Level 6 9-22 (14 attacks, no miss), Level 5 5-15 (10), Level 4 one hit of
+  2: all 10 above the Seige Tank Armor figures. **Small Shield Generator** found 20:10:36Z (id 171,724), carried
+  until 20:16:43Z (id 172,288): hits 5 lower while carried (Level 6 Hydralisk 4-17 in the Goliath); "Use Current
+  Item" with it: "This item is not a single use item"; replaced by Pickup. TALLY NOTE: enemy-hit ranges between
+  those two times are 5 low (the report's Seige Tank Armor rows show it: Overlord low end 1, Wraith 42).
+  **Closing stretch:** about 520 searches in the Seige Tank Armor since 20:14:47Z with no death at all. Lottery
+  prizes 393, 730, 79, 60, 539, 855, 628, 674, 693, 85, 370, 11, 338, 534, 31: thirty-five at this rank (2 to 937).
+  158 finds (Medium Stimpak 42, Turkey Dinner 39, Light Stimpak 38, Lottery Ticket 37, Assisted Aim 1, Small
+  Shield Generator 1). 21:05Z: `keepPermanentItems` deleted (permanent items are kept again). Plan
+  sergeantmajor-sampling-1 stays at step 1 (Vulcan + Seige Tank Armor, run list of the four Dragoon/Guardian kinds).

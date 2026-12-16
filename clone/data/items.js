@@ -11,6 +11,10 @@
 // Turkey Dinner 53, Lottery Ticket 46, Medium Stimpak 36, Light Stimpak 35) and, new at this rank, two "uncommon"
 // permanent kinds: Poor Rejuvenator (1 find) and Small Shield Generator (2 finds). They carry `seen: true` and
 // `minRankIndex: 7`. Lottery prizes there, 30 tickets: 26 to 986, none of 1,000 or more.
+// SERGEANT MAJOR (2026-12-16: 158 finds in 2,338 searches = 6.8%): the four common kinds (Medium Stimpak 42, Turkey
+// Dinner 39, Light Stimpak 38, Lottery Ticket 37) and two "uncommon" permanent kinds, one find each: the Small
+// Shield Generator again, and the Assisted Aim for the first time (`minRankIndex: 8`). Lottery prizes there, 35
+// tickets: 2 to 937, none of 1,000 or more.
 window.TL_DATA = window.TL_DATA || {};
 
 window.TL_DATA.items = [
@@ -131,8 +135,15 @@ window.TL_DATA.items = [
     usable: false,
     effect: "damage",
     value: 5,
-    weight: 4,
-    description: "Increases damage you do by 5"
+    weight: 1.5, // ~ one find among 158 at Sergeant Major; none in 173 finds at Master Sergeant
+    seen: true,
+    rarity: "uncommon", // VERIFIED wording: "You have found a uncommon Assisted Aim."
+    minRankIndex: 8,    // MEASURED: first dropped at Sergeant Major
+    description: "Increases damage you do by 5" // VERIFIED live 2026-12-16 at Sergeant Major: card "[?] [drop]" (no
+    // [use]), this [?] text, and every shot was exactly 5 higher while it was carried, with two weapons: Vulcan on a
+    // Level 4 Overlord 22-27 (17-22 without), Hellfire 45-59 (40-54). The 5 is added AFTER a halving: Vulcan on a
+    // shielded Level 3 Dragoon 19-23 (14-18), Hellfire on a ground Level 6 Hydralisk 26-33 (21-28). It was still
+    // on the card after a death.
   },
 
   // Passive Damage Reduction
@@ -142,7 +153,7 @@ window.TL_DATA.items = [
     usable: false,
     effect: "defense",
     value: 5,
-    weight: 3, // ~ two finds among 173 at Master Sergeant; none in about 340 finds at Staff Sergeant
+    weight: 2, // ~ two finds among 173 at Master Sergeant and one among 158 at Sergeant Major; none in about 340 at Staff Sergeant
     seen: true,
     rarity: "uncommon", // VERIFIED wording: "You have found a uncommon Small Shield Generator."
     minRankIndex: 7,    // MEASURED: first dropped at Master Sergeant

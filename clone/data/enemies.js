@@ -362,20 +362,21 @@ window.TL_DATA.rankEnemyPools = {
     { species: "Mutalisk",             level: 5, weight: 69,   exp: [19440, 47856],   credits: [1201, 1283] },
     { species: "Mutalisk",             level: 4, weight: 65,   exp: [19488, 47952],   credits: [1203, 1261] }
   ],
-  8: [ // Sergeant Major (first 569 searches, 485 fights, 2026-12-16; still being measured). Kills pay 2,100-2,189
-       // credits. The same eleven kinds as at Master Sergeant, in other shares, with the same damage ranges (all
-       // seen again through armor 45). Enemy HP is the species base x 9 here (Level 3 Dragoon 1,575, Guardian and
-       // Rogue Wraith Fighter 900, Wounded Dragoon 787, Mutalisk 675, Overlord 450, Hydralisk 225).
-    { species: "Overlord",             level: 4, weight: 131,  exp: [37836, 83520],   credits: [2100, 2149] },
-    { species: "Wounded Dragoon",      level: 3, weight: 50,   exp: [38106, 88290],   credits: [2100, 2174] /*23 kills*/ },
-    { species: "Dragoon",              level: 3, weight: 49,   exp: [40000, 88000] /*~ ESTIMATE: no kill recorded at this rank yet; the range of the other shielded kinds*/, credits: [2100, 2186] /*~ ESTIMATE, same reason*/ },
-    { species: "Guardian",             level: 3, weight: 47,   exp: [40000, 90000] /*~ ESTIMATE: one kill recorded (49,914)*/, credits: [2100, 2189] /*~ ESTIMATE: one kill (2,179)*/ },
-    { species: "Hydralisk",            level: 6, weight: 44,   exp: [37836, 79578],   credits: [2103, 2143] },
-    { species: "Hydralisk",            level: 4, weight: 38,   exp: [37944, 79632],   credits: [2100, 2124] },
-    { species: "Hydralisk",            level: 5, weight: 32,   exp: [38070, 79632],   credits: [2101, 2136] },
-    { species: "Mutalisk",             level: 4, weight: 27,   exp: [42480, 87210],   credits: [2104, 2163] },
-    { species: "Mutalisk",             level: 5, weight: 24,   exp: [38646, 86238],   credits: [2102, 2183] },
-    { species: "Rogue Wraith Fighter", level: 4, weight: 24,   exp: [41022, 90864],   credits: [2100, 2189] },
-    { species: "Wounded Dragoon",      level: 4, weight: 19,   exp: [40536, 88920],   credits: [2107, 2186] /*11 kills*/ }
+  8: [ // Sergeant Major (measured 2026-12-16: 2,302 searches, 1,959 fights). Kills pay 2,100-2,194 credits. The
+       // same eleven kinds as at Master Sergeant, in other shares, with the same damage ranges (seen again through
+       // armor 45, and the three Hydralisk kinds through armor 35 as well). Enemy HP is the species base x 9 here
+       // (Level 3 Dragoon 1,575, Guardian and Rogue Wraith Fighter 900, Wounded Dragoon 787, Mutalisk 675,
+       // Overlord 450, Hydralisk 225). weight = times met.
+    { species: "Overlord",             level: 4, weight: 558,  exp: [37836, 83682],   credits: [2100, 2149] },
+    { species: "Wounded Dragoon",      level: 3, weight: 209,  exp: [38106, 88290],   credits: [2100, 2177] /*36 kills*/ },
+    { species: "Guardian",             level: 3, weight: 206,  exp: [39186, 88596],   credits: [2110, 2194] /*16 kills*/ },
+    { species: "Hydralisk",            level: 6, weight: 201,  exp: [37818, 79578],   credits: [2100, 2143] },
+    { species: "Dragoon",              level: 3, weight: 199,  exp: [39510, 103662],  credits: [2103, 2186] /*16 kills; the best-paying kind in experience, as at the ranks below*/ },
+    { species: "Wounded Dragoon",      level: 4, weight: 110,  exp: [38286, 89172],   credits: [2107, 2186] /*24 kills*/ },
+    { species: "Rogue Wraith Fighter", level: 4, weight: 101,  exp: [37962, 90864],   credits: [2100, 2191] },
+    { species: "Mutalisk",             level: 5, weight: 95,   exp: [38088, 87732],   credits: [2102, 2183] },
+    { species: "Hydralisk",            level: 5, weight: 94,   exp: [37818, 79632],   credits: [2101, 2136] },
+    { species: "Mutalisk",             level: 4, weight: 93,   exp: [38016, 87210],   credits: [2100, 2163] },
+    { species: "Hydralisk",            level: 4, weight: 93,   exp: [37944, 79632],   credits: [2100, 2127] }
   ]
 };

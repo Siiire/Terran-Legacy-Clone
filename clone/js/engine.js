@@ -551,6 +551,13 @@
     if (!state) return false;
     if (state.location !== "stasis" && state.stasisUntil === 0) return false;
     const now = Date.now();
+    if (now < state.stasisUntil && state.stasisSelf) {
+      // The 30 seconds for attacking yourself (see arenaAttack). CLONE'S OWN: in the original a click here leads
+      // straight to the hospital; what a waiting click would print was therefore never seen. Only the time is shown.
+      if (manualClick) log(`You can not play for ${stasisDuration((state.stasisUntil - now) / 1000)}.`, "white");
+      state.location = "stasis";
+      return true;
+    }
     if (now < state.stasisUntil) {
       if (manualClick) {
         const rem = (state.stasisUntil - now) / 1000;
@@ -571,6 +578,14 @@
       }
       state.location = "stasis";
       return true;
+    } else if (state.stasisUntil > 0 && state.stasisSelf) {
+      // VERIFIED (2026-12-16): out of the 30 seconds for attacking yourself you stand in the hospital with health
+      // and credits as they were, and no "found and revived" line.
+      state.stasisUntil = 0;
+      state.stasisSelf = false;
+      state.location = "hospital";
+      saveAccounts();
+      return false;
     } else if (state.stasisUntil > 0) {
       const robbed = Math.floor(state.credits * CFG.deathCreditLossRatio);
       state.credits = Math.max(0, state.credits - robbed);
@@ -622,6 +637,7 @@
 
     state.showFlirtPanel = false;
     state.showBankHistory = false;
+    if (loc !== "mp_arena") state.arenaWaiting = false; // ASSUMED: walking out of the arena ends the wait
 
     if (loc === "mp_arena") {
       if (state.rankIndex < (CFG.mpArenaUnlockRankIndex != null ? CFG.mpArenaUnlockRankIndex : 5)) {
@@ -878,6 +894,8 @@
       { chance: CFG.searchCaveChance, run: () => { // VERIFIED: leads into the Forbidden Armor Locker, at any rank
         log("You see the entrance to a cave on a hillside and finding yourself tired, you step in", "white");
         log("You find yourself inside the <i>Forbidden Armor Locker</i>. (strangely, the exit is to the town)", "white", true);
+        // VERIFIED wording of the live News (2026-12-16): "<name> has found the Forbidden Armor Locker."
+        addNews(`${formatMarineName(state.name, state.vip)} has found the Forbidden Armor Locker.`, true);
         state.location = "forbidden";
         return true;
       } },
@@ -950,7 +968,7 @@
     const item = getItem(state.itemId);
     const bonusDmg = item && item.effect === "damage" ? item.value : 0;
 
-    let raw = weaponRoll(weapon) + bonusDmg;
+    let raw = weaponRoll(weapon);
 
     let dmg = raw - (enemy.armorFlat || 0);
     // VERIFIED: a ground-only weapon against an air enemy (Perdition Flamethrowers vs Overlords
@@ -975,6 +993,12 @@
     // GUESS (never measured): a Psi Enhancer's "1/4 vs Energy Shields" is one more halving on top of
     // the shield's own, after armor. (Before v3.17 it was /4 before armor and /2 after: about 1/8.)
     if (weapon.psiPenalty && enemy.hasEnergyShield && dmg > 0) dmg = Math.floor(dmg / 2);
+    // VERIFIED (Assisted Aim, Sergeant Major, 2026-12-16): a damage item's bonus is added after armor and after
+    // every halving: Vulcan on a shielded Level 3 Dragoon did 19-23 with it (14-18 without), Hellfire on a ground
+    // Level 6 Hydralisk 26-33 (21-28 without). Before v3.45 the clone added it to the roll, before the halving.
+    // GUESSES: a shot that armor swallowed stays a miss, and a power hit multiplies the damage with the bonus in it
+    // (neither case has been recorded).
+    if (dmg > 0) dmg += bonusDmg;
     if (dmg <= 0) return { dmg: 0, isPower: false, miss: true };
     // VERIFIED: a power hit is the damage that got through x the weapon's highest roll
     // (x10 Standard Weapon, x20 C-10, x22 Laser Pistol, x35 Perdition, x40 Double Nozzle,
@@ -988,12 +1012,15 @@
     log(`The ${enemyName} has killed you.`, "white");
     log(`You can not play for ${stasisDuration(CFG.stasisSeconds)}.`, "white");
     state.stasisUntil = Date.now() + CFG.stasisSeconds * 1000;
+    state.stasisSelf = false;
     state.stasisSpamCount = 0;
     state.stasisLastClickMs = 0;
     state.ericaLockoutUntil = 0; // VERIFIED: dying clears Erica's lockout!
     state.activeEnemy = null;
     state.location = "stasis";
-    addNews(`${escapeHtml(getRank(state.rankIndex).name)} ${formatMarineName(state.name, state.vip)} was slain by a ${escapeHtml(enemyName)}.`, true);
+    // VERIFIED wording of the live News (2026-12-16): "<name> has been killed by an Level 1 Rogue Wraith Fighter."
+    // ("an" before every enemy, no rank before the name).
+    addNews(`${formatMarineName(state.name, state.vip)} has been killed by an ${escapeHtml(enemyName)}.`, true);
   }
 
   function maybeDodge(enemy) {
@@ -1137,8 +1164,19 @@
   // "Use Current Item" on the find page. VERIFIED: the carried item is used ("You use the Turkey Dinner w/
   // Potatoes..." / "Yummmm! Much better!" are added to the same find page), the card then reads "No item", and the
   // menu still offers Pickup for the item that was found.
+  // VERIFIED with a permanent item (Assisted Aim and Small Shield Generator, Sergeant Major, 2026-12-16): the page
+  // adds "This item is not a single use item" (no full stop), nothing else changes, the item stays on the card and
+  // Pickup is still on offer.
   function useItemAtFind() {
-    if (!getItem(state.itemId)) return;
+    const item = getItem(state.itemId);
+    if (!item) return;
+    if (item.usable === false) {
+      if (recordTurn()) return;
+      log("This item is not a single use item", "white");
+      saveAccounts();
+      render();
+      return;
+    }
     useItem();
   }
 
@@ -2397,14 +2435,18 @@
     }
 
     if (state.location === "mp_arena") {
-      // VERIFIED layout at Sergeant: "Select a user to attack", a list that said "No one is here",
-      // and two buttons. What the buttons answer was not tried.
+      // VERIFIED layout: a list whose first entry reads "Select a user to attack", then the marines who are waiting
+      // ("<Rank> <name>"), or "No one is here"; and two buttons.
+      // VERIFIED (2026-12-16, Staff Sergeant): "Wait for a challenge" prints "You are in the Multi-Player Arena,
+      // waiting for a challenge" (no full stop) and your own marine is then in the list.
       const mp = document.createElement("div");
       mp.className = "tl-bank-panel";
+      const me = state.arenaWaiting
+        ? `<option value="__self">${escapeHtml(rank.name)} ${escapeHtml(stripNameTags(state.name))}</option>`
+        : `<option value="">No one is here</option>`;
       mp.innerHTML = `
         <div class="tl-bank-row">
-          <label for="tl-mp-target">Select a user to attack</label>
-          <select id="tl-mp-target" class="tl-input"><option value="">No one is here</option></select>
+          <select id="tl-mp-target" class="tl-input"><option value="">Select a user to attack</option>${me}</select>
         </div>
         <div class="tl-bank-buttons">
           <button type="button" class="tl-btn" id="tl-mp-attack">Attack!</button>
@@ -2412,14 +2454,36 @@
         </div>
       `;
       host.appendChild(mp);
-      const offline = () => {
+      document.getElementById("tl-mp-wait").addEventListener("click", () => {
         if (recordTurn()) return;
-        log("No one is here. (Single-player offline mode)", "white");
+        state.arenaWaiting = true;
+        log("You are in the Multi-Player Arena, waiting for a challenge", "white");
         saveAccounts();
         render();
-      };
-      document.getElementById("tl-mp-attack").addEventListener("click", offline);
-      document.getElementById("tl-mp-wait").addEventListener("click", offline);
+      });
+      document.getElementById("tl-mp-attack").addEventListener("click", () => {
+        const target = document.getElementById("tl-mp-target").value;
+        if (recordTurn()) return;
+        if (target === "__self") {
+          // VERIFIED lines (2026-12-16): attacking your own entry.
+          // DELIBERATE DIFFERENCE (DIFFERENCES.md A6): in the original these 30 seconds are not enforced - "Am I
+          // out of stasis yet?" seven seconds later led straight to the hospital. Here they last 30 seconds. As
+          // recorded, nothing is lost: health and credits stay, and there is no "found and revived" line.
+          log("Attacking yourself is NOT an option!", "white");
+          log("This 'll keep you from hurting yourself.", "white");
+          log(`You can not play for ${stasisDuration(30)}.`, "white");
+          state.stasisUntil = Date.now() + 30 * 1000;
+          state.stasisSelf = true;
+          state.arenaWaiting = false;
+          state.activeEnemy = null;
+          state.location = "stasis";
+        } else {
+          // Offline there is nobody else to attack. What the original answers with nobody selected was not recorded.
+          log("No one is here. (Single-player offline mode)", "white");
+        }
+        saveAccounts();
+        render();
+      });
     }
 
     if (state.location === "dark_corner") {

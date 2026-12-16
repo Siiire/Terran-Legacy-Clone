@@ -21,6 +21,8 @@ RECAP=/home/claude/work/remote/recap-next.md
 if [ ! -s "$RECAP" ]; then echo "STOP: write the consolidated recap to $RECAP first"; exit 1; fi
 rm -rf clone && mkdir -p clone bot tools/checkin logs/checkins && cp -r "$CLONE"/. clone/
 cp "$BOT" bot/terran-legacy-bot.js
+# the list of deliberate differences from the live game (owner 2026-12-16): at the repo root and inside the clone folder
+cp /home/claude/work/remote/DIFFERENCES.md . && cp /home/claude/work/remote/DIFFERENCES.md clone/
 cp $O/bot/tampermonkey-loader.user.js bot/
 # campaign mode: the campaign build under the name the campaign loader reads, its loader and the setup guide
 # the campaign bot is the 3.14 build (3.15 is 3.13 plus item handling, without the campaign mode)

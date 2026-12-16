@@ -43,7 +43,10 @@ Download the repository and open `clone/index.html` in a browser.
 
 ## Status
 
-Updated 2026-12-16. Clone version: 3.44.
+Updated 2026-12-16. Clone version: 3.45.
+
+Where the clone knowingly departs from the live game (bugs of the original that are fixed, what cannot exist
+offline) is listed in [DIFFERENCES.md](DIFFERENCES.md).
 
 | Rank | State of the measurements |
 |---|---|
@@ -55,7 +58,7 @@ Updated 2026-12-16. Clone version: 3.44.
 | Sergeant | Measured: 2,350 searches, eleven enemy kinds, every kind with kills, rewards and damage range. |
 | Staff Sergeant | Measured: about 2,200 searches, eleven enemy kinds (three new: Level 3 Dragoon, Level 4 Wounded Dragoon, Level 4 Rogue Wraith Fighter), every kind with kills, rewards and damage range. Maximum HP 995, Buy Life 9 credits a point, hospital 3.5 a point, enemy HP seven times the base, 880-971 credits a kill. Last checks before the promotion. |
 | Master Sergeant | Measured: 2,236 searches in all (the enemy list was built from the first 1,503 fights), eleven enemy kinds (four new levels: Level 4 Overlord, Level 6 Hydralisk, Level 5 Mutalisk, Level 3 Guardian), every kind with kills, rewards and damage range, the weaker kinds checked in a second armor. Maximum HP 1,955, Buy Life 10 credits a point in clicks of 279, hospital 4 a point, enemy HP eight times the base, 1,200-1,303 credits a kill, 2,654,450 experience to the next rank. Two "uncommon" permanent items first dropped here. Bob's Guns checked (same ten weapons and prices). Closed at 2,236 searches. |
-| Sergeant Major | Reached 2026-12-16. Recorded at the promotion: maximum HP 3,875 (the clone had 4,200), Buy Life 11 credits a point in six clicks of 320, hospital 4.5 a point, 13,576,270 experience to the next rank, enemy HP nine times the base. So far the same eleven enemy kinds as at Master Sergeant, in the same damage ranges; kills pay about 2,100-2,190 credits. The enemy list is being measured. |
+| Sergeant Major | Measured: 2,338 searches, 1,959 fights, 15 deaths (all power hits). Maximum HP 3,875, Buy Life 11 credits a point in six clicks of 320, hospital 4.5 a point, 13,576,270 experience to the next rank, enemy HP nine times the base. Eleven enemy kinds, the same as at Master Sergeant and in the same damage ranges (checked through two armors); every kind has kills and its own rewards; kills pay 2,100-2,194 credits. Bob's Guns and the armor shop unchanged. 158 item finds, 35 Lottery prizes (2 to 937). New item: Assisted Aim. |
 | Warrant Officer and above | Not reached yet. The clone uses estimates there. |
 
 Measured from live play and built into the clone:
@@ -71,6 +74,13 @@ Measured from live play and built into the clone:
   and how often;
 - the base pages: the Dark Corner is a bounty service and opens at Corporal, as does the MP Arena; the Barracks
   with its Flirt, News, Top Marines, Pager and Casino pages.
+
+New in version 3.45: Sergeant Major is closed, with a final enemy list (the Level 3 Dragoon and Level 3 Guardian
+have real rewards now). The Assisted Aim was found in live play: a permanent item that adds exactly 5 to every shot,
+after any halving. "Use Current Item" with a permanent item answers "This item is not a single use item". In the MP
+Arena, "Wait for a challenge" and attacking yourself work as recorded, except that the 30 seconds of stasis are
+enforced here (in the original the stasis button frees you at once). The News words a death as the live game does.
+DIFFERENCES.md is new.
 
 New in version 3.44: Sergeant Major as recorded at the live promotion: maximum HP 3,875, 13,576,270 experience to
 the next rank, Buy Life at 11 credits a point in six clicks of 320. Selling a weapon or an armor asks "Do you really
@@ -132,15 +142,17 @@ searches from Recruit to Sergeant). Seen so far: Medium Stimpak, Light Stimpak, 
 Potatoes; a marine carries one at a time. The clone hands out these four in the measured proportions. The Stimpaks and
 the Turkey Dinner heal 250, 500 and 750; a Lottery Ticket pays a prize into the bank. From Master Sergeant on, about
 one find in sixty is a permanent item instead: a Poor Rejuvenator (100 HP for each second between two pages) or a
-Small Shield Generator (5 off every enemy hit). A permanent item has no [use] link and is replaced by the next pickup.
+Small Shield Generator (5 off every enemy hit); from Sergeant Major on also an Assisted Aim (5 on every shot of
+yours). A permanent item has no [use] link and is replaced by the next pickup.
 
 Not seen in live play yet: the hidden weapon shop, betting in the Casino, sending pages, fights in
-the MP Arena, and every rank above Sergeant Major.
+the MP Arena (only waiting for a challenge and attacking yourself have been recorded), and every rank above
+Sergeant Major.
 
 Open questions: whether the Buy Life step sizes keep following the rule that fits the four recorded ones (203 a click
 at Sergeant, 240 at Staff Sergeant, 279 at Master Sergeant, 320 at Sergeant Major: (rank number + 2) x (rank number + 24);
-everything in one click below Sergeant), the range of the Lottery Ticket's prize (45
-recorded at three ranks, 26 to 995, never 1,000 or more), why the card's [use] link stopped answering on the recording account after three uses while
+everything in one click below Sergeant), the range of the Lottery Ticket's prize (80
+recorded at three ranks, 2 to 995, never 1,000 or more), why the card's [use] link stopped answering on the recording account after three uses while
 "Use Current Item" on the find page still works, what [use] and [drop] do during a fight, and how often enemy power hits come. Settled by a second test: the Dark Corner keeps half of the bounty as its fee.
 
 This is a fan preservation project and is not affiliated with NetNexus or

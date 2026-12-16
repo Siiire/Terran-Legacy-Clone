@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Terran Legacy Recorder + Autoplayer
 // @namespace    tl-clone-research
-// @version      3.18
+// @version      3.23
 // @description  Saves every Terran Legacy page you load and can play the Wastelands loop for you (search, fight, heal, repeat) so the log fills up on its own. Reads the bot-killer captcha once it has learned the letters from you.
 // @match        *://netnexus.com/*
 // @match        *://*.netnexus.com/*
@@ -69,11 +69,24 @@
     healRetryMinutes: 15,          // if healing does nothing (no credits), stop trying for this long,
                                    // or until your credits go up, whichever comes first
     pickUpItems: false,            // Wastelands item finds: true = pick up, false = leave it
+    fightOnly: [],                 // 3.22: when not empty, fight only these enemies and run from all others
+    // level mode at the target rank: the enemies worth fighting for money. A death costs five minutes; Mutalisks,
+    // Guardians and Wounded Dragoons have power hits that kill at any health (about 1 fight in 20 to 25), the
+    // Overlord's mostly stay under full health and Hydralisks hardly have any.
+    levelFightOnly: ["Level 3 Overlord", "Level 5 Hydralisk", "Level 4 Hydralisk", "Level 3 Hydralisk"],
+    levelHealBelowPct: 85,         // ...and stay near full health, so that an Overlord's power hit is survived
+    lotteryCardTest: false,        // 3.21: press [use] on ONE Lottery Ticket from the card although it is on itemNoCardUse
+    untilDeath: false,             // 3.20: settle a fight with one "Until Death" click when it is safely winnable
+    untilDeathMargin: 2,           // ...= health above this many times (rounds still needed x the enemy's biggest hit)
     // 3.17 level mode (second account; on when localStorage "tl-level-on" is "1", set by the levelling loader):
     // promote straight up to levelTarget, wearing levelArmor from Corporal on, then stay there and earn money.
     levelTarget: "Staff Sergeant", // the rank to stop at (the main account's measured rank: best known income, arena open)
     levelArmor: "TANKA",           // armor (Forbidden Armor Locker code) that must be worn before promoting from Corporal on
     levelRunFrom: ["Level 3 Dragoon"],   // at the target rank: enemies to run from on sight
+    cardUse: false,                // 3.23: press the card's [use] link at all. Off: items are used only through the find
+                                   // page's "Use Current Item" (the card link stopped answering on the recording account,
+                                   // and a click on it is one more page that can come back as an Anti-Bot page)
+    watchdogMs: 90000,             // 3.23: the outer page takes over when the game page's own loop has been silent this long
     itemNoCardUse: [],             // item kinds whose card [use] link is never pressed (level mode: the Lottery Ticket)
     keepPermanentItems: true,      // 3.17: never drop, "Use Current Item" or replace an item whose card has no [use] link
     dropTest: true,                // 3.16: press [drop] once per item kind per rank and record what the page says
@@ -108,6 +121,7 @@
       training: ["TRAINING", "THE TRAINING CENTER", "DO TRAIN"],
       search: ["SEARCH", "SEARCH FOR AN ENEMY TO FIGHT", "DO SEARCH"],
       attack: ["ATTACK", "ATTACK THE ENEMY", "DO ATTACK"],
+      untilDeath: ["UNTIL DEATH", "DO UNTILDEATH"],
       run: ["RUN", "RUN AWAY", "DO RUN"],
       heal: ["HEAL ME", "HEAL", "RECIEVE A HEALING INJECTION", "ACT HEAL"],
       promote: ["PROMOTION", "ADVANCE RANK", "ACT PROMO", "ACT PROMOTE", "ACT PROMOTION"],
@@ -141,7 +155,7 @@
   const SETTINGS_KEY = "tl-bot-settings", PLAN_KEY = "tl-bot-plan", PLAN_STATE_KEY = "tl-bot-plan-state";
   const STATUS_KEY = "tl-bot-status", COMMAND_KEY = "tl-bot-command", COMMAND_DONE_KEY = "tl-bot-command-done";
   const GEAR_NAMES_KEY = "tl-gear-names";
-  const VERSION = "3.18";
+  const VERSION = "3.23";
   const BOT_DEFAULTS = JSON.parse(JSON.stringify(Object.fromEntries(
     Object.entries(BOT).filter(([k, v]) => k !== "labels" && !(v instanceof RegExp)))));
   const readJson = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
@@ -176,6 +190,9 @@
   }
   // The plan step in force, moving on when its time or search count is used up.
   function planNow(s, text) {
+    // 3.19: level mode follows no test plan. (A gear plan left behind by the campaign made 3.17 sell the Seige Tank
+    // Armor again right after buying it, three caves in a row.)
+    if (levelOn()) return null;
     const plan = readJson(PLAN_KEY, null);
     if (!plan || !Array.isArray(plan.steps) || !plan.steps.length) return null;
     let st = readJson(PLAN_STATE_KEY, {});
@@ -201,7 +218,7 @@
       if (!want || !have[slot]) continue;
       if (slot === "ARMOR") {
         // locker mode in this step: once the locker armor is on, the step's own armor has done its job
-        const locker = step.settings && "lockerArmor" in step.settings ? step.settings.lockerArmor : readJson(SETTINGS_KEY, {}).lockerArmor;
+        const locker = step.settings && "lockerArmor" in step.settings ? step.settings.lockerArmor : (readJson(SETTINGS_KEY, {}).lockerArmor || BOT.lockerArmor);
         const lockerName = locker ? wornName("ARMOR", locker) : null;
         if (lockerName && normName(lockerName) === normName(have[slot])) continue;
       }
@@ -226,7 +243,7 @@
   function applyLevel(text, s) {
     if (!levelOn()) { levelPhase = null; return; }
     const rank = readRank(text), i = RANK_ORDER.indexOf(rank), t = RANK_ORDER.indexOf(BOT.levelTarget);
-    BOT.maxActions = 1e9; BOT.dropTest = false; BOT.useItems = true; BOT.findUseMax = 0;
+    BOT.maxActions = 1e9; BOT.dropTest = false; BOT.useItems = true; BOT.findUseMax = 40; BOT.untilDeath = true; BOT.lotteryCardTest = true; BOT.cardUse = true;
     if (!(BOT.itemNoCardUse || []).length) BOT.itemNoCardUse = ["Lottery Ticket"];
     if (!rank || i < 0 || t < 0) return;
     BOT.lockerArmor = BOT.levelArmor || "";
@@ -245,7 +262,11 @@
       }
     } else {
       BOT.autoPromote = false; BOT.promoteFromRank = "";
-      if (i === t) BOT.alwaysRunFrom = BOT.levelRunFrom || [];
+      if (i === t) {
+        BOT.alwaysRunFrom = BOT.levelRunFrom || [];
+        BOT.fightOnly = BOT.levelFightOnly || [];
+        if (BOT.levelHealBelowPct) BOT.healBelowPct = BOT.levelHealBelowPct;
+      }
       BOT.bankKeep = 2000; BOT.withdrawBelow = 500; BOT.bankAbove = 4000; BOT.bankTripAbove = 6000;
       levelPhase = armorOk ? "earning money" : "earning money, waiting for a cave to buy the " + want;
     }
@@ -826,6 +847,20 @@
     let rankMaxHit = s.rankMaxHit || 0;
     let hits = s.hits || [];
     const get = (name) => (foe[name] = Object.assign({ n: 0, sum: 0, max: 0, flee: 0, myN: 0, mySum: 0, kills: 0, rounds: 0 }, foe[name]));
+    // 3.23: a stored "biggest hit" that is more than six times the average of the other hits was a power hit (with
+    // fewer than three hits on record: one that is at least half of the maximum health)
+    const hpSeen = readHp(text), hpMax = hpSeen && hpSeen.max ? hpSeen.max : 0;
+    let repaired = false;
+    for (const k of Object.keys(foe)) {
+      const f = foe[k];
+      if (!f || !(f.max >= 300) || !(f.n >= 1)) continue;
+      const others = f.n > 1 ? (f.sum - f.max) / (f.n - 1) : 0;
+      if (f.n >= 3 ? f.max > 6 * others + 20 : (hpMax > 0 && f.max >= 0.5 * hpMax)) {
+        foe[k] = Object.assign({}, f, { n: f.n - 1, sum: f.sum - f.max, max: f.n > 1 ? Math.ceil(others * 1.5) : 0 });
+        repaired = true;
+      }
+    }
+    if (repaired) rankMaxHit = Object.values(foe).reduce((m, f) => Math.max(m, (f && f.max) || 0), 0);
     for (let i = start; i < cur.length; i++) {
       const line = cur[i], prev = i > 0 ? cur[i - 1] : "";
       const power = prev === "**POWER HIT**", running = /too fast for you/.test(prev);
@@ -836,6 +871,12 @@
         f.rounds++; // every fight round starts with the enemy's attack
         if (power) continue;
         if (f.n >= 8 && v >= 2 * f.max && v > f.max + 2) continue; // a power hit whose label scrolled out of the box
+        // 3.23: the same before eight hits are known (after a restart the first hit seen from a kind was a 4,794
+        // power hit without its label, and the bot ran from that kind from then on): a hit far above everything
+        // seen at this rank is a power hit; when nothing is known yet, one of 300 and more that is also a fifth of
+        // the maximum health.
+        const known = Math.max(f.max, rankMaxHit);
+        if (f.n < 8 && (known > 0 ? v > 6 * known + 20 : (v >= 300 && hpMax > 0 && v >= 0.2 * hpMax))) continue;
         f.n++; f.sum += v; f.max = Math.max(f.max, v);
         rankMaxHit = Math.max(rankMaxHit, v);
       } else if ((m = line.match(/^The (Level \d+ .+?) misses you!/))) {
@@ -946,7 +987,13 @@
       return { el: links["[drop]"], label: "Item: drop " + name };
     }
     if (!links["[use]"]) return null;
-    if ((BOT.itemNoCardUse || []).some((n) => n.toLowerCase() === name.toLowerCase())) return null;   // 3.17
+    if (BOT.cardUse !== true) return null;   // 3.23: the card's [use] is left alone (see cardUse)
+    if ((BOT.itemNoCardUse || []).some((n) => n.toLowerCase() === name.toLowerCase())) {   // 3.17
+      // 3.21: one test, once per browser profile: press [use] on a single Lottery Ticket from the card, to see whether
+      // that click is what makes the [use] link stop answering (the owner said yes to this on 2026-12-15).
+      if (!(BOT.lotteryCardTest && /^lottery ticket$/i.test(name) && !all._lottoTest)) return null;
+      all._lottoTest = { at: new Date().toISOString(), rank };
+    }
     if (HEAL_ITEM.test(name) && !needsHeal) return null;
     // pressed twice and it is still on the card: leave this one alone. 3.16: once four clicks in a row brought no
     // "You use the ..." line, one click per carried item is enough to see whether [use] answers again.
@@ -1046,7 +1093,7 @@
       // 3.18: kinds listed in findUseKinds are used this way at every find, without waiting for dead [use] clicks
       const always = (BOT.findUseKinds || []).some((n) => n.toLowerCase() === String(held || "").toLowerCase());
       if (useCur && held && (heldUsable || BOT.keepPermanentItems === false) &&
-          (always || ((all._dead || 0) >= 4 && (F[rankHere] || 0) < (BOT.findUseMax == null ? 4 : BOT.findUseMax)))) {
+          (always || ((BOT.cardUse !== true || (all._dead || 0) >= 4) && (F[rankHere] || 0) < (BOT.findUseMax == null ? 4 : BOT.findUseMax)))) {   // 3.23: with the card link off there are no dead clicks to wait for
         F[rankHere] = (F[rankHere] || 0) + 1; writeJson(ITEM_TESTS_KEY, all);
         patchBot({ findUseTried: true, itemTry: { name: held, n: 9 }, itemClickAt: Date.now(), itemBare: 0, itemBackTries: 0 });
         return go(useCur, "Item: Use Current Item (" + held + ")");
@@ -1071,7 +1118,10 @@
       if (!s.stasisSeenAt) {
         // A new death. One from an enemy POWER HIT (rare: one hit x the top of its damage range) is bad luck that better
         // gear barely changes, so it doesn't count toward the brake or the promotion rule.
-        const powerDeath = /\*\*POWER HIT\*\*\s*\n?\s*The .+? hits you with[\s\S]{0,300}has killed you/.test(text);
+        // 3.22: an "Until Death" page shows only the outcome, never the hits: a death there cannot be told from a
+        // power hit (from high health it can be nothing else), so it does not count toward the brake either.
+        const powerDeath = /\*\*POWER HIT\*\*\s*\n?\s*The .+? hits you with[\s\S]{0,300}has killed you/.test(text) ||
+          (BOT.untilDeath && /has killed you/.test(text) && !/hits you with/.test(text));
         if (powerDeath) {
           patchBot({ stasisSeenAt: seen, powerDeaths: (s.powerDeaths || 0) + 1 });
           return { wait: 15000, note: "Killed by a power hit (bad luck), waiting out stasis" };
@@ -1115,13 +1165,23 @@
       // Running now (even from full HP) beats taking those hits and running later.
       const losing = !!hp && biggest > 0 && roundsToKill != null &&
         hp.hp - roundsToKill * avgHit <= BOT.runWhenHitsLeft * biggest;
-      const avoid = enemy && (BOT.alwaysRunFrom || []).some((n) => n.toLowerCase() === enemy.toLowerCase());
+      // 3.22: fightOnly (when not empty) turns the run list around: every enemy that is not on it is run from
+      const avoid = enemy && ((BOT.alwaysRunFrom || []).some((n) => n.toLowerCase() === enemy.toLowerCase()) ||
+        ((BOT.fightOnly || []).length > 0 && !(BOT.fightOnly || []).some((n) => n.toLowerCase() === enemy.toLowerCase())));
       // a fight your weapon can barely scratch: not worth the clicks
       const tooLong = f && f.rounds >= 3 && f.myN >= 3 && enemyHp != null &&
         (!myHit || enemyHp / myHit > (BOT.maxRounds || 20));
       const forData = !!BOT.fightForData;
       if (run && (avoid || (tooLong && !forData)) && !canFinish) return go(run, L.run);
       if (run && !healBlocked && !canFinish && !canOutlast && (danger || (losing && !forData) || low(BOT.runBelowPct))) return go(run, L.run);
+      // 3.20: "Until Death" settles the whole fight in one click (the page then shows only the outcome). Only for an
+      // enemy whose numbers are known from ordinary fights, never one on the run list, and only with health to
+      // spare: more than untilDeathMargin times what its biggest hit every round would cost until it is dead.
+      if (BOT.untilDeath && !avoid && !tooLong && !forData && f && f.rounds >= 3 && f.myN >= 3 && f.n >= 3 &&
+          !!hp && biggest > 0 && roundsToKill != null && hp.hp > (BOT.untilDeathMargin || 2) * roundsToKill * biggest) {
+        const ud = btn("untilDeath");
+        if (ud) return go(ud, L.untilDeath);
+      }
       return go(b, L.attack);
     }
 
@@ -1425,6 +1485,7 @@
   function handleCommand() {
     const c = readJson(COMMAND_KEY, null);
     if (!c || !c.id || c.id === localStorage.getItem(COMMAND_DONE_KEY)) return;
+    if (c.cmd === "kick") return;   // 3.23: for the outer page's watchdog
     localStorage.setItem(COMMAND_DONE_KEY, c.id);
     if (c.cmd === "start") patchBot({ running: true, repeats: 0, hist: [], lastSig: null, status: "Started remotely", deathLog: [] });
     else if (c.cmd === "stop") patchBot({ running: false, status: "Stopped remotely" });
@@ -1833,9 +1894,80 @@
   function isGameTab() {
     try { return !!rootWin.document.querySelector("frame[name=Feature], iframe[name=Feature]"); } catch (e) { return false; }
   }
+  // ---------- 3.23: heartbeat and watchdog ----------
+  // The loop lives in the game's main frame and starts over with every page. On 2026-12-16 a page came up (an
+  // Anti-Bot page after an item click) on which it never started: nothing played, wrote status or took commands
+  // for hours. Now the loop leaves a heartbeat in the tab's sessionStorage, and the copy of this script in the
+  // game's OUTER page (which never reloads) watches it: when the bot is running and the heartbeat is older than
+  // watchdogMs, or on the remote command {"cmd": "kick"}, the outer page plays the same steps itself, slowly,
+  // until a new page's own loop is heard again. It also writes "tl-watchdog" to localStorage every few seconds,
+  // so a check-in can tell a silent game page from a dead tab.
+  const BEAT_KEY = "tl-loop-beat", WATCHDOG_KEY = "tl-watchdog";
+  const beat = (who) => { try { sessionStorage.setItem(BEAT_KEY, JSON.stringify({ who, t: Date.now() })); } catch (e) {} };
+  const readBeat = () => { try { return JSON.parse(sessionStorage.getItem(BEAT_KEY)) || null; } catch (e) { return null; } };
+  const plainSleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  function featureInfo() {
+    try {
+      const fr = rootWin.document.querySelector("frame[name=Feature], iframe[name=Feature]");
+      if (!fr) return null;
+      const d = fr.contentDocument;
+      if (!d) return { reachable: false };
+      const t = d.body ? (d.body.innerText || "") : "";
+      return { reachable: true, ready: d.readyState, len: t.length, captcha: BOT.captchaPattern.test(t), form: !!d.querySelector("form[name=Form]") };
+    } catch (e) { return { reachable: false, error: String(e).slice(0, 80) }; }
+  }
+  function writeWatch(takeover) {
+    let b = null, s = {};
+    try { b = readBeat(); s = botState(); } catch (e) {}
+    writeJson(WATCHDOG_KEY, { v: VERSION, t: new Date().toISOString(), beatAge: b ? Date.now() - b.t : null, who: b ? b.who : null,
+      running: !!s.running, takeover: !!takeover, runs: s.watchdogRuns || 0, feature: featureInfo() });
+  }
+  async function fallbackLoop(kicked) {
+    let lastAct = Date.now();
+    if (kicked && !botState().running) patchBot({ running: true, repeats: 0, hist: [], lastSig: null, deathLog: [] });
+    patchBot({ status: kicked ? "Watchdog: kicked remotely, the outer page plays on" : "Watchdog: the game page went quiet, the outer page plays on",
+      watchdogRuns: (botState().watchdogRuns || 0) + 1 });
+    for (;;) {
+      const b = readBeat();
+      if (b && b.who === "feature" && b.t > lastAct) return;   // a page's own loop is at work again
+      beat("top"); writeWatch(true);
+      try { handleCommand(); } catch (e) {}
+      try { writeStatus(); } catch (e) {}
+      const s = botState();
+      if (!s.running && !s.stepOnce) return;
+      let extra = 0;
+      const actStart = Date.now();
+      try { extra = await step(); } catch (e) { stopBot("error: " + e.message); }
+      lastAct = actStart;   // any heartbeat of a page's own loop after this click ends the takeover
+      // slowly: a new page's own loop gets four seconds to report before the outer page clicks again
+      await plainSleep(Math.max(4000, extra || 0));
+    }
+  }
+  async function watchdog() {
+    let since = Date.now();
+    for (;;) {
+      await plainSleep(5000);
+      let b = null, s = {}, kick = false;
+      try { b = readBeat(); s = botState(); } catch (e) {}
+      try {
+        const c = readJson(COMMAND_KEY, null);
+        if (c && c.cmd === "kick" && c.id && c.id !== localStorage.getItem(COMMAND_DONE_KEY)) { localStorage.setItem(COMMAND_DONE_KEY, c.id); kick = true; }
+      } catch (e) {}
+      const game = isGameTab();
+      const age = Date.now() - Math.max(b ? b.t : 0, since);
+      if (game) writeWatch(false);
+      if (!game) continue;
+      const limit = Number(readJson(SETTINGS_KEY, {}).watchdogMs) || BOT.watchdogMs || 90000;
+      if (!(kick || (s.running && age > limit))) continue;
+      try { await fallbackLoop(kick); } catch (e) {}
+      since = Date.now();
+    }
+  }
+
   async function botLoop() {
     for (;;) {
       if (!isGameTab()) { try { await handleCheckinRequest(); } catch (e) {} await sleep(1000); continue; }
+      beat("feature");
       try { handleAutostart(); } catch (e) {}
       try { handleLevelStart(); } catch (e) {}
       try { handleCommand(); } catch (e) {}
@@ -1981,6 +2113,8 @@
       setTimeout(keepBadge, 300);
       setInterval(keepBadge, 1000);
       botLoop();
+    } else if (isTop) {
+      watchdog();   // 3.23: the game's outer page watches the game page's loop
     }
   });
 })();
