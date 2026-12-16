@@ -1163,19 +1163,15 @@
     // Here it works the same as outside a fight.
     if (recordTurn()) return;
     if (item.effect === "heal") {
-      if (state.hp >= state.maxHp) {
-        // NOT RECORDED: a healing item used at full health. Refusing it with this line is a guess; the original
-        // may use the item up anyway.
-        log("You are already at full health.", "white");
-      } else {
-        state.hp = Math.min(state.maxHp, state.hp + item.value);
-        // VERIFIED for all three healing items seen: "You use the Light Stimpak..." then "Yummmm! Much better!";
-        // health rises by the item's amount (Light Stimpak 663 -> 913 = 250), capped at the maximum (Turkey
-        // Dinner 508 -> 995 of 995), and the item is gone.
-        log(`You use the ${item.name}...`, "white");
-        if (item.useLine) log(item.useLine, "white");
-        state.itemId = null;
-      }
+      // VERIFIED for all three healing items seen: "You use the Light Stimpak..." then "Yummmm! Much better!";
+      // health rises by the item's amount (Light Stimpak 663 -> 913 = 250), capped at the maximum (Turkey
+      // Dinner 508 -> 995 of 995), and the item is gone.
+      // VERIFIED at full health too (Medium Stimpak at 995/995): the same two lines, health unchanged, item gone.
+      // The original does not refuse; the item is simply spent.
+      state.hp = Math.min(state.maxHp, state.hp + item.value);
+      log(`You use the ${item.name}...`, "white");
+      if (item.useLine) log(item.useLine, "white");
+      state.itemId = null;
     } else if (item.effect === "lottery") {
       // VERIFIED (five tickets at Staff Sergeant): "You use the Lottery Ticket..." / "You feel 95 credits richer!",
       // and the prize is added to the BANK, not to the credits on hand. Prizes seen: 42, 95, 425, 604, 995.
@@ -1351,15 +1347,19 @@
       return;
     }
     const perHp = (CFG.buyLifeCostBase || 3) + state.rankIndex; // VERIFIED at every rank up to Staff Sergeant (9 a point)
-    // One click buys the whole remaining amount. RECORDED: eight purchases. Six bought everything on offer, among
-    // them a Specialist with only 61 HP who got all 60 points (so the earlier "at most 80% of current HP" idea is
-    // wrong). Two bought less, with 5,000 credits on hand, and nothing explains them yet: 203 of 240 at Sergeant
-    // (254 HP at the time) and 240 of 480 at Staff Sergeant (386 HP). A second click bought the rest at Sergeant.
-    const buyHp = remainingHp;
+    // One click buys at most a fixed number of points, set by the rank (ranks.js, buyLifePerClick). VERIFIED on two
+    // accounts with different health and money at the time: Sergeant 203 then 37 (of 240), Staff Sergeant 240 then
+    // 240 (of 480); on one account: Master Sergeant 279, 279, 279, 123 (of 960). Up to Corporal the whole amount
+    // came in one click (Specialist 60, Corporal 120), so those ranks carry no limit here. Where 203, 240 and 279
+    // come from is not known; ranks above Master Sergeant have no recorded limit yet and buy everything at once.
+    const perClick = rank.buyLifePerClick || remainingHp;
+    const buyHp = Math.min(remainingHp, perClick);
     const cost = buyHp * perHp;
     if (state.credits < cost) {
-      // Not recorded live: what the original does when you cannot afford the click.
-      log(`You don't have enough credits (${cost}).You can still buy ${remainingHp} more HP for more ${remainingHp * perHp} credits`, "white");
+      // VERIFIED at Staff Sergeant with 480 points missing and 1,533 credits: "You don't have enough credits
+      // (2160).You can still buy 240 more HP for more 2160 credits" - the offer is this click's amount, and
+      // nothing is bought (no part purchase with the money you do have).
+      log(`You don't have enough credits (${cost}).You can still buy ${buyHp} more HP for more ${buyHp * perHp} credits`, "white");
       saveAccounts();
       render();
       return;
@@ -1368,8 +1368,11 @@
     state.maxHp += buyHp; // VERIFIED: raises max HP only, does not heal you
     log(`You pay ${cost} credits.`, "white");
     const left = remainingHp - buyHp;
-    // VERIFIED wording, seen after the partial purchase at Sergeant
-    if (left > 0) log(`You can still buy ${left} more HP for more ${left * perHp} credits`, "white");
+    // VERIFIED: the line names what the NEXT click buys, not everything that is left. At Master Sergeant, with 681
+    // points still missing, it read "You can still buy 279 more HP for more 2790 credits" (then again with 402
+    // missing, then "123 more HP for more 1230 credits"). Sergeant: "37 more HP for more 296 credits".
+    const next = Math.min(left, perClick);
+    if (left > 0) log(`You can still buy ${next} more HP for more ${next * perHp} credits`, "white");
     saveAccounts();
     render();
   }

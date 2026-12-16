@@ -248,6 +248,22 @@ put the kind that caused them into `alwaysRunFrom`. When done: delete both keys 
 
 At each check-in: kills, rewards and my shot range for the four kinds; deaths split into power and ordinary.
 
+### Phase 5: Master Sergeant (promoted 2026-12-15 17:30 local, 22:30:51Z)
+
+Facts from the promotion: card says "Master Sergeant"; experience needed 2,654,450; Buy Life 10 a point, 279 points a
+click (279, 279, 279, 123), cap 1,955; hospital 4 a point (drug name Tolorophine-A7). First enemy Level 4 Overlord
+(Psychic Attack, 11 through the Seige Tank Armor).
+
+Settings at the start: Vulcan + Seige Tank Armor, normal speed (`tl-bot-speed` = "normal"), `autoPromote` false,
+`promoteFromRank` "", `alwaysRunFrom` ["Level 3 Dragoon"] (a Staff Sergeant kind; harmless here), `findUseMax` 40,
+`findUseKinds` ["Lottery Ticket"], `dropTest` true (each item kind is dropped once at this rank).
+
+Order of work, as at every rank (Phase 4): 1,000 searches for the enemy list, cards, rewards and which kinds get
+through armor 45; then the kills of kinds the bot runs from (as in Phase 4a) and the armor sampling for damage
+ranges; every item kind looked at, used and dropped at this rank; then the Phase 3 checklist. The bot's brake
+(3 ordinary deaths in 50 searches) applies: if it trips twice, leave the bot stopped and tell the owner.
+Counting: this rank's report count needs no correction (bot 3.18 from the first search).
+
 ## Known facts for decisions
 
 - Armor values: Standard 3, Advanced 6, Firebat 12, L1 Energy Shield 5 + halves, Vulture 20, Goliath 35, Seige Tank 45.
@@ -775,4 +791,40 @@ At each check-in: kills, rewards and my shot range for the four kinds; deaths sp
   995). **BOT 3.18 LIVE since 20:27Z** (full mock run first: logs318 equal to logs317): 3.18 = 3.17 + setting
   `findUseKinds` (item kinds used through Use Current Item at every find, without the `_dead` >= 4 wait); set to
   ["Lottery Ticket"] at 20:28Z. Other settings unchanged (findUseMax 40, dropTest false, autoPromote false).
+- 16:04 (21:04Z): report count 3,952 (true 4,175), +91 searches, 57 kills, 2 deaths, both power hits (Level 4
+  Mutalisk 20:29Z, Level 2 Wounded Dragoon 20:55Z): 67 true = 64 power + 3 ordinary. Bank 2,707,524. Report lastId
+  123,443. Lottery prizes 934 (20:36Z) and 94 (20:46Z): eight so far 42, 94, 95, 248, 425, 604, 934, 995. Light
+  Stimpak 614 -> 864. Rank still held at Staff Sergeant for more prizes.
 
+- 16:36 (21:36Z): report count 4,060 (true 4,283), +108 searches, 64 kills, 1 death, a power hit (Level 2 Wounded
+  Dragoon 21:17Z): 68 true = 65 power + 3 ordinary. Bank 2,757,974. Report lastId 124,609. Lottery prizes 773, 183,
+  880, 740: twelve so far 42, 94, 95, 183, 248, 425, 604, 740, 773, 880, 934, 995. Medium Stimpak used through "Use
+  Current Item" at 995/995 (21:33Z, id 124,454): same two lines, health unchanged, item spent. Card [use] still dead.
+  Rank still held at Staff Sergeant for more prizes.
+- 17:10 (22:10Z): report count 4,142 (true 4,365), +82 searches, 57 kills, 2 deaths, both power hits by a Level 3
+  Overlord (21:38Z, 21:50Z): 70 true = 67 power + 3 ordinary. Bank 2,794,888. Report lastId 125,510. Lottery prizes
+  383 and 792: fourteen so far 42, 94, 95, 183, 248, 383, 425, 604, 740, 773, 792, 880, 934, 995. Card [use] still
+  dead. Rank still held at Staff Sergeant for more prizes.
+- 17:32 (22:32Z): last Staff Sergeant stretch 61 searches, 36 kills, no deaths; Staff Sergeant closed at report
+  count 4,203 (true 4,426), 70 deaths true (67 power + 3 ordinary), bank 2,815,010, lastId 126,302. PROMOTED to
+  Master Sergeant at 22:30:51Z (ids 126,325-126,339): exp line 90,697,640 / 2,654,450; Buy Life 279 + 279 + 279 + 123
+  at 10 a point, cap 1,955; hospital 4 a point. autoPromote false again, speed normal, dropTest true. Phase 5.
+- 17:42 (22:42Z): Master Sergeant, report count 18 searches, 10 kills, no deaths, bank 2,813,668, lastId 126,593.
+  Eight kinds met: Level 4 Overlord (5-24), Level 4 and Level 6 Hydralisk, Level 3 Guardian (60-66), Level 4 Mutalisk
+  (20-29), Level 3 Wounded Dragoon (37), Level 4 Rogue Wraith Fighter, Level 3 Dragoon (run from); kills pay
+  1,214-1,253 credits. The bot showed "Stopped by you" (last click 22:40:37Z); started again 22:41:50Z.
+- 18:14 (23:14Z): Master Sergeant, report count 226 searches (+208), 136 kills, 2 deaths, both power hits (Level 3
+  Wounded Dragoon 22:48Z, Level 4 Overlord 23:14Z). Bank 2,900,147. Report lastId 129,851. Eleven kinds (new: Level 5
+  Hydralisk, Level 5 Mutalisk, Level 4 Wounded Dragoon); kills pay 1,200-1,290. The bot runs from Level 3 Dragoon
+  (setting) and mostly from Level 3 Guardian (59-68 a hit; 1 kill in 18). All four item kinds looked at, used and
+  dropped at this rank. Lottery prizes 901, 772, 849. Speed fast since the browser restart at 22:44Z (recorder ids
+  start at 126,606).
+- 18:46 (23:46Z): Master Sergeant, report count 359 searches (+133), 81 kills, 3 deaths, all power hits (Level 3
+  Wounded Dragoon twice, Level 4 Rogue Wraith Fighter): 5 at this rank, 0 ordinary. Bank 2,966,470. Report lastId
+  131,593. NEW ITEM KIND at 23:43:51Z (id 131,299): "You have found a uncommon Poor Rejuvenator."; card "[?] [drop]"
+  (permanent); [?] "Restores 100 HP per second"; health +100 a click at one click a second, up to the maximum. The
+  bot keeps it and no longer picks up one-use items (Lottery prizes at this rank end at four: 168, 772, 849, 901).
+- 19:21 (00:21Z): Master Sergeant, report count 475 searches (+116), 72 kills, 3 deaths, all power hits (Level 3
+  Wounded Dragoon, Level 5 Mutalisk, Level 4 Rogue Wraith Fighter): 8 at this rank, 0 ordinary. Bank 3,053,450.
+  Report lastId 132,902. Poor Rejuvenator still carried; it restores 100 a second by the clock (2 s between pages =
+  +200), up to the maximum. Hospital quirk after a revival: "You pay 1 credits. (for 0 HP)".

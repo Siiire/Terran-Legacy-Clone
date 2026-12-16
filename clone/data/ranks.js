@@ -21,13 +21,17 @@ window.TL_DATA.ranks = [
   // VERIFIED live 2026-12-14: "You are now a Sergeant". One Buy Life click paid 1,624 credits for +203 HP (8 a point)
   // and left "You can still buy 37 more HP for more 296 credits": cap 515. 234,339 experience to the next rank.
   // The hospital charged 3 a point. 1,321 kills paid 495-575 credits (the enemy list in enemies.js has each kind's own range).
-  { name: "Sergeant",            maxHpCap: 515,      expNext: 234339,       enemyTier: 5,  creditBase: 535,   creditSpread: 80, verified: true },
+  // buyLifePerClick: one Buy Life click buys at most this many points (203, then the last 37). Seen on two accounts.
+  { name: "Sergeant",            maxHpCap: 515,      buyLifePerClick: 203, expNext: 234339,       enemyTier: 5,  creditBase: 535,   creditSpread: 80, verified: true },
   // VERIFIED live 2026-12-15: "You are now a Staff Sergeant". Experience line 836,690. One Buy Life click paid 2,160
   // credits for +240 HP (9 a point) and left "You can still buy 240 more HP for more 2160 credits": cap 995, not
   // the 1,000 of an old forum note. The hospital charged 3.5 a point. Kills paid 880-971 credits.
-  { name: "Staff Sergeant",      maxHpCap: 995,      expNext: 836690,       enemyTier: 6,  creditBase: 925,   creditSpread: 92, verified: true  },
-  // VERIFIED: Master Sergeant = 2000 HP
-  { name: "Master Sergeant",     maxHpCap: 2000,     expNext: 4500000,      enemyTier: 7,  creditBase: 1050,  creditSpread: 400, verified: true  },
+  // buyLifePerClick: 240 a click (240, then 240). Seen on two accounts.
+  { name: "Staff Sergeant",      maxHpCap: 995,      buyLifePerClick: 240, expNext: 836690,       enemyTier: 6,  creditBase: 925,   creditSpread: 92, verified: true  },
+  // VERIFIED live 2026-12-15: "You are now a Master Sergeant". Experience line 2,654,450. Buy Life 10 a point in
+  // clicks of 279 (279, 279, 279, then the last 123): cap 1,955, not the 2,000 assumed before. The hospital quoted
+  // 4,648 for 1,162 points (4 a point). Rewards and enemies at this rank are not measured yet.
+  { name: "Master Sergeant",     maxHpCap: 1955,     buyLifePerClick: 279, expNext: 2654450, enemyTier: 7,  creditBase: 1050,  creditSpread: 400, verified: true  },
   { name: "Sergeant Major",      maxHpCap: 4200,     expNext: 15000000,     enemyTier: 8,  creditBase: 1550,  creditSpread: 550, verified: false },
   // VERIFIED: Warrant Officer = 7620 HP, expNext 47304728
   { name: "Warrant Officer",     maxHpCap: 7620,     expNext: 47304728,     enemyTier: 9,  creditBase: 2200,  creditSpread: 700, verified: true  },

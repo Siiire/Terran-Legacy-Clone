@@ -1,4 +1,4 @@
-TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.39, ZERO NODE)
+TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.41, ZERO NODE)
 ==========================================================================
 
 HOW TO RUN
@@ -7,6 +7,23 @@ Extract this ZIP and double-click `index.html` in any browser.
 No Node, Python, or web server required!
 Default account: User ID `marine` (blank password), or click "Create a new character".
 Any v1 or v2 localStorage saves are migrated automatically.
+
+WHAT'S NEW IN v3.41 (Master Sergeant as recorded)
+------------------------------------------------
+- Master Sergeant: maximum health 1,955 (was 2,000), 2,654,450 experience to the next rank (was 4,500,000),
+  Buy Life in clicks of 279 (279, 279, 279, then 123) at 10 credits a point. All from the live promotion.
+- The line after a part purchase names what the next click buys ("You can still buy 279 more HP for more 2790
+  credits" with 681 points missing); v3.40 already did this as a guess, now it is confirmed.
+
+WHAT'S NEW IN v3.40 (Buy Life in steps, and a heal at full health)
+-----------------------------------------------------------------
+- Buy Life buys at most a fixed number of points per click at Sergeant (203, then the last 37) and at Staff
+  Sergeant (240, then 240), as recorded on two accounts. Lower ranks still get everything in one click. After a
+  part purchase the page says "You can still buy 37 more HP for more 296 credits".
+- Without enough credits for the click nothing is bought and the page says "You don't have enough credits
+  (2160).You can still buy 240 more HP for more 2160 credits" (recorded wording).
+- A healing item used at full health is spent like any other use: same two lines, no health gained. The original
+  does this (recorded with a Medium Stimpak at 995/995); the refusal line of v3.35 to v3.39 was a guess and is gone.
 
 WHAT'S NEW IN v3.39 (Lottery Ticket and Stimpaks as recorded)
 ------------------------------------------------------------

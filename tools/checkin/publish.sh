@@ -26,8 +26,8 @@ cp $O/bot/tampermonkey-loader.user.js bot/
 # the campaign bot is the 3.14 build (3.15 is 3.13 plus item handling, without the campaign mode)
 cp /home/claude/out/terran-legacy-recorder-3.14.user.js bot/terran-legacy-bot-campaign.js
 cp $O/bot/tampermonkey-loader-campaign.user.js $O/bot/CAMPAIGN-SETUP.md bot/
-# level mode (second account, 3.17): the levelling build, its loader and the setup guide
-cp /home/claude/out/terran-legacy-recorder-3.17.user.js bot/terran-legacy-bot-level.js
+# level mode (second account, 3.22): the levelling build, its loader and the setup guide
+cp /home/claude/out/terran-legacy-recorder-3.22.user.js bot/terran-legacy-bot-level.js
 cp $O/bot/tampermonkey-loader-level.user.js $O/bot/LEVEL-SETUP.md bot/
 cp $O/tools/tl_analyze.py $O/tools/captcha-rebuild.py $O/tools/captcha-letters.json tools/
 cp /home/claude/work/remote/{digest_core.js,make_digest_js.py,power_survey.js,power_context.js,rng_rounds.js,checkin_core.js,campaign.js,build_314.py,RUNBOOK.md,publish.sh} tools/checkin/
@@ -39,6 +39,8 @@ sed -i 's#C:/Users/[^/]*/Documents#C:/Users/YOU/Documents#' bot/tampermonkey-loa
 grep -rIl -i 'users[/\\]seb' . --exclude-dir=.git --exclude=publish.sh | xargs -r sed -i 's#\([Uu]sers[/\\]\)seb#\1YOU#g'
 grep -rIl -i 'marine\|MARINE' . --exclude-dir=.git | xargs -r sed -i 's/marine/marine/gI; s/MARINE/MARINE/gI'
 if grep -rIn -i 'users[/\\]\+seb\|\bc_test\b\|name="PASS" value="[^"x\[]' . --exclude-dir=.git --exclude=publish.sh | head -3 | grep .; then echo "STOP: personal detail found"; exit 1; fi
+# the owner sometimes edits files on GitHub: take their commits first (never force)
+git stash -q -u && git pull -q --rebase origin main && git stash pop -q
 git add -A
 if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
 git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit -q -m "$1" ${2:+-m "$2"}

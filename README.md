@@ -27,8 +27,8 @@ code: the recorder and autoplayer, the analyzer and the clone's updates.
 It is also automated. While the autoplayer plays the live game, Claude checks
 the recorded data every 30 minutes, updates the clone when a measurement
 changes, and commits the result here. Commits authored by "Claude" are made
-that way, without a manual review of each one. See logs/checkins/ for what
-each check-in found.
+that way, without a manual review of each one. See logs/checkins/ for a
+recap of the recorded play with each clone update.
 
 ## What's here
 
@@ -54,7 +54,8 @@ Updated 2026-12-15. Clone version: 3.39.
 | Corporal | Measured: 2,669 searches, ten enemy kinds, every kind with kills, rewards and damage range. |
 | Sergeant | Measured: 2,350 searches, eleven enemy kinds, every kind with kills, rewards and damage range. |
 | Staff Sergeant | Measured: about 2,200 searches, eleven enemy kinds (three new: Level 3 Dragoon, Level 4 Wounded Dragoon, Level 4 Rogue Wraith Fighter), every kind with kills, rewards and damage range. Maximum HP 995, Buy Life 9 credits a point, hospital 3.5 a point, enemy HP seven times the base, 880-971 credits a kill. Last checks before the promotion. |
-| Master Sergeant and above | Not reached yet. The clone uses estimates there. |
+| Master Sergeant | Reached 2026-12-15. Recorded at the promotion: maximum HP 1,955, Buy Life 10 credits a point in clicks of 279, hospital 4 a point, 2,654,450 experience to the next rank. Enemies and rewards are being measured; the clone still uses estimates for them. |
+| Sergeant Major and above | Not reached yet. The clone uses estimates there. |
 
 Measured from live play and built into the clone:
 
@@ -64,11 +65,18 @@ Measured from live play and built into the clone:
 - experience and credits per kill for every enemy kind up to Staff Sergeant, including the ones the recording used to run from;
 - weapons up to the Vulcan Cannon and armor up to the Seige Tank Armor, including energy shields, weapons that are
   weak against ground or air targets, and power hits in both directions;
-- hospital and Buy Life prices, maximum HP per rank up to Staff Sergeant (995), experience needed per rank;
+- hospital and Buy Life prices, maximum HP per rank up to Master Sergeant (1,955), experience needed per rank;
 - what the Wastelands hand out besides fights (Visa and Amex cards, signs, the cave to the Forbidden Armor Locker)
   and how often;
 - the base pages: the Dark Corner is a bounty service and opens at Corporal, as does the MP Arena; the Barracks
   with its Flirt, News, Top Marines, Pager and Casino pages.
+
+New in version 3.41: Master Sergeant as recorded at the live promotion: maximum HP 1,955 (the clone had 2,000),
+2,654,450 experience to the next rank, Buy Life in clicks of 279.
+
+New in version 3.40: Buy Life comes in steps at the higher ranks, as recorded on two accounts (Sergeant 203 points,
+then the last 37; Staff Sergeant 240, then 240), with the original's lines for a part purchase and for too little
+money. A healing item used at full health is spent without effect, as in the original (the clone used to refuse it).
 
 New in version 3.39: the Lottery Ticket and the Stimpaks as recorded. A ticket prints "You use the Lottery
 Ticket..." / "You feel 425 credits richer!" and pays its prize into the bank (five prizes recorded, 42 to 995);
@@ -104,16 +112,16 @@ account's no-armor pass through Private First Class, which confirmed the ranges 
 
 Carried items start to drop at Staff Sergeant, about one search in thirteen (none dropped in more than 6,000
 searches from Recruit to Sergeant). Seen so far: Medium Stimpak, Light Stimpak, Lottery Ticket and Turkey Dinner w/
-Potatoes; a marine carries one at a time. The clone hands out these four in the measured proportions. What they do
-when used is not recorded yet.
+Potatoes; a marine carries one at a time. The clone hands out these four in the measured proportions. The Stimpaks and
+the Turkey Dinner heal 250, 500 and 750; a Lottery Ticket pays a prize into the bank.
 
 Not seen in live play yet: the hidden weapon shop, betting in the Casino, sending pages, fights in
-the MP Arena, and every rank above Staff Sergeant.
+the MP Arena, and every rank above Master Sergeant.
 
-Open questions: how much one Buy Life click can buy (six recorded purchases bought everything on offer, two
-bought less with money to spare, and no rule explains both), the range of the Lottery Ticket's prize (five recorded), why the card's [use] link stopped answering on the
-recording account after three uses while "Use Current Item" on the find page still works, what a healing item does
-at full health, what [use] and [drop] do during a fight, and how often enemy power hits come. Settled by a second test: the Dark Corner keeps half of the bounty as its fee.
+Open questions: where the Buy Life step sizes come from (203 a click at Sergeant, 240 at Staff Sergeant, 279 at
+Master Sergeant, everything in one click below Sergeant) and what they are at higher ranks, the range of the Lottery Ticket's prize (thirteen
+recorded, 29 to 995), why the card's [use] link stopped answering on the recording account after three uses while
+"Use Current Item" on the find page still works, what [use] and [drop] do during a fight, and how often enemy power hits come. Settled by a second test: the Dark Corner keeps half of the bounty as its fee.
 
 This is a fan preservation project and is not affiliated with NetNexus or
 Blizzard Entertainment.

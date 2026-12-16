@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Terran Legacy Recorder + Autoplayer
 // @namespace    tl-clone-research
-// @version      3.17
+// @version      3.22
 // @description  Saves every Terran Legacy page you load and can play the Wastelands loop for you (search, fight, heal, repeat) so the log fills up on its own. Reads the bot-killer captcha once it has learned the letters from you.
 // @match        *://netnexus.com/*
 // @match        *://*.netnexus.com/*
@@ -69,6 +69,15 @@
     healRetryMinutes: 15,          // if healing does nothing (no credits), stop trying for this long,
                                    // or until your credits go up, whichever comes first
     pickUpItems: false,            // Wastelands item finds: true = pick up, false = leave it
+    fightOnly: [],                 // 3.22: when not empty, fight only these enemies and run from all others
+    // level mode at the target rank: the enemies worth fighting for money. A death costs five minutes; Mutalisks,
+    // Guardians and Wounded Dragoons have power hits that kill at any health (about 1 fight in 20 to 25), the
+    // Overlord's mostly stay under full health and Hydralisks hardly have any.
+    levelFightOnly: ["Level 3 Overlord", "Level 5 Hydralisk", "Level 4 Hydralisk", "Level 3 Hydralisk"],
+    levelHealBelowPct: 85,         // ...and stay near full health, so that an Overlord's power hit is survived
+    lotteryCardTest: false,        // 3.21: press [use] on ONE Lottery Ticket from the card although it is on itemNoCardUse
+    untilDeath: false,             // 3.20: settle a fight with one "Until Death" click when it is safely winnable
+    untilDeathMargin: 2,           // ...= health above this many times (rounds still needed x the enemy's biggest hit)
     // 3.17 level mode (second account; on when localStorage "tl-level-on" is "1", set by the levelling loader):
     // promote straight up to levelTarget, wearing levelArmor from Corporal on, then stay there and earn money.
     levelTarget: "Staff Sergeant", // the rank to stop at (the main account's measured rank: best known income, arena open)
@@ -77,6 +86,7 @@
     itemNoCardUse: [],             // item kinds whose card [use] link is never pressed (level mode: the Lottery Ticket)
     keepPermanentItems: true,      // 3.17: never drop, "Use Current Item" or replace an item whose card has no [use] link
     dropTest: true,                // 3.16: press [drop] once per item kind per rank and record what the page says
+    findUseKinds: [],              // 3.18: item kinds to use through "Use Current Item" at every find, e.g. ["Lottery Ticket"]
     findUseMax: 4,                 // 3.16: tries of the find page's "Use Current Item" per rank while [use] answers nothing
     useItems: true,                // 3.15: look at each item kind once per rank ([?]) and use what can be used ([use])
     autoPromote: false,            // true = go to TRAINING > PROMOTION when the game says you've earned one,
@@ -107,6 +117,7 @@
       training: ["TRAINING", "THE TRAINING CENTER", "DO TRAIN"],
       search: ["SEARCH", "SEARCH FOR AN ENEMY TO FIGHT", "DO SEARCH"],
       attack: ["ATTACK", "ATTACK THE ENEMY", "DO ATTACK"],
+      untilDeath: ["UNTIL DEATH", "DO UNTILDEATH"],
       run: ["RUN", "RUN AWAY", "DO RUN"],
       heal: ["HEAL ME", "HEAL", "RECIEVE A HEALING INJECTION", "ACT HEAL"],
       promote: ["PROMOTION", "ADVANCE RANK", "ACT PROMO", "ACT PROMOTE", "ACT PROMOTION"],
@@ -140,7 +151,7 @@
   const SETTINGS_KEY = "tl-bot-settings", PLAN_KEY = "tl-bot-plan", PLAN_STATE_KEY = "tl-bot-plan-state";
   const STATUS_KEY = "tl-bot-status", COMMAND_KEY = "tl-bot-command", COMMAND_DONE_KEY = "tl-bot-command-done";
   const GEAR_NAMES_KEY = "tl-gear-names";
-  const VERSION = "3.17";
+  const VERSION = "3.22";
   const BOT_DEFAULTS = JSON.parse(JSON.stringify(Object.fromEntries(
     Object.entries(BOT).filter(([k, v]) => k !== "labels" && !(v instanceof RegExp)))));
   const readJson = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
@@ -175,6 +186,9 @@
   }
   // The plan step in force, moving on when its time or search count is used up.
   function planNow(s, text) {
+    // 3.19: level mode follows no test plan. (A gear plan left behind by the campaign made 3.17 sell the Seige Tank
+    // Armor again right after buying it, three caves in a row.)
+    if (levelOn()) return null;
     const plan = readJson(PLAN_KEY, null);
     if (!plan || !Array.isArray(plan.steps) || !plan.steps.length) return null;
     let st = readJson(PLAN_STATE_KEY, {});
@@ -200,7 +214,7 @@
       if (!want || !have[slot]) continue;
       if (slot === "ARMOR") {
         // locker mode in this step: once the locker armor is on, the step's own armor has done its job
-        const locker = step.settings && "lockerArmor" in step.settings ? step.settings.lockerArmor : readJson(SETTINGS_KEY, {}).lockerArmor;
+        const locker = step.settings && "lockerArmor" in step.settings ? step.settings.lockerArmor : (readJson(SETTINGS_KEY, {}).lockerArmor || BOT.lockerArmor);
         const lockerName = locker ? wornName("ARMOR", locker) : null;
         if (lockerName && normName(lockerName) === normName(have[slot])) continue;
       }
@@ -225,7 +239,7 @@
   function applyLevel(text, s) {
     if (!levelOn()) { levelPhase = null; return; }
     const rank = readRank(text), i = RANK_ORDER.indexOf(rank), t = RANK_ORDER.indexOf(BOT.levelTarget);
-    BOT.maxActions = 1e9; BOT.dropTest = false; BOT.useItems = true; BOT.findUseMax = 0;
+    BOT.maxActions = 1e9; BOT.dropTest = false; BOT.useItems = true; BOT.findUseMax = 40; BOT.untilDeath = true; BOT.lotteryCardTest = true;
     if (!(BOT.itemNoCardUse || []).length) BOT.itemNoCardUse = ["Lottery Ticket"];
     if (!rank || i < 0 || t < 0) return;
     BOT.lockerArmor = BOT.levelArmor || "";
@@ -244,7 +258,11 @@
       }
     } else {
       BOT.autoPromote = false; BOT.promoteFromRank = "";
-      if (i === t) BOT.alwaysRunFrom = BOT.levelRunFrom || [];
+      if (i === t) {
+        BOT.alwaysRunFrom = BOT.levelRunFrom || [];
+        BOT.fightOnly = BOT.levelFightOnly || [];
+        if (BOT.levelHealBelowPct) BOT.healBelowPct = BOT.levelHealBelowPct;
+      }
       BOT.bankKeep = 2000; BOT.withdrawBelow = 500; BOT.bankAbove = 4000; BOT.bankTripAbove = 6000;
       levelPhase = armorOk ? "earning money" : "earning money, waiting for a cave to buy the " + want;
     }
@@ -945,7 +963,12 @@
       return { el: links["[drop]"], label: "Item: drop " + name };
     }
     if (!links["[use]"]) return null;
-    if ((BOT.itemNoCardUse || []).some((n) => n.toLowerCase() === name.toLowerCase())) return null;   // 3.17
+    if ((BOT.itemNoCardUse || []).some((n) => n.toLowerCase() === name.toLowerCase())) {   // 3.17
+      // 3.21: one test, once per browser profile: press [use] on a single Lottery Ticket from the card, to see whether
+      // that click is what makes the [use] link stop answering (the owner said yes to this on 2026-12-15).
+      if (!(BOT.lotteryCardTest && /^lottery ticket$/i.test(name) && !all._lottoTest)) return null;
+      all._lottoTest = { at: new Date().toISOString(), rank };
+    }
     if (HEAL_ITEM.test(name) && !needsHeal) return null;
     // pressed twice and it is still on the card: leave this one alone. 3.16: once four clicks in a row brought no
     // "You use the ..." line, one click per carried item is enough to see whether [use] answers again.
@@ -1042,7 +1065,10 @@
       const F = all._findUse || (all._findUse = {});
       const held = (text.match(/\(You already have an? (.+?)\. You can only carry one item\.\)/) || [])[1];
       const heldUsable = docs.some((d) => [...d.querySelectorAll("a")].some((a) => (a.textContent || "").trim().toLowerCase() === "[use]"));
-      if (useCur && held && (heldUsable || BOT.keepPermanentItems === false) && (all._dead || 0) >= 4 && (F[rankHere] || 0) < (BOT.findUseMax == null ? 4 : BOT.findUseMax)) {
+      // 3.18: kinds listed in findUseKinds are used this way at every find, without waiting for dead [use] clicks
+      const always = (BOT.findUseKinds || []).some((n) => n.toLowerCase() === String(held || "").toLowerCase());
+      if (useCur && held && (heldUsable || BOT.keepPermanentItems === false) &&
+          (always || ((all._dead || 0) >= 4 && (F[rankHere] || 0) < (BOT.findUseMax == null ? 4 : BOT.findUseMax)))) {
         F[rankHere] = (F[rankHere] || 0) + 1; writeJson(ITEM_TESTS_KEY, all);
         patchBot({ findUseTried: true, itemTry: { name: held, n: 9 }, itemClickAt: Date.now(), itemBare: 0, itemBackTries: 0 });
         return go(useCur, "Item: Use Current Item (" + held + ")");
@@ -1067,7 +1093,10 @@
       if (!s.stasisSeenAt) {
         // A new death. One from an enemy POWER HIT (rare: one hit x the top of its damage range) is bad luck that better
         // gear barely changes, so it doesn't count toward the brake or the promotion rule.
-        const powerDeath = /\*\*POWER HIT\*\*\s*\n?\s*The .+? hits you with[\s\S]{0,300}has killed you/.test(text);
+        // 3.22: an "Until Death" page shows only the outcome, never the hits: a death there cannot be told from a
+        // power hit (from high health it can be nothing else), so it does not count toward the brake either.
+        const powerDeath = /\*\*POWER HIT\*\*\s*\n?\s*The .+? hits you with[\s\S]{0,300}has killed you/.test(text) ||
+          (BOT.untilDeath && /has killed you/.test(text) && !/hits you with/.test(text));
         if (powerDeath) {
           patchBot({ stasisSeenAt: seen, powerDeaths: (s.powerDeaths || 0) + 1 });
           return { wait: 15000, note: "Killed by a power hit (bad luck), waiting out stasis" };
@@ -1111,13 +1140,23 @@
       // Running now (even from full HP) beats taking those hits and running later.
       const losing = !!hp && biggest > 0 && roundsToKill != null &&
         hp.hp - roundsToKill * avgHit <= BOT.runWhenHitsLeft * biggest;
-      const avoid = enemy && (BOT.alwaysRunFrom || []).some((n) => n.toLowerCase() === enemy.toLowerCase());
+      // 3.22: fightOnly (when not empty) turns the run list around: every enemy that is not on it is run from
+      const avoid = enemy && ((BOT.alwaysRunFrom || []).some((n) => n.toLowerCase() === enemy.toLowerCase()) ||
+        ((BOT.fightOnly || []).length > 0 && !(BOT.fightOnly || []).some((n) => n.toLowerCase() === enemy.toLowerCase())));
       // a fight your weapon can barely scratch: not worth the clicks
       const tooLong = f && f.rounds >= 3 && f.myN >= 3 && enemyHp != null &&
         (!myHit || enemyHp / myHit > (BOT.maxRounds || 20));
       const forData = !!BOT.fightForData;
       if (run && (avoid || (tooLong && !forData)) && !canFinish) return go(run, L.run);
       if (run && !healBlocked && !canFinish && !canOutlast && (danger || (losing && !forData) || low(BOT.runBelowPct))) return go(run, L.run);
+      // 3.20: "Until Death" settles the whole fight in one click (the page then shows only the outcome). Only for an
+      // enemy whose numbers are known from ordinary fights, never one on the run list, and only with health to
+      // spare: more than untilDeathMargin times what its biggest hit every round would cost until it is dead.
+      if (BOT.untilDeath && !avoid && !tooLong && !forData && f && f.rounds >= 3 && f.myN >= 3 && f.n >= 3 &&
+          !!hp && biggest > 0 && roundsToKill != null && hp.hp > (BOT.untilDeathMargin || 2) * roundsToKill * biggest) {
+        const ud = btn("untilDeath");
+        if (ud) return go(ud, L.untilDeath);
+      }
       return go(b, L.attack);
     }
 

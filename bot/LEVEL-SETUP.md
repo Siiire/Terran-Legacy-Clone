@@ -1,6 +1,6 @@
 # Second account: levelling, then money
 
-The levelling bot (3.17, level mode) takes the second account from Corporal to Staff Sergeant by itself and then
+The levelling bot (3.20, level mode) takes the second account from Corporal to Staff Sergeant by itself and then
 farms money there. It runs in the second Chrome profile; the main account's bot is not touched.
 
 ## Once (two minutes, in the second profile's window)
@@ -22,7 +22,9 @@ Only one of the two scripts may be on in that profile. Never install this one in
    health each time (1,920 and 4,320 credits). The account already has the experience for both.
 4. **Money.** At Staff Sergeant it stops promoting for good and plays like the main account does: Vulcan Cannon and
    Seige Tank Armor, runs from the Level 3 Dragoon, heals at the hospital, banks everything above a small float.
-   Expect about 150,000 credits an hour of play.
+   Once it knows an enemy kind from a few ordinary fights it settles those fights with one **Until Death** click,
+   but only with health to spare (more than twice what that enemy's biggest hit every round would cost); otherwise
+   it fights click by click and can still run.
 
 It uses healing items it finds when it is hurt. It never presses [use] on a Lottery Ticket (on the main account the
 [use] link died right after the first ticket), never drops an item, and keeps an item that has no [use] link.
@@ -38,6 +40,6 @@ It uses healing items it finds when it is hurt. It never presses [use] on a Lott
 
 ## What has and has not been tested
 
-The whole run (health, cave, armor, both promotions, then no further promotion and money going to the bank) passes
-on a local imitation of the game that starts from this account's real state. It has not run against the real game
-yet. If the badge shows "Stopped: ..." for more than a few minutes, tell Claude what it says.
+The whole run (cave, armor, both promotions, then no further promotion and money going to the bank) passes on a
+local imitation of the game that starts from this account's real state. Its first real run (3.17) obeyed a gear plan
+the old campaign had left in the profile and sold the new armor again three times; 3.19 ignores such plans. If the badge shows "Stopped: ..." for more than a few minutes, tell Claude what it says.
