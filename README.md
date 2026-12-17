@@ -43,7 +43,7 @@ Download the repository and open `clone/index.html` in a browser.
 
 ## Status
 
-Updated 2026-12-16. Clone version: 3.45.
+Updated 2026-12-17. Clone version: 3.46. From this version on there is one release per finished rank.
 
 Where the clone knowingly departs from the live game (bugs of the original that are fixed, what cannot exist
 offline) is listed in [DIFFERENCES.md](DIFFERENCES.md).
@@ -74,6 +74,15 @@ Measured from live play and built into the clone:
   and how often;
 - the base pages: the Dark Corner is a bounty service and opens at Corporal, as does the MP Arena; the Barracks
   with its Flirt, News, Top Marines, Pager and Casino pages.
+
+New in version 3.46: Sergeant Major is finished (about 9,600 searches). The Adamite Vest was bought and measured:
+armor 40, then the rest of a hit is halved; running away, only the 40 comes off. Defence items come off after a power
+hit's multiplication and not at all while running away. Three more permanent items dropped and are handed out from
+Sergeant Major on: Shield Generator, Targetting Scope (its text says 1, it adds 2) and Rejuvenator (announced as
+"rare"). The casino prints the recorded lines; its odds rest on 130 bets and are marked incomplete. The Dark Corner
+has two more recorded answers, the find line is blue, and the find page carries the original's sidebar note.
+Fights between two marines, bounties and the pager were recorded with a second account; they are written down in
+the clone's README and DIFFERENCES.md and not built, because the clone has no other players.
 
 New in version 3.45: Sergeant Major is closed, with a final enemy list (the Level 3 Dragoon and Level 3 Guardian
 have real rewards now). The Assisted Aim was found in live play: a permanent item that adds exactly 5 to every shot,
@@ -143,16 +152,17 @@ Potatoes; a marine carries one at a time. The clone hands out these four in the 
 the Turkey Dinner heal 250, 500 and 750; a Lottery Ticket pays a prize into the bank. From Master Sergeant on, about
 one find in sixty is a permanent item instead: a Poor Rejuvenator (100 HP for each second between two pages) or a
 Small Shield Generator (5 off every enemy hit); from Sergeant Major on also an Assisted Aim (5 on every shot of
-yours). A permanent item has no [use] link and is replaced by the next pickup.
+yours), a Targetting Scope (2 on every shot), a Shield Generator (20 off every enemy hit) and a Rejuvenator (300 HP
+a second). A permanent item has no [use] link and is replaced by the next pickup.
 
-Not seen in live play yet: the hidden weapon shop, betting in the Casino, sending pages, fights in
-the MP Arena (only waiting for a challenge and attacking yourself have been recorded), and every rank above
-Sergeant Major.
+Recorded in live play but not built, because the clone has no other players: fights between marines in the MP
+Arena, bounties being placed and claimed, the pager and its message blocking. Not seen in live play yet: the hidden
+weapon shop, a casino win bigger than double, and every rank above Sergeant Major.
 
 Open questions: whether the Buy Life step sizes keep following the rule that fits the four recorded ones (203 a click
 at Sergeant, 240 at Staff Sergeant, 279 at Master Sergeant, 320 at Sergeant Major: (rank number + 2) x (rank number + 24);
-everything in one click below Sergeant), the range of the Lottery Ticket's prize (80
-recorded at three ranks, 2 to 995, never 1,000 or more), why the card's [use] link stopped answering on the recording account after three uses while
+everything in one click below Sergeant), the range of the Lottery Ticket's prize (144
+recorded at three ranks, never 1,000 or more), the casino's odds, why the card's [use] link stopped answering on the recording account after three uses while
 "Use Current Item" on the find page still works, what [use] and [drop] do during a fight, and how often enemy power hits come. Settled by a second test: the Dark Corner keeps half of the bounty as its fee.
 
 This is a fan preservation project and is not affiliated with NetNexus or

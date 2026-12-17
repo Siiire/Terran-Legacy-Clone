@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Terran Legacy Recorder + Autoplayer
 // @namespace    tl-clone-research
-// @version      3.22
+// @version      3.28
 // @description  Saves every Terran Legacy page you load and can play the Wastelands loop for you (search, fight, heal, repeat) so the log fills up on its own. Reads the bot-killer captcha once it has learned the letters from you.
 // @match        *://netnexus.com/*
 // @match        *://*.netnexus.com/*
@@ -83,6 +83,10 @@
     levelTarget: "Staff Sergeant", // the rank to stop at (the main account's measured rank: best known income, arena open)
     levelArmor: "TANKA",           // armor (Forbidden Armor Locker code) that must be worn before promoting from Corporal on
     levelRunFrom: ["Level 3 Dragoon"],   // at the target rank: enemies to run from on sight
+    cardUse: false,                // 3.23: press the card's [use] link at all. Off: items are used only through the find
+                                   // page's "Use Current Item" (the card link stopped answering on the recording account,
+                                   // and a click on it is one more page that can come back as an Anti-Bot page)
+    watchdogMs: 90000,             // 3.23: the outer page takes over when the game page's own loop has been silent this long
     itemNoCardUse: [],             // item kinds whose card [use] link is never pressed (level mode: the Lottery Ticket)
     keepPermanentItems: true,      // 3.17: never drop, "Use Current Item" or replace an item whose card has no [use] link
     dropTest: true,                // 3.16: press [drop] once per item kind per rank and record what the page says
@@ -124,6 +128,7 @@
       buyLife: ["BUY LIFE", "BUY MORE HIT POINTS"],
       pickUp: ["PICK UP"], useCurrent: ["USE CURRENT ITEM", "ACT USE"], leave: ["LEAVE IT"], stasis: ["AM I OUT OF STASIS YET"],
       bank: ["BANK", "FIRST FEDRAL BANK", "DO BANK"],
+      mpArena: ["MP ARENA", "DO MP_ARENA", "MULTI-PLAYER ARENA", "THE MULTI-PLAYER ARENA"],   // 3.24
       bobs: ["DO WEAPON", "BOB'S GUNS", "BOB'S GUNS: PREMIERE WEAPONRY SHOP"],
       armorShop: ["DO ARMOR", "DISCOUNT ARMOR", "ARMOR SHOP"],
       sell: ["ACT SELL", "SELL", "SELL YOUR CURRENT WEAPON", "SELL YOUR CURRENT ARMOR"],
@@ -151,7 +156,7 @@
   const SETTINGS_KEY = "tl-bot-settings", PLAN_KEY = "tl-bot-plan", PLAN_STATE_KEY = "tl-bot-plan-state";
   const STATUS_KEY = "tl-bot-status", COMMAND_KEY = "tl-bot-command", COMMAND_DONE_KEY = "tl-bot-command-done";
   const GEAR_NAMES_KEY = "tl-gear-names";
-  const VERSION = "3.22";
+  const VERSION = "3.28";
   const BOT_DEFAULTS = JSON.parse(JSON.stringify(Object.fromEntries(
     Object.entries(BOT).filter(([k, v]) => k !== "labels" && !(v instanceof RegExp)))));
   const readJson = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
@@ -233,13 +238,15 @@
   const LEVEL_KEY = "tl-level-on";
   const RANK_ORDER = ["Recruit", "Private", "Private First Class", "Specialist", "Corporal", "Sergeant", "Staff Sergeant", "Master Sergeant"];
   const RANK_CAPS = { "Recruit": 65, "Private": 75, "Private First Class": 95, "Specialist": 155, "Corporal": 275, "Sergeant": 515, "Staff Sergeant": 995 };
-  const levelOn = () => { try { return localStorage.getItem(LEVEL_KEY) === "1"; } catch (e) { return false; } };
+  // 3.27: "tl-level-off" = "1" overrides the loader's "tl-level-on" (the loader sets it again at every page), so
+  // the second account can be put on an ordinary gear plan for a while without touching Tampermonkey.
+  const levelOn = () => { try { return localStorage.getItem(LEVEL_KEY) === "1" && localStorage.getItem("tl-level-off") !== "1"; } catch (e) { return false; } };
   let levelPhase = null;
   // Called after applySettings on every tick: sets the promotion / armor / money settings for where the marine is.
   function applyLevel(text, s) {
     if (!levelOn()) { levelPhase = null; return; }
     const rank = readRank(text), i = RANK_ORDER.indexOf(rank), t = RANK_ORDER.indexOf(BOT.levelTarget);
-    BOT.maxActions = 1e9; BOT.dropTest = false; BOT.useItems = true; BOT.findUseMax = 40; BOT.untilDeath = true; BOT.lotteryCardTest = true;
+    BOT.maxActions = 1e9; BOT.dropTest = false; BOT.useItems = true; BOT.findUseMax = 40; BOT.untilDeath = true; BOT.lotteryCardTest = true; BOT.cardUse = true;
     if (!(BOT.itemNoCardUse || []).length) BOT.itemNoCardUse = ["Lottery Ticket"];
     if (!rank || i < 0 || t < 0) return;
     BOT.lockerArmor = BOT.levelArmor || "";
@@ -843,6 +850,20 @@
     let rankMaxHit = s.rankMaxHit || 0;
     let hits = s.hits || [];
     const get = (name) => (foe[name] = Object.assign({ n: 0, sum: 0, max: 0, flee: 0, myN: 0, mySum: 0, kills: 0, rounds: 0 }, foe[name]));
+    // 3.23: a stored "biggest hit" that is more than six times the average of the other hits was a power hit (with
+    // fewer than three hits on record: one that is at least half of the maximum health)
+    const hpSeen = readHp(text), hpMax = hpSeen && hpSeen.max ? hpSeen.max : 0;
+    let repaired = false;
+    for (const k of Object.keys(foe)) {
+      const f = foe[k];
+      if (!f || !(f.max >= 300) || !(f.n >= 1)) continue;
+      const others = f.n > 1 ? (f.sum - f.max) / (f.n - 1) : 0;
+      if (f.n >= 3 ? f.max > 6 * others + 20 : (hpMax > 0 && f.max >= 0.5 * hpMax)) {
+        foe[k] = Object.assign({}, f, { n: f.n - 1, sum: f.sum - f.max, max: f.n > 1 ? Math.ceil(others * 1.5) : 0 });
+        repaired = true;
+      }
+    }
+    if (repaired) rankMaxHit = Object.values(foe).reduce((m, f) => Math.max(m, (f && f.max) || 0), 0);
     for (let i = start; i < cur.length; i++) {
       const line = cur[i], prev = i > 0 ? cur[i - 1] : "";
       const power = prev === "**POWER HIT**", running = /too fast for you/.test(prev);
@@ -853,6 +874,12 @@
         f.rounds++; // every fight round starts with the enemy's attack
         if (power) continue;
         if (f.n >= 8 && v >= 2 * f.max && v > f.max + 2) continue; // a power hit whose label scrolled out of the box
+        // 3.23: the same before eight hits are known (after a restart the first hit seen from a kind was a 4,794
+        // power hit without its label, and the bot ran from that kind from then on): a hit far above everything
+        // seen at this rank is a power hit; when nothing is known yet, one of 300 and more that is also a fifth of
+        // the maximum health.
+        const known = Math.max(f.max, rankMaxHit);
+        if (f.n < 8 && (known > 0 ? v > 6 * known + 20 : (v >= 300 && hpMax > 0 && v >= 0.2 * hpMax))) continue;
         f.n++; f.sum += v; f.max = Math.max(f.max, v);
         rankMaxHit = Math.max(rankMaxHit, v);
       } else if ((m = line.match(/^The (Level \d+ .+?) misses you!/))) {
@@ -963,6 +990,7 @@
       return { el: links["[drop]"], label: "Item: drop " + name };
     }
     if (!links["[use]"]) return null;
+    if (BOT.cardUse !== true) return null;   // 3.23: the card's [use] is left alone (see cardUse)
     if ((BOT.itemNoCardUse || []).some((n) => n.toLowerCase() === name.toLowerCase())) {   // 3.17
       // 3.21: one test, once per browser profile: press [use] on a single Lottery Ticket from the card, to see whether
       // that click is what makes the [use] link stop answering (the owner said yes to this on 2026-12-15).
@@ -990,6 +1018,108 @@
   }
 
   // ---------- deciding what to click ----------
+  // ---------- 3.24: PvP probe ----------
+  // localStorage "tl-pvp" = { on: true, role: "defend" | "attack", id, minutes } takes the bot out of the wastelands
+  // and into the MP Arena for ONE recorded fight between the owner's own two accounts, then stops it:
+  //   defend: opens the arena, presses "Wait for a challenge" and presses it again every waitMs (20 s) until the
+  //           page shows a fight, the card changes (health, credits, kill count) or the marine is dead;
+  //   attack: opens the arena and looks again every lookMs (10 s) until the target list holds the partner, whose
+  //           user ID is in this profile's localStorage "tl-pvp-partner" (typed by the owner, Tampermonkey menu);
+  //           then selects exactly that entry, presses "Attack!" once and stops on the answer page.
+  // The attacker never presses "Wait for a challenge" and never selects any entry but the partner's: other
+  // players are left alone. Everything is recorded by the recorder as usual. Without "tl-pvp" nothing changes.
+  const PVP_KEY = "tl-pvp", PVP_PARTNER_KEY = "tl-pvp-partner";
+  function arenaForm(docs) {
+    for (const d of docs) {
+      const sel = d.querySelector && d.querySelector("form[name=Form] select[name=TARGET]");
+      if (!sel || !sel.form) continue;
+      const subs = [...sel.form.querySelectorAll("input[type=submit]")];
+      const attack = subs.find((el) => /^attack/i.test(el.value || ""));
+      const wait = subs.find((el) => /wait for a challenge/i.test(el.value || ""));
+      if (attack && wait) return { form: sel.form, sel, attack, wait };
+    }
+    return null;
+  }
+  // 3.25: a fight page whose second card is a marine's ("<name>" / Health / Weapon / Armor) and not a monster's
+  // ("Level 4 Overlord - Air" / Health / ...). Recorded 2026-12-16: both the attacker and the attacked marine get
+  // the ordinary COMBAT menu (Attack / Until Death / Run) on such a page.
+  function marineFight(text) {
+    return readEnemyHp(text) !== null && !currentEnemy(text);
+  }
+  function pvpDone(pv, why) {
+    writeJson(PVP_KEY, Object.assign({}, pv, { on: false, doneAt: new Date().toISOString(), result: why }));
+    patchBot({ pvp: null });
+    return { stop: "PvP probe: " + why, now: true };
+  }
+  function pvpProbe(docs, text, s, pv, btn, go, hp) {
+    const role = pv.role === "attack" ? "attack" : "defend";
+    const arena = arenaForm(docs);
+    // a wasteland fight or an item find that is under way is finished the usual way first
+    const marineNow = !arena && !!btn("attack") && marineFight(text);   // 3.25
+    if (!arena && !marineNow && (btn("attack") || btn("pickUp") || btn("leave"))) return null;
+    const id = pv.id || 0;
+    let st = s.pvp && s.pvp.id === id ? s.pvp : null;
+    const save = (p) => { st = Object.assign({}, st, p); patchBot({ pvp: st }); return st; };
+    if (!st) { st = { id, startedAt: Date.now(), waits: 0, looks: 0 }; save({}); }
+    // 3.26: scripted fight. tl-pvp.rounds = how many times Attack is pressed on the marine fight page (one per page);
+    // tl-pvp.end = "run" | "untilDeath" | "stay" (default: nothing more). Without the two fields this is 3.25: stop
+    // as soon as the fight page shows. The page after the fight is recorded, then the bot stops.
+    const rounds = Math.max(0, Math.min(500, Number(pv.rounds) || 0));
+    const end = pv.end === "run" || pv.end === "untilDeath" ? pv.end : "stay";
+    if (marineNow) {
+      const fr = st.fr || 0;
+      if (fr < rounds) return go(btn("attack"), "PvP: round " + (fr + 1) + " of " + rounds, { prep: () => save({ fr: fr + 1, fought: true }) });
+      if (end !== "stay" && !st.endAt) {
+        const e = end === "run" ? btn("run") : btn("untilDeath");
+        if (e) return go(e, end === "run" ? "PvP: run" : "PvP: until death", { prep: () => save({ endAt: Date.now(), fought: true }) });
+      }
+      if (!rounds && end === "stay") return pvpDone(pv, st.attackedAt ? "attack sent; the answer page is recorded" : "a fight with a marine shows on the page");
+      return pvpDone(pv, `scripted fight: ${fr} rounds, end "${end}"${st.endAt ? " pressed and the fight page is still there" : ""}`);
+    }
+    if (st.fought) return pvpDone(pv, `scripted fight over after ${st.fr || 0} rounds (${st.endAt ? end : "it ended before the script did"}); the page after it is recorded`);
+    const mins = Number(pv.minutes) || 15;
+    if (btn("stasis")) return pvpDone(pv, "this marine is dead (stasis page)");
+    if (Date.now() - st.startedAt > mins * 60000) {
+      return pvpDone(pv, role === "defend" ? `nobody attacked in ${mins} minutes` : `the partner was not in the arena in ${mins} minutes`);
+    }
+    if (!arena) {
+      // the attacker looks into the arena, walks out again and comes back every lookMs
+      if (role === "attack" && st.lastLookAt && Date.now() - st.lastLookAt < (Number(pv.lookMs) || 10000)) {
+        return { wait: 2000, note: `PvP: the partner is not in the arena yet (looked ${st.looks || 0} times)` };
+      }
+      const a = btn("mpArena");
+      if (a) return go(a, "PvP: to the MP Arena (#" + ((st.looks || 0) + 1) + ")", { prep: () => save({ looks: (st.looks || 0) + 1, lastLookAt: Date.now() }) });
+      const b = btn("base");
+      if (b) return go(b, "PvP: back to base (#" + ((st.looks || 0) + 1) + ")");
+      return { wait: 3000, note: "PvP: looking for the way to the MP Arena" };
+    }
+    const kills = (text.match(/Kills\s+([\d,]+\s*-\s*[\d,]+)/) || [])[1] || "?";
+    const cardNow = `${hp ? hp.hp : "?"}|${readCredits(text)}|${kills}`;
+    if (role === "defend") {
+      const fight = /(is attacking you|has attacked you|you have killed|has killed you|pasted the floor|walks? up to|lets fight|fightin' words)/i.test(text);
+      if (st.waits > 0 && fight) return pvpDone(pv, "a fight shows on the page");
+      if (st.waits > 0 && st.card && st.card !== cardNow) return pvpDone(pv, "health, credits or the kill count changed while waiting");
+      if (!st.waits || Date.now() - (st.lastWaitAt || 0) >= (Number(pv.waitMs) || 20000)) {
+        const n = st.waits + 1;
+        return go(arena.wait, "PvP: wait for a challenge (#" + n + ")", { prep: () => save({ waits: n, lastWaitAt: Date.now(), card: st.card || cardNow }) });
+      }
+      return { wait: 2000, note: `PvP: waiting for a challenge (pressed ${st.waits} times)` };
+    }
+    // attack
+    if (st.attackedAt) return pvpDone(pv, "attack sent; the answer page is recorded");
+    const partner = String(localStorage.getItem(PVP_PARTNER_KEY) || "").trim();
+    if (!partner) return pvpDone(pv, "no partner ID is set in this browser profile (Tampermonkey menu: PvP: set partner ID)");
+    const opt = [...arena.sel.options].find((o) => o.value && o.value.toUpperCase() === partner.toUpperCase());
+    if (opt) {
+      return go(arena.attack, "PvP: attack the partner", { prep: () => { save({ attackedAt: Date.now() }); arena.sel.value = opt.value; opt.selected = true; } });
+    }
+    // Not there: leave the arena page at once. Its form carries the "wait" request, so pressing the menu's MP Arena
+    // link from here would put this marine on the waiting list, open to anyone; walking out to the base does not.
+    const out = btn("base") || btn("bank") || btn("hospital");   // any way out that is not the arena's own link
+    if (out) return go(out, "PvP: partner not there, leaving the arena (#" + (st.looks || 0) + ")");
+    return { wait: 2000, note: `PvP: the partner is not in the arena yet (looked ${st.looks || 0} times)` };
+  }
+
   function decide(docs, text, s) {
     const L = BOT.labels;
     const hp = readHp(text);
@@ -1039,6 +1169,28 @@
       });
     }
 
+    // 3.24: PvP probe (only with localStorage "tl-pvp".on)
+    const pv = readJson(PVP_KEY, null);
+    if (pv && pv.on) {
+      const r = pvpProbe(docs, text, s, pv, btn, go, hp);
+      if (r) return r;
+    }
+    // 3.25: with no probe on, the MP Arena page is left at once. Its form has an "Attack!" button that the rules
+    // below would take for the fight's Attack (2026-12-16: 23 presses in 68 seconds after a start on that page;
+    // with nobody selected each one only meant "wait for a challenge"). No button of that form is ever pressed here.
+    if (arenaForm(docs)) {
+      const out = btn("base") || btn("bank") || btn("hospital");
+      if (out) return go(out, "Leaving the MP Arena");
+      return { stop: "on the MP Arena page and no way out was found", now: true };
+    }
+    // 3.25: a fight against a marine with no probe on (somebody attacked this marine): never fought. Run once; if the
+    // fight page is still there, stop.
+    if (btn("attack") && marineFight(text)) {
+      const ranAt = Number(s.marineRunAt) || 0;
+      if (Date.now() - ranAt > 60000 && btn("run")) { patchBot({ marineRunAt: Date.now() }); return go(btn("run"), "Attacked by a marine: running"); }
+      return { stop: "attacked by a marine (no PvP probe on)", now: true };
+    }
+
     const savings = (readCredits(text) || 0) + (readBank(text) || 0);
     const rankHere = readRank(text);
     const expShown = text.match(/Exp\.\s*([\d,]+)\s*\/\s*([\d,]+)/);
@@ -1068,7 +1220,7 @@
       // 3.18: kinds listed in findUseKinds are used this way at every find, without waiting for dead [use] clicks
       const always = (BOT.findUseKinds || []).some((n) => n.toLowerCase() === String(held || "").toLowerCase());
       if (useCur && held && (heldUsable || BOT.keepPermanentItems === false) &&
-          (always || ((all._dead || 0) >= 4 && (F[rankHere] || 0) < (BOT.findUseMax == null ? 4 : BOT.findUseMax)))) {
+          (always || ((BOT.cardUse !== true || (all._dead || 0) >= 4) && (F[rankHere] || 0) < (BOT.findUseMax == null ? 4 : BOT.findUseMax)))) {   // 3.23: with the card link off there are no dead clicks to wait for
         F[rankHere] = (F[rankHere] || 0) + 1; writeJson(ITEM_TESTS_KEY, all);
         patchBot({ findUseTried: true, itemTry: { name: held, n: 9 }, itemClickAt: Date.now(), itemBare: 0, itemBackTries: 0 });
         return go(useCur, "Item: Use Current Item (" + held + ")");
@@ -1389,7 +1541,7 @@
       else if (!need.empty) {
         const sell = btn("sell");
         const form = shop.sel.form;
-        if (sell && form && form.elements.ACT && sell.tagName === "A" && /setAct\(\s*['"]SELL/i.test(sell.getAttribute("href") || "")) {
+        if (sell && form && form.elements.ACT && sell.tagName === "A" && /setAct\(\s*['"]SELL/i.test((sell.getAttribute("href") || "") + " " + (sell.getAttribute("onclick") || ""))) {   // 3.28: onclick too
           // The sidebar's Sell link asks "Do you really want to sell that?" in a browser dialog, which
           // stops everything until someone clicks OK. Send the same request the link sends after an OK.
           return go({ click: () => { form.elements.ACT.value = "SELL"; HTMLFormElement.prototype.submit.call(form); } },
@@ -1460,6 +1612,7 @@
   function handleCommand() {
     const c = readJson(COMMAND_KEY, null);
     if (!c || !c.id || c.id === localStorage.getItem(COMMAND_DONE_KEY)) return;
+    if (c.cmd === "kick") return;   // 3.23: for the outer page's watchdog
     localStorage.setItem(COMMAND_DONE_KEY, c.id);
     if (c.cmd === "start") patchBot({ running: true, repeats: 0, hist: [], lastSig: null, status: "Started remotely", deathLog: [] });
     else if (c.cmd === "stop") patchBot({ running: false, status: "Stopped remotely" });
@@ -1868,9 +2021,80 @@
   function isGameTab() {
     try { return !!rootWin.document.querySelector("frame[name=Feature], iframe[name=Feature]"); } catch (e) { return false; }
   }
+  // ---------- 3.23: heartbeat and watchdog ----------
+  // The loop lives in the game's main frame and starts over with every page. On 2026-12-16 a page came up (an
+  // Anti-Bot page after an item click) on which it never started: nothing played, wrote status or took commands
+  // for hours. Now the loop leaves a heartbeat in the tab's sessionStorage, and the copy of this script in the
+  // game's OUTER page (which never reloads) watches it: when the bot is running and the heartbeat is older than
+  // watchdogMs, or on the remote command {"cmd": "kick"}, the outer page plays the same steps itself, slowly,
+  // until a new page's own loop is heard again. It also writes "tl-watchdog" to localStorage every few seconds,
+  // so a check-in can tell a silent game page from a dead tab.
+  const BEAT_KEY = "tl-loop-beat", WATCHDOG_KEY = "tl-watchdog";
+  const beat = (who) => { try { sessionStorage.setItem(BEAT_KEY, JSON.stringify({ who, t: Date.now() })); } catch (e) {} };
+  const readBeat = () => { try { return JSON.parse(sessionStorage.getItem(BEAT_KEY)) || null; } catch (e) { return null; } };
+  const plainSleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  function featureInfo() {
+    try {
+      const fr = rootWin.document.querySelector("frame[name=Feature], iframe[name=Feature]");
+      if (!fr) return null;
+      const d = fr.contentDocument;
+      if (!d) return { reachable: false };
+      const t = d.body ? (d.body.innerText || "") : "";
+      return { reachable: true, ready: d.readyState, len: t.length, captcha: BOT.captchaPattern.test(t), form: !!d.querySelector("form[name=Form]") };
+    } catch (e) { return { reachable: false, error: String(e).slice(0, 80) }; }
+  }
+  function writeWatch(takeover) {
+    let b = null, s = {};
+    try { b = readBeat(); s = botState(); } catch (e) {}
+    writeJson(WATCHDOG_KEY, { v: VERSION, t: new Date().toISOString(), beatAge: b ? Date.now() - b.t : null, who: b ? b.who : null,
+      running: !!s.running, takeover: !!takeover, runs: s.watchdogRuns || 0, feature: featureInfo() });
+  }
+  async function fallbackLoop(kicked) {
+    let lastAct = Date.now();
+    if (kicked && !botState().running) patchBot({ running: true, repeats: 0, hist: [], lastSig: null, deathLog: [] });
+    patchBot({ status: kicked ? "Watchdog: kicked remotely, the outer page plays on" : "Watchdog: the game page went quiet, the outer page plays on",
+      watchdogRuns: (botState().watchdogRuns || 0) + 1 });
+    for (;;) {
+      const b = readBeat();
+      if (b && b.who === "feature" && b.t > lastAct) return;   // a page's own loop is at work again
+      beat("top"); writeWatch(true);
+      try { handleCommand(); } catch (e) {}
+      try { writeStatus(); } catch (e) {}
+      const s = botState();
+      if (!s.running && !s.stepOnce) return;
+      let extra = 0;
+      const actStart = Date.now();
+      try { extra = await step(); } catch (e) { stopBot("error: " + e.message); }
+      lastAct = actStart;   // any heartbeat of a page's own loop after this click ends the takeover
+      // slowly: a new page's own loop gets four seconds to report before the outer page clicks again
+      await plainSleep(Math.max(4000, extra || 0));
+    }
+  }
+  async function watchdog() {
+    let since = Date.now();
+    for (;;) {
+      await plainSleep(5000);
+      let b = null, s = {}, kick = false;
+      try { b = readBeat(); s = botState(); } catch (e) {}
+      try {
+        const c = readJson(COMMAND_KEY, null);
+        if (c && c.cmd === "kick" && c.id && c.id !== localStorage.getItem(COMMAND_DONE_KEY)) { localStorage.setItem(COMMAND_DONE_KEY, c.id); kick = true; }
+      } catch (e) {}
+      const game = isGameTab();
+      const age = Date.now() - Math.max(b ? b.t : 0, since);
+      if (game) writeWatch(false);
+      if (!game) continue;
+      const limit = Number(readJson(SETTINGS_KEY, {}).watchdogMs) || BOT.watchdogMs || 90000;
+      if (!(kick || (s.running && age > limit))) continue;
+      try { await fallbackLoop(kick); } catch (e) {}
+      since = Date.now();
+    }
+  }
+
   async function botLoop() {
     for (;;) {
       if (!isGameTab()) { try { await handleCheckinRequest(); } catch (e) {} await sleep(1000); continue; }
+      beat("feature");
       try { handleAutostart(); } catch (e) {}
       try { handleLevelStart(); } catch (e) {}
       try { handleCommand(); } catch (e) {}
@@ -1927,7 +2151,26 @@
   function stepOnce() { patchBot({ stepOnce: true, status: "Stepping" }); }
   function resetCounters() { patchBot({ actions: 0, searches: 0, repeats: 0, healBlockedUntil: null }); refreshBadge(); }
 
+  // 3.24: PvP probe from the Tampermonkey menu (the partner's user ID stays in this profile's localStorage)
+  function pvpSetPartner() {
+    const v = window.prompt("User ID (login name) of your OTHER account: the only marine this one may attack in the MP Arena.", localStorage.getItem(PVP_PARTNER_KEY) || "");
+    if (v === null) return !!localStorage.getItem(PVP_PARTNER_KEY);
+    if (v.trim()) localStorage.setItem(PVP_PARTNER_KEY, v.trim()); else localStorage.removeItem(PVP_PARTNER_KEY);
+    return !!v.trim();
+  }
+  function pvpStart(role) {
+    if (role === "attack" && !pvpSetPartner()) return;
+    writeJson(PVP_KEY, { on: true, role, id: Date.now(), minutes: 15 });
+    patchBot({ running: true, repeats: 0, hist: [], lastSig: null, pvp: null, status: "PvP probe: " + role, deathLog: [] });
+    refreshBadge();
+  }
+  function pvpOff() { writeJson(PVP_KEY, { on: false }); patchBot({ pvp: null }); refreshBadge(); }
+
   if (typeof GM_registerMenuCommand === "function" && isOwner) {
+    GM_registerMenuCommand("PvP probe: wait for a challenge", () => pvpStart("defend"));
+    GM_registerMenuCommand("PvP probe: attack my other account", () => pvpStart("attack"));
+    GM_registerMenuCommand("PvP: set partner ID", pvpSetPartner);
+    GM_registerMenuCommand("PvP: off", pvpOff);
     GM_registerMenuCommand("Export log (.jsonl)", exportAll);
     GM_registerMenuCommand("Auto-play on / off", toggleAuto);
     GM_registerMenuCommand("Add a note", addNote);
@@ -2016,6 +2259,8 @@
       setTimeout(keepBadge, 300);
       setInterval(keepBadge, 1000);
       botLoop();
+    } else if (isTop) {
+      watchdog();   // 3.23: the game's outer page watches the game page's loop
     }
   });
 })();

@@ -68,6 +68,8 @@ window.TL_DATA.config = {
   // counter left the item finds themselves out, so the rate was taken over too few searches.)
   searchItemFindChance: 0.077,
   itemDropMinRankIndex: 6,          // Staff Sergeant
+  casinoDoubleChance: 0.031,       // INCOMPLETE: 4 of 130 recorded bets doubled, 11 were handed back (see engine.js)
+  casinoPushChance: 0.085,
   itemDropOnlySeen: true,          // hand out only the four items seen in live play (see items.js)
   // MEASURED: 11 times in 5,134 fight rounds (0.21%), at the start of a round or of a run:
   // "You have successfully dodged a blow that could have done N damage!" N is a normal roll of

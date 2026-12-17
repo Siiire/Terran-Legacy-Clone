@@ -1,7 +1,8 @@
 // Terran Legacy — Armor Data
 // halvesDamage: true => subtracts `armor` first, then halves what is left, rounded down - but only in a
 // fight round: a hit while you are running away only loses the flat armor. VERIFIED for the Level 1
-// Energy Shield (238 hits, Dec 2026); assumed for the other Energy Shields and GMS V2.
+// Energy Shield (238 hits, Dec 2026) and the Adamite Vest (about 2,000 attacks); assumed for the other Energy
+// Shields and GMS V2.
 window.TL_DATA = window.TL_DATA || {};
 
 window.TL_DATA.armors = [
@@ -98,9 +99,15 @@ window.TL_DATA.armors = [
     id: "adamite_vest",
     name: "Adamite Vest",
     shop: "armor",
-    cost: 1435200,
-    armor: 55,
-    halvesDamage: false,
+    cost: 1435200, // VERIFIED: "You pay 1435200 credits." (Sergeant Major, 2026-12-17)
+    // MEASURED live at Sergeant Major (about 2,000 enemy attacks): armor 40, then the rest is halved, rounded down;
+    // a hit while running away only loses the 40. Level 4 Overlord (rolls 50-69) hits for 5-14 in 1,235 hits,
+    // Level 5 Mutalisk (84-93) 22-26, Level 4 Mutalisk (65-74) 12-17, Level 6 Hydralisk (44-57) 2-8 and never
+    // misses, Level 5 Hydralisk (38-51) 1-5 and misses a third of the time, Level 4 Hydralisk (28-41) never lands.
+    // Running away: Level 3 Guardian (104-113) 64-73, Level 3 Dragoon 55-69, Level 4 Wounded Dragoon 53-66.
+    // The shop page says nothing about the halving. Before v3.46 the clone had armor 55 and no halving (a guess).
+    armor: 40,
+    halvesDamage: true,
     vip: false,
     note: ""
   },

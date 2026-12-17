@@ -15,6 +15,9 @@
 // Dinner 39, Light Stimpak 38, Lottery Ticket 37) and two "uncommon" permanent kinds, one find each: the Small
 // Shield Generator again, and the Assisted Aim for the first time (`minRankIndex: 8`). Lottery prizes there, 35
 // tickets: 2 to 937, none of 1,000 or more.
+// SERGEANT MAJOR, closed 2026-12-17 (about 670 finds in some 9,600 searches): three more permanent kinds dropped
+// there: Shield Generator ("uncommon", 2 finds), Targetting Scope ("uncommon", 1 find) and Rejuvenator (announced
+// as "rare", the first kind with that word; 2 finds). They carry `seen: true` and `minRankIndex: 8`.
 window.TL_DATA = window.TL_DATA || {};
 
 window.TL_DATA.items = [
@@ -97,8 +100,13 @@ window.TL_DATA.items = [
     usable: false,
     effect: "regen",
     value: 300,
-    weight: 3,
-    description: "Restores 300 HP per second"
+    weight: 0.8, // ~ two finds among about 670 at Sergeant Major
+    seen: true,
+    rarity: "rare",   // VERIFIED wording (2026-12-17): "You have found a rare Rejuvenator."
+    minRankIndex: 8,  // MEASURED: first dropped at Sergeant Major
+    description: "Restores 300 HP per second" // VERIFIED [?] text; a permanent item ("[?] [drop]"). In the wastelands
+    // health climbs between pages, also during a fight. In the MP Arena it does NOT heal, neither during a fight nor
+    // while waiting in the list (34 seconds at 10 under the maximum); the Poor Rejuvenator behaved the same.
   },
   {
     id: "biological_reassembler",
@@ -125,9 +133,15 @@ window.TL_DATA.items = [
     name: "Targetting Scope", // Exact original spelling
     usable: false,
     effect: "damage",
-    value: 1,
-    weight: 7,
-    description: "Increases damage you do by 1"
+    value: 2, // MEASURED: the text says 1, the game adds 2 (see below)
+    weight: 0.5, // ~ one find among about 670 at Sergeant Major
+    seen: true,
+    rarity: "uncommon",
+    minRankIndex: 8,    // MEASURED: first dropped at Sergeant Major
+    description: "Increases damage you do by 1" // VERIFIED [?] text - but every shot was 2 higher while it was carried
+    // (Vulcan on a Level 4 Overlord 19-24 in 2,924 shots, 17-22 without an item; Hydralisks 40-49 instead of 38-47;
+    // checked against a control fight without the item). A quirk of the original, copied. A shot that armor swallowed
+    // stays a miss with it (Standard Weapon on Dragoons: 6 misses of 6).
   },
   {
     id: "assisted_aim",
@@ -167,8 +181,13 @@ window.TL_DATA.items = [
     usable: false,
     effect: "defense",
     value: 20,
-    weight: 1.6,
-    description: "Lowers damage done to you by 20"
+    weight: 1, // ~ two finds among 210 at Sergeant Major at first, none in the 460 after
+    seen: true,
+    rarity: "uncommon",
+    minRankIndex: 8,    // MEASURED: first dropped at Sergeant Major
+    description: "Lowers damage done to you by 20" // VERIFIED live 2026-12-16: the 20 comes off after a power hit's
+    // multiplication (seven power hits fit), and not at all from a hit taken while running away (86 hits at the plain
+    // armor ranges).
   },
   {
     id: "enhanced_ion_shield",

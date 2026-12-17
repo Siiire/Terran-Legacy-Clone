@@ -1,4 +1,4 @@
-TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.45, ZERO NODE)
+TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.46, ZERO NODE)
 ==========================================================================
 
 HOW TO RUN
@@ -7,6 +7,41 @@ Extract this ZIP and double-click `index.html` in any browser.
 No Node, Python, or web server required!
 Default account: User ID `marine` (blank password), or click "Create a new character".
 Any v1 or v2 localStorage saves are migrated automatically.
+
+WHAT'S NEW IN v3.46 (Sergeant Major closed: the Adamite Vest, three more items, the casino's real lines)
+------------------------------------------------------------------------------------------------------
+From this version on there is one release per finished rank. This one closes Sergeant Major: about 9,600 searches
+on the main account, every shop item of the rank worn or fired, and a second account for fights between marines.
+- Adamite Vest (1,435,200 credits, bought and worn live): armor 40, then the rest of the hit is halved, rounded
+  down; a hit taken while running away only loses the 40. Measured over about 2,000 enemy attacks (Level 4 Overlord
+  5-14, Level 5 Mutalisk 22-26, Level 6 Hydralisk 2-8). The clone had guessed armor 55 without a halving. The
+  shop page does not mention the halving.
+- Defence items (Small Shield Generator, Shield Generator): their number comes off last, after a power hit's
+  multiplication, and not at all from a hit taken while running away. The clone took it off first, fleeing or not.
+- Three more permanent items dropped at Sergeant Major and are handed out from that rank on, all rare finds:
+  Shield Generator ("uncommon", lowers damage by 20), Targetting Scope ("uncommon") and Rejuvenator (announced as
+  "rare", the first kind with that word; "Restores 300 HP per second").
+- Targetting Scope: its text says "Increases damage you do by 1"; every shot was 2 higher. Copied as it is: the
+  text says 1, the game adds 2.
+- Damage items, now verified: a shot that armor swallowed stays a miss, and a power hit multiplies the damage with
+  the bonus in it.
+- The find line ("You have found a ...") is blue, as in the original's page. The item-find page's sidebar carries
+  the original's small note "(Forgive the lack of graphics here. It was very late when I added this)".
+- Casino (Barracks > Casino): the recorded lines replace the invented ones. Under 100: "Minimum bet: $100. No
+  change accepted."; more than you carry: "Here's the deal Sparky, if ya bet more than ya got, you could lose a
+  lot more than your money..."; results "Sorry, Sparky. You lose!", "Lucky shot Sparky. You get your money back"
+  and "Someone's on fire tonight! Double your money!". INCOMPLETE: the shares (88.5% / 8.5% / 3.1%) are one
+  sample of 130 bets, and a bigger win quoted in old forum posts was never seen and is left out. They are two
+  numbers in data/config.js.
+- Dark Corner: two more recorded answers, "You cannot put a price on your own head, sir!" and "I must insist on
+  full payment up front! Return when you can afford... my services." (a price above the credits on hand).
+- Bank: "You cannot transfer money to a player of lower rank than Corporal." has the rank in italics, as recorded.
+- Recorded between two marines and kept for the day the clone has opponents (see DIFFERENCES.md, C2): armor comes
+  off before a power hit's multiplication and a shield's halving after it; each side fights a copy of the other
+  and loses health only by the hits its own page prints; the winner takes half of the loser's credits on hand and
+  experience of 10 x the loser's rank number; "Until Death" against a marine is one page with the result only;
+  regeneration items do not heal in the arena; bounties (half of the price is the fee, minimum price 10,000,
+  several add up, paid silently to whoever wins); the pager and its message blocking.
 
 WHAT'S NEW IN v3.45 (Sergeant Major closed; Assisted Aim; attacking yourself in the arena)
 ------------------------------------------------------------------------------------------

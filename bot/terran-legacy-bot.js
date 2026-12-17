@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Terran Legacy Recorder + Autoplayer
 // @namespace    tl-clone-research
-// @version      3.23
+// @version      3.26
 // @description  Saves every Terran Legacy page you load and can play the Wastelands loop for you (search, fight, heal, repeat) so the log fills up on its own. Reads the bot-killer captcha once it has learned the letters from you.
 // @match        *://netnexus.com/*
 // @match        *://*.netnexus.com/*
@@ -128,6 +128,7 @@
       buyLife: ["BUY LIFE", "BUY MORE HIT POINTS"],
       pickUp: ["PICK UP"], useCurrent: ["USE CURRENT ITEM", "ACT USE"], leave: ["LEAVE IT"], stasis: ["AM I OUT OF STASIS YET"],
       bank: ["BANK", "FIRST FEDRAL BANK", "DO BANK"],
+      mpArena: ["MP ARENA", "DO MP_ARENA", "MULTI-PLAYER ARENA", "THE MULTI-PLAYER ARENA"],   // 3.24
       bobs: ["DO WEAPON", "BOB'S GUNS", "BOB'S GUNS: PREMIERE WEAPONRY SHOP"],
       armorShop: ["DO ARMOR", "DISCOUNT ARMOR", "ARMOR SHOP"],
       sell: ["ACT SELL", "SELL", "SELL YOUR CURRENT WEAPON", "SELL YOUR CURRENT ARMOR"],
@@ -155,7 +156,7 @@
   const SETTINGS_KEY = "tl-bot-settings", PLAN_KEY = "tl-bot-plan", PLAN_STATE_KEY = "tl-bot-plan-state";
   const STATUS_KEY = "tl-bot-status", COMMAND_KEY = "tl-bot-command", COMMAND_DONE_KEY = "tl-bot-command-done";
   const GEAR_NAMES_KEY = "tl-gear-names";
-  const VERSION = "3.23";
+  const VERSION = "3.26";
   const BOT_DEFAULTS = JSON.parse(JSON.stringify(Object.fromEntries(
     Object.entries(BOT).filter(([k, v]) => k !== "labels" && !(v instanceof RegExp)))));
   const readJson = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
@@ -1015,6 +1016,108 @@
   }
 
   // ---------- deciding what to click ----------
+  // ---------- 3.24: PvP probe ----------
+  // localStorage "tl-pvp" = { on: true, role: "defend" | "attack", id, minutes } takes the bot out of the wastelands
+  // and into the MP Arena for ONE recorded fight between the owner's own two accounts, then stops it:
+  //   defend: opens the arena, presses "Wait for a challenge" and presses it again every waitMs (20 s) until the
+  //           page shows a fight, the card changes (health, credits, kill count) or the marine is dead;
+  //   attack: opens the arena and looks again every lookMs (10 s) until the target list holds the partner, whose
+  //           user ID is in this profile's localStorage "tl-pvp-partner" (typed by the owner, Tampermonkey menu);
+  //           then selects exactly that entry, presses "Attack!" once and stops on the answer page.
+  // The attacker never presses "Wait for a challenge" and never selects any entry but the partner's: other
+  // players are left alone. Everything is recorded by the recorder as usual. Without "tl-pvp" nothing changes.
+  const PVP_KEY = "tl-pvp", PVP_PARTNER_KEY = "tl-pvp-partner";
+  function arenaForm(docs) {
+    for (const d of docs) {
+      const sel = d.querySelector && d.querySelector("form[name=Form] select[name=TARGET]");
+      if (!sel || !sel.form) continue;
+      const subs = [...sel.form.querySelectorAll("input[type=submit]")];
+      const attack = subs.find((el) => /^attack/i.test(el.value || ""));
+      const wait = subs.find((el) => /wait for a challenge/i.test(el.value || ""));
+      if (attack && wait) return { form: sel.form, sel, attack, wait };
+    }
+    return null;
+  }
+  // 3.25: a fight page whose second card is a marine's ("<name>" / Health / Weapon / Armor) and not a monster's
+  // ("Level 4 Overlord - Air" / Health / ...). Recorded 2026-12-16: both the attacker and the attacked marine get
+  // the ordinary COMBAT menu (Attack / Until Death / Run) on such a page.
+  function marineFight(text) {
+    return readEnemyHp(text) !== null && !currentEnemy(text);
+  }
+  function pvpDone(pv, why) {
+    writeJson(PVP_KEY, Object.assign({}, pv, { on: false, doneAt: new Date().toISOString(), result: why }));
+    patchBot({ pvp: null });
+    return { stop: "PvP probe: " + why, now: true };
+  }
+  function pvpProbe(docs, text, s, pv, btn, go, hp) {
+    const role = pv.role === "attack" ? "attack" : "defend";
+    const arena = arenaForm(docs);
+    // a wasteland fight or an item find that is under way is finished the usual way first
+    const marineNow = !arena && !!btn("attack") && marineFight(text);   // 3.25
+    if (!arena && !marineNow && (btn("attack") || btn("pickUp") || btn("leave"))) return null;
+    const id = pv.id || 0;
+    let st = s.pvp && s.pvp.id === id ? s.pvp : null;
+    const save = (p) => { st = Object.assign({}, st, p); patchBot({ pvp: st }); return st; };
+    if (!st) { st = { id, startedAt: Date.now(), waits: 0, looks: 0 }; save({}); }
+    // 3.26: scripted fight. tl-pvp.rounds = how many times Attack is pressed on the marine fight page (one per page);
+    // tl-pvp.end = "run" | "untilDeath" | "stay" (default: nothing more). Without the two fields this is 3.25: stop
+    // as soon as the fight page shows. The page after the fight is recorded, then the bot stops.
+    const rounds = Math.max(0, Math.min(500, Number(pv.rounds) || 0));
+    const end = pv.end === "run" || pv.end === "untilDeath" ? pv.end : "stay";
+    if (marineNow) {
+      const fr = st.fr || 0;
+      if (fr < rounds) return go(btn("attack"), "PvP: round " + (fr + 1) + " of " + rounds, { prep: () => save({ fr: fr + 1, fought: true }) });
+      if (end !== "stay" && !st.endAt) {
+        const e = end === "run" ? btn("run") : btn("untilDeath");
+        if (e) return go(e, end === "run" ? "PvP: run" : "PvP: until death", { prep: () => save({ endAt: Date.now(), fought: true }) });
+      }
+      if (!rounds && end === "stay") return pvpDone(pv, st.attackedAt ? "attack sent; the answer page is recorded" : "a fight with a marine shows on the page");
+      return pvpDone(pv, `scripted fight: ${fr} rounds, end "${end}"${st.endAt ? " pressed and the fight page is still there" : ""}`);
+    }
+    if (st.fought) return pvpDone(pv, `scripted fight over after ${st.fr || 0} rounds (${st.endAt ? end : "it ended before the script did"}); the page after it is recorded`);
+    const mins = Number(pv.minutes) || 15;
+    if (btn("stasis")) return pvpDone(pv, "this marine is dead (stasis page)");
+    if (Date.now() - st.startedAt > mins * 60000) {
+      return pvpDone(pv, role === "defend" ? `nobody attacked in ${mins} minutes` : `the partner was not in the arena in ${mins} minutes`);
+    }
+    if (!arena) {
+      // the attacker looks into the arena, walks out again and comes back every lookMs
+      if (role === "attack" && st.lastLookAt && Date.now() - st.lastLookAt < (Number(pv.lookMs) || 10000)) {
+        return { wait: 2000, note: `PvP: the partner is not in the arena yet (looked ${st.looks || 0} times)` };
+      }
+      const a = btn("mpArena");
+      if (a) return go(a, "PvP: to the MP Arena (#" + ((st.looks || 0) + 1) + ")", { prep: () => save({ looks: (st.looks || 0) + 1, lastLookAt: Date.now() }) });
+      const b = btn("base");
+      if (b) return go(b, "PvP: back to base (#" + ((st.looks || 0) + 1) + ")");
+      return { wait: 3000, note: "PvP: looking for the way to the MP Arena" };
+    }
+    const kills = (text.match(/Kills\s+([\d,]+\s*-\s*[\d,]+)/) || [])[1] || "?";
+    const cardNow = `${hp ? hp.hp : "?"}|${readCredits(text)}|${kills}`;
+    if (role === "defend") {
+      const fight = /(is attacking you|has attacked you|you have killed|has killed you|pasted the floor|walks? up to|lets fight|fightin' words)/i.test(text);
+      if (st.waits > 0 && fight) return pvpDone(pv, "a fight shows on the page");
+      if (st.waits > 0 && st.card && st.card !== cardNow) return pvpDone(pv, "health, credits or the kill count changed while waiting");
+      if (!st.waits || Date.now() - (st.lastWaitAt || 0) >= (Number(pv.waitMs) || 20000)) {
+        const n = st.waits + 1;
+        return go(arena.wait, "PvP: wait for a challenge (#" + n + ")", { prep: () => save({ waits: n, lastWaitAt: Date.now(), card: st.card || cardNow }) });
+      }
+      return { wait: 2000, note: `PvP: waiting for a challenge (pressed ${st.waits} times)` };
+    }
+    // attack
+    if (st.attackedAt) return pvpDone(pv, "attack sent; the answer page is recorded");
+    const partner = String(localStorage.getItem(PVP_PARTNER_KEY) || "").trim();
+    if (!partner) return pvpDone(pv, "no partner ID is set in this browser profile (Tampermonkey menu: PvP: set partner ID)");
+    const opt = [...arena.sel.options].find((o) => o.value && o.value.toUpperCase() === partner.toUpperCase());
+    if (opt) {
+      return go(arena.attack, "PvP: attack the partner", { prep: () => { save({ attackedAt: Date.now() }); arena.sel.value = opt.value; opt.selected = true; } });
+    }
+    // Not there: leave the arena page at once. Its form carries the "wait" request, so pressing the menu's MP Arena
+    // link from here would put this marine on the waiting list, open to anyone; walking out to the base does not.
+    const out = btn("base") || btn("bank") || btn("hospital");   // any way out that is not the arena's own link
+    if (out) return go(out, "PvP: partner not there, leaving the arena (#" + (st.looks || 0) + ")");
+    return { wait: 2000, note: `PvP: the partner is not in the arena yet (looked ${st.looks || 0} times)` };
+  }
+
   function decide(docs, text, s) {
     const L = BOT.labels;
     const hp = readHp(text);
@@ -1062,6 +1165,28 @@
           r.input.dispatchEvent(new Event("change", { bubbles: true }));
         },
       });
+    }
+
+    // 3.24: PvP probe (only with localStorage "tl-pvp".on)
+    const pv = readJson(PVP_KEY, null);
+    if (pv && pv.on) {
+      const r = pvpProbe(docs, text, s, pv, btn, go, hp);
+      if (r) return r;
+    }
+    // 3.25: with no probe on, the MP Arena page is left at once. Its form has an "Attack!" button that the rules
+    // below would take for the fight's Attack (2026-12-16: 23 presses in 68 seconds after a start on that page;
+    // with nobody selected each one only meant "wait for a challenge"). No button of that form is ever pressed here.
+    if (arenaForm(docs)) {
+      const out = btn("base") || btn("bank") || btn("hospital");
+      if (out) return go(out, "Leaving the MP Arena");
+      return { stop: "on the MP Arena page and no way out was found", now: true };
+    }
+    // 3.25: a fight against a marine with no probe on (somebody attacked this marine): never fought. Run once; if the
+    // fight page is still there, stop.
+    if (btn("attack") && marineFight(text)) {
+      const ranAt = Number(s.marineRunAt) || 0;
+      if (Date.now() - ranAt > 60000 && btn("run")) { patchBot({ marineRunAt: Date.now() }); return go(btn("run"), "Attacked by a marine: running"); }
+      return { stop: "attacked by a marine (no PvP probe on)", now: true };
     }
 
     const savings = (readCredits(text) || 0) + (readBank(text) || 0);
@@ -2024,7 +2149,26 @@
   function stepOnce() { patchBot({ stepOnce: true, status: "Stepping" }); }
   function resetCounters() { patchBot({ actions: 0, searches: 0, repeats: 0, healBlockedUntil: null }); refreshBadge(); }
 
+  // 3.24: PvP probe from the Tampermonkey menu (the partner's user ID stays in this profile's localStorage)
+  function pvpSetPartner() {
+    const v = window.prompt("User ID (login name) of your OTHER account: the only marine this one may attack in the MP Arena.", localStorage.getItem(PVP_PARTNER_KEY) || "");
+    if (v === null) return !!localStorage.getItem(PVP_PARTNER_KEY);
+    if (v.trim()) localStorage.setItem(PVP_PARTNER_KEY, v.trim()); else localStorage.removeItem(PVP_PARTNER_KEY);
+    return !!v.trim();
+  }
+  function pvpStart(role) {
+    if (role === "attack" && !pvpSetPartner()) return;
+    writeJson(PVP_KEY, { on: true, role, id: Date.now(), minutes: 15 });
+    patchBot({ running: true, repeats: 0, hist: [], lastSig: null, pvp: null, status: "PvP probe: " + role, deathLog: [] });
+    refreshBadge();
+  }
+  function pvpOff() { writeJson(PVP_KEY, { on: false }); patchBot({ pvp: null }); refreshBadge(); }
+
   if (typeof GM_registerMenuCommand === "function" && isOwner) {
+    GM_registerMenuCommand("PvP probe: wait for a challenge", () => pvpStart("defend"));
+    GM_registerMenuCommand("PvP probe: attack my other account", () => pvpStart("attack"));
+    GM_registerMenuCommand("PvP: set partner ID", pvpSetPartner);
+    GM_registerMenuCommand("PvP: off", pvpOff);
     GM_registerMenuCommand("Export log (.jsonl)", exportAll);
     GM_registerMenuCommand("Auto-play on / off", toggleAuto);
     GM_registerMenuCommand("Add a note", addNote);

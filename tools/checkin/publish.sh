@@ -13,7 +13,7 @@ git checkout -q main
 LAST=$(git log -1 --format=%ct 2>/dev/null || echo 0); AGE=$(( $(date +%s) - LAST ))
 if [ "${FORCE:-0}" != "1" ] && [ "$AGE" -lt 13500 ]; then echo "not publishing yet: last push $((AGE/60)) minutes ago (every 4 hours)"; exit 0; fi
 # the bot that is published is the one that is live on the main account (a newer build may still be in testing)
-BOT=/home/claude/out/terran-legacy-recorder-$(cat /home/claude/work/remote/live-bot-version).user.js
+BOT=/home/claude/out/terran-legacy-recorder-$(head -1 /home/claude/work/remote/live-bot-version).user.js
 CLONE=$(ls -d /home/claude/work/terran-legacy-clone-v3.* | sort -t. -k2,2n | tail -1)
 CV=$(basename "$CLONE" | sed 's/terran-legacy-clone-//')
 if [ "$(head -1 clone/README.txt 2>/dev/null)" = "$(head -1 "$CLONE"/README.txt)" ]; then echo "not publishing: no new clone version since the last push ($CV)"; exit 0; fi
@@ -28,8 +28,8 @@ cp $O/bot/tampermonkey-loader.user.js bot/
 # the campaign bot is the 3.14 build (3.15 is 3.13 plus item handling, without the campaign mode)
 cp /home/claude/out/terran-legacy-recorder-3.14.user.js bot/terran-legacy-bot-campaign.js
 cp $O/bot/tampermonkey-loader-campaign.user.js $O/bot/CAMPAIGN-SETUP.md bot/
-# level mode (second account, 3.22): the levelling build, its loader and the setup guide
-cp /home/claude/out/terran-legacy-recorder-3.22.user.js bot/terran-legacy-bot-level.js
+# level mode (second account, 3.28): the levelling build, its loader and the setup guide
+cp /home/claude/out/terran-legacy-recorder-3.28.user.js bot/terran-legacy-bot-level.js
 cp $O/bot/tampermonkey-loader-level.user.js $O/bot/LEVEL-SETUP.md bot/
 cp $O/tools/tl_analyze.py $O/tools/captcha-rebuild.py $O/tools/captcha-letters.json tools/
 cp /home/claude/work/remote/{digest_core.js,make_digest_js.py,power_survey.js,power_context.js,rng_rounds.js,checkin_core.js,campaign.js,build_314.py,RUNBOOK.md,publish.sh} tools/checkin/

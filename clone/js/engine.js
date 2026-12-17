@@ -905,7 +905,8 @@
         const drop = rollWeightedItem();
         state.pendingDrop = { itemId: drop.id };
         const held = getItem(state.itemId);
-        log(`You have found a ${drop.rarity || "rare"} ${drop.name}.`, "white");
+        // VERIFIED from the page's HTML (2026-12-17): this line is in <font color="blue">, the question after it is not
+        log(`You have found a ${drop.rarity || "rare"} ${drop.name}.`, "blue");
         log(`Will you pickup the ${drop.name} or ignore it?` +
           (held ? ` (You already have a ${held.name}. You can only carry one item.)` : ""), "white");
         state.location = "item_find";
@@ -941,7 +942,6 @@
     const item = getItem(state.itemId);
     const raw = randInt(enemy.minDmg, enemy.maxDmg);
     let dmg = raw - armor.armor;
-    if (item && item.effect === "defense") dmg -= item.value; // order vs. the shield is a GUESS
     // VERIFIED (Level 1 Energy Shield, 238 hits): subtract the armor, then halve, rounded
     // down - but only in a fight round. A hit while you run away only loses the flat armor.
     if (armor.halvesDamage && !fleeing && dmg > 0) dmg = Math.floor(dmg / 2);
@@ -951,6 +951,13 @@
     // Overlord or Level 2 Hydralisk, 10 for a Level 2 Zergling.
     const isPower = Math.random() < CFG.enemyPowerHitChance;
     if (isPower) dmg *= enemy.maxDmg + 1;
+    // VERIFIED (Shield Generator and Small Shield Generator, 2026-12-16): a defence item's number comes off last,
+    // after a power hit's multiplication, and only in a fight round: a hit taken while running away is not lowered
+    // (86 hits). Nothing left = a miss. (Before v3.46 the clone took it off first, fleeing or not.)
+    if (item && item.effect === "defense" && !fleeing) {
+      dmg -= item.value;
+      if (dmg <= 0) return { dmg: 0, isPower: false, miss: true };
+    }
     return { dmg, isPower };
   }
 
@@ -996,8 +1003,8 @@
     // VERIFIED (Assisted Aim, Sergeant Major, 2026-12-16): a damage item's bonus is added after armor and after
     // every halving: Vulcan on a shielded Level 3 Dragoon did 19-23 with it (14-18 without), Hellfire on a ground
     // Level 6 Hydralisk 26-33 (21-28 without). Before v3.45 the clone added it to the roll, before the halving.
-    // GUESSES: a shot that armor swallowed stays a miss, and a power hit multiplies the damage with the bonus in it
-    // (neither case has been recorded).
+    // VERIFIED since: a shot that armor swallowed stays a miss (Targetting Scope, Standard Weapon on Dragoons: 6
+    // misses of 6), and a power hit multiplies the damage with the bonus in it (35 power hits with the Assisted Aim).
     if (dmg > 0) dmg += bonusDmg;
     if (dmg <= 0) return { dmg: 0, isPower: false, miss: true };
     // VERIFIED: a power hit is the damage that got through x the weapon's highest roll
@@ -1487,7 +1494,9 @@
       return done();
     }
     if ((target.rankIndex || 0) < 4) {
-      log("You cannot transfer money to a player of lower rank than Corporal.", "white");
+      // VERIFIED live 2026-12-17 (a Sergeant Major sending to a marine below Corporal): this line, the rank in italics, above the
+      // usual "You have N credits in the bank."; nothing is taken, no fee either.
+      log("You cannot transfer money to a player of lower rank than <i>Corporal</i>.", "white", true);
       bankLine();
       return done();
     }
@@ -1652,30 +1661,35 @@
     render();
   }
 
+  // The Vespene Nugget. RECORDED live 2026-12-17 (131 hand bets by the owner at Sergeant Major):
+  //  - under 100: "Minimum bet: $100. No change accepted." (nothing taken). Any amount from 100 up is accepted,
+  //    multiples of 100 or not (119 was).
+  //  - more than the credits on hand (the bank does not count): "Here's the deal Sparky, if ya bet more than ya
+  //    got, you could lose a lot more than your money..." (nothing happens).
+  //  - three results seen in 130 bets of 100: 115 x "Sorry, Sparky. You lose!" (the stake is gone), 11 x "Lucky shot
+  //    Sparky. You get your money back", 4 x "Someone's on fire tonight! Double your money!" (the stake comes back
+  //    with as much again).
+  // INCOMPLETE (owner, 2026-12-17: no more tests until there is money for a long run): the three shares below are
+  // that one small sample, not a measured rule; a bigger win quoted in old forum posts ("Big Payoff!", ten times
+  // the stake) was never seen and is left out; whether the odds change with the stake, and the highest stake, are
+  // unknown. Before v3.46 the clone's casino was invented (other texts, a jackpot, 44% wins).
   function gambleSlots(amountStr) {
     if (recordTurn()) return;
-    const bet = Math.floor(Number(amountStr));
-    if (!Number.isFinite(bet) || bet <= 0) {
-      log("You must bet at least 1 credit.", "white");
+    const bet = Math.floor(Number(String(amountStr).replace(/[^0-9.]/g, "")));
+    if (!Number.isFinite(bet) || bet < 100) {
+      log("Minimum bet: $100. No change accepted.", "white");
     } else if (bet > state.credits) {
-      log("You don't have enough credits to make that bet.", "white");
+      log("Here's the deal Sparky, if ya bet more than ya got, you could lose a lot more than your money...", "white");
     } else {
-      state.credits -= bet;
       const roll = Math.random();
-      if (roll < 0.04) {
-        const win = bet * 10;
-        state.credits += win;
-        log(`JACKPOT! Three Terran Emblems! You win ${win} credits!`, "green");
-      } else if (roll < 0.18) {
-        const win = bet * 3;
-        state.credits += win;
-        log(`Nice spin! You win ${win} credits!`, "green");
-      } else if (roll < 0.44) {
-        const win = bet * 2;
-        state.credits += win;
-        log(`You win ${win} credits!`, "green");
+      if (roll < (CFG.casinoDoubleChance != null ? CFG.casinoDoubleChance : 0.031)) {
+        state.credits += bet;
+        log("Someone's on fire tonight! Double your money!", "white");
+      } else if (roll < (CFG.casinoDoubleChance != null ? CFG.casinoDoubleChance : 0.031) + (CFG.casinoPushChance != null ? CFG.casinoPushChance : 0.085)) {
+        log("Lucky shot Sparky. You get your money back", "white");
       } else {
-        log(`You pull the lever and lose ${bet} credits.`, "red");
+        state.credits -= bet;
+        log("Sorry, Sparky. You lose!", "white");
       }
     }
     saveAccounts();
@@ -2192,6 +2206,15 @@
       navEl.appendChild(btn);
     }
 
+    // VERIFIED from the sidebar's HTML (2026-12-17): under the four links of the item-find page the original prints
+    // this apology in small Arial type (the four are text links there, not picture buttons).
+    if (loc === "item_find") {
+      const note = document.createElement("div");
+      note.className = "tl-nav-note";
+      note.textContent = "(Forgive the lack of graphics here. It was very late when I added this)";
+      navEl.appendChild(note);
+    }
+
     const artHtml = window.TL_ART.get(loc);
     if (artHtml) {
       artEl.innerHTML = artHtml;
@@ -2515,9 +2538,19 @@
         //    "After my fee (5000), a bounty of 5000 has been placed on <Name> (<NAME>)"
         // Offline there are no other players, so every name is unknown. The clone prints the error line in the
         // message box instead of breaking the page.
+        // RECORDED 2026-12-17 (hand tests with three accounts):
+        //  - your own ID as the target: "You cannot put a price on your own head, sir!"
+        //  - a price above the credits on hand (the bank does not count): "I must insist on full payment up front!
+        //    Return when you can afford... my services."
+        //  - half of the price is the man's fee, the other half is the bounty; no rank limit upward or downward
+        //    between Corporal and Sergeant Major; several bounties on one marine add up.
+        // The order in which the original checks these is a GUESS (each was seen alone).
         const price = parseInt(String(document.getElementById("tl-bounty-amount").value).replace(/[^0-9]/g, ""), 10) || 0;
+        const who = String(document.getElementById("tl-bounty-name").value || "").trim().toLowerCase();
         if (recordTurn()) return; // a click like any other: counts toward the bot-killer and is saved
-        if (price < 10000) log("Sir! My minimum.. price.. is 10,000 credits!", "white");
+        if (who && who === String(activeUserId || "").toLowerCase()) log("You cannot put a price on your own head, sir!", "white");
+        else if (price < 10000) log("Sir! My minimum.. price.. is 10,000 credits!", "white");
+        else if (price > state.credits) log("I must insist on full payment up front! Return when you can afford... my services.", "white");
         else log("Error: That username is not in our database!", "white");
         saveAccounts();
         render();
@@ -2592,7 +2625,7 @@
       inline.innerHTML = `
         <label for="tl-casino-bet">How much do you want to bet?</label>
         <div class="tl-inline-controls">
-          <input id="tl-casino-bet" class="tl-input" type="number" min="0" value="0" style="width:165px">
+          <input id="tl-casino-bet" class="tl-input" type="text" style="width:165px">
           <button type="button" class="tl-btn" id="tl-casino-btn">Gamble!</button>
         </div>
       `;

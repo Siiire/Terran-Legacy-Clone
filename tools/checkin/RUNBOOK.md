@@ -1156,3 +1156,203 @@ more than they bring (decide from the deaths).
   158 finds (Medium Stimpak 42, Turkey Dinner 39, Light Stimpak 38, Lottery Ticket 37, Assisted Aim 1, Small
   Shield Generator 1). 21:05Z: `keepPermanentItems` deleted (permanent items are kept again). Plan
   sergeantmajor-sampling-1 stays at step 1 (Vulcan + Seige Tank Armor, run list of the four Dragoon/Guardian kinds).
+- 2026-12-16 16:45 (21:45Z), from the recorder (ids 165,540-169,250): **my power hits while the Assisted Aim was
+  carried (18:50-19:22Z), 35 of them, all multiples of the weapon's factor:** Vulcan (x50) on a Level 4 Overlord
+  1,100-1,350 = (22-27) x 50 (without the item 900-1,050), on a Level 3 Dragoon 950-1,150 = (19-23) x 50 (without
+  700-850), on a Level 6 Hydralisk 2,200-2,600; Hellfire (x60) on a Level 4 Overlord 2,940-3,480 = (49-58) x 60, on
+  a Level 6 Hydralisk 1,620 and 1,800 = 27 and 30 x 60. So a power hit multiplies the damage with the item's 5
+  already in it.
+- 2026-12-16 17:07 (22:07Z): Sergeant Major, report count 2,780 searches (true 2,816), +478, 257 kills, 1 death
+  (power hit, Level 5 Mutalisk): report 15, true 16, all power hits. Bank 5,853,463. Report lastId 180,762.
+  **NEW ITEM KIND at 21:17:44Z (id 177,425): "You have found a uncommon Shield Generator."**; card "[?] [drop]"
+  (permanent); [?] "You examine your Shield Generator.. Lowers damage done to you by 20"; verified through the
+  Seige Tank Armor: Level 5 Mutalisk 19-28 (100 hits), Level 4 Mutalisk 1-9, Level 4 Overlord 1-4 with 376 misses
+  in 470, Hydralisks all miss. **Power hits with it: the 20 comes off AFTER the multiplication** (Level 5 Mutalisk
+  3,740 = 40 x 94 - 20; Level 4 Overlord 540 = 8 x 70 - 20; Level 6 Hydralisk 38 = 1 x 58 - 20; seven power hits,
+  all fit). The bot keeps it and leaves other finds. TALLY NOTE: enemy-hit ranges from 21:17:47Z on are 20 low while
+  it is carried. One Lottery prize, 606: thirty-six at this rank. 187 finds.
+- 2026-12-16 18:10 (23:10Z): Sergeant Major, report count 3,190 searches (true 3,226), +410, 221 kills, 1 death
+  (power hit, Level 5 Mutalisk): report 16, true 17, all power hits. Bank 6,216,478. Report lastId 184,691. The
+  Shield Generator is still carried; the hour's 23 item finds were left on the ground, among them a SECOND Shield
+  Generator. 210 finds at this rank (Turkey Dinner 58, Light Stimpak 51, Medium Stimpak 50, Lottery Ticket 47,
+  Shield Generator 2, Assisted Aim 1, Small Shield Generator 1). Lottery prizes unchanged (36).
+- 2026-12-16 18:20 (23:20Z): **Shield Generator replaced** (id 185,301): at a Lottery Ticket find, "Use Current
+  Item" with it answered "This item is not a single use item", then "You pickup the Lottery Ticket".
+  `keepPermanentItems` was false from 23:16Z until that pickup and is deleted again (a permanent item is kept).
+  **Hits taken while running away were NOT lowered by the Shield Generator** (ids 182,800-185,200, 86 of them, no
+  miss): Level 3 Guardian 59-67 (32), Level 3 Dragoon 50-66 (24), Level 3 Wounded Dragoon 40-56 (11), Level 4
+  Wounded Dragoon 47-62 (10), Level 4 Rogue Wraith Fighter 47-65 (9): the plain Seige Tank Armor ranges. In a fight
+  round the same item took 20 off every hit.
+- 2026-12-16 19:12 (00:12Z Dec 17): Sergeant Major, report count 3,546 searches (true 3,582), +356, 186 kills, 1
+  death (power hit, Level 5 Mutalisk): report 17, true 18, all power hits. Bank 6,505,814. Report lastId 188,143.
+  Lottery prizes 362, 31, 872, 60, 493, 479, 726, 856: forty-four at this rank. 236 finds (Turkey Dinner 60, Medium
+  Stimpak 59, Lottery Ticket 57, Light Stimpak 56, Shield Generator 2, Assisted Aim 1, Small Shield Generator 1).
+  **Bot 3.24 live from 00:11Z** (a new file is used from the bot's next click: the game page reloads the script at
+  every page). **MP Arena, first time for this account (ids 188,135-188,143):** "You look into the Multi-Player
+  Arena." with the list "Select a user to attack" / "No one is here"; "Wait for a challenge" -> "You are in the
+  Multi-Player Arena, waiting for a challenge", and the list then holds the bot's own entry ("Sergeant Major
+  <Name>") and nobody else. tl-pvp = {on, role "defend", minutes 15} set at 00:11:33Z: the bot presses the button
+  about every 21 seconds until a fight shows, the card changes, or 15 minutes pass.
+- 2026-12-16 19:22 (00:22Z Dec 17): **FIRST PvP FIGHT, the bot as the defender (ids 188,166-188,250).** Waiting
+  since 00:11:40Z; at the wait press of 00:17:19Z the page read "**You have been paged by System (SYSTEM)**" /
+  "**<Name> (<ID>) Is attacking you.**" / "You have successfully dodged a blow that could have done damage!", the
+  menu became COMBAT (Attack / Until Death / Run) and the page showed the attacker's card: "<name> Health
+  (842/995) Weapon Vulcan Cannon S-F2 Armor Seige Tank Armor". The bot pressed Attack 38 times (00:17:21-00:18:25Z).
+  Every round has the same five lines: "Staff Sergeant hits you with Vulcan Cannon S-F2 for A." (the rank alone,
+  no name) / my first shot / "Staff Sergeant hits you with Vulcan Cannon S-F2 for 0." / my second shot / "Staff
+  Sergeant hits you with Vulcan Cannon S-F2 for B." A and B ran from -5 to 4: a hit of 0 or less is PRINTED with
+  its number ("for -3.") and does nothing; only positive ones cost health. The middle line was 0 every time. My
+  shots: "You hit the <name> with your Vulcan Cannon S-F2 for 1-4." or "You miss the <name>". Power hits: mine 50,
+  100, 200 (x 50); the attacker's "**POWER HIT** ... for -150." (nothing lost), "for 0.", and "for 50." (50 lost).
+  My health 3,551 -> 3,427; the attacker's card went 842 -> 412. At 00:18:27Z, with that card still at 412: "**You
+  have been paged by System (SYSTEM)**" / "**<Name> (<ID>) has attacked you, but you pasted the floor with him.**" /
+  "You are in the colony." Credits 21,345 -> 23,891 (+2,546); the card's kill line 14502-0 -> 14502-1. The bot
+  stopped ("PvP probe: a fight shows on the page") and went back to ordinary play at 00:22Z (start command).
+- 2026-12-16 19:29 (00:29Z Dec 17): **BOT FAULT (3.24) on the arena page, ids 188,251-188,297:** restarted with
+  the start command while it stood on the MP Arena page, the bot's ordinary rules took the page's "Attack!" button
+  for the fight's Attack and pressed it 23 times (00:22:31-00:23:39Z). Nothing was selected in the list, so every
+  press answered "You are in the Multi-Player Arena, waiting for a challenge": pressing "Attack!" with no target
+  is the same as "Wait for a challenge". No marine was attacked and nothing was lost. RULE UNTIL FIXED: never
+  start the bot while the game shows the MP Arena page (go to Base first).
+  **PvP, the defender runs (by hand, ids 188,339-188,349):** waiting from 00:26:15Z; attacked at 00:26:25Z (same
+  pager lines; the attacker's card "Health (994/995)"); two rounds; "Run" at 00:26:33Z: "You successfully escape!"
+  / "You are in the colony." Health and credits as the rounds left them (3,262; 26,368), kill line unchanged
+  (14503-1). No further line followed. Bot stopped by hand at the Base page.
+- 2026-12-16 20:23 (01:23Z Dec 17): Sergeant Major, report count 3,894 searches (true 3,930), +348, 164 kills, 1
+  death (power hit, Level 5 Mutalisk): report 18, true 19, all power hits. Bank 6,770,993. Report lastId 191,244.
+  Ordinary play again (bot 3.24). Lottery prizes 334, 118, 320: forty-seven at this rank. 262 finds (Medium Stimpak
+  69, Turkey Dinner 67, Lottery Ticket 62, Light Stimpak 60, Shield Generator 2, Assisted Aim 1, Small Shield
+  Generator 1). Card item: a Turkey Dinner.
+- 2026-12-16 21:32 (02:32Z Dec 17): Sergeant Major, report count 4,335 searches (true 4,371), +441, 220 kills, 4
+  deaths, all power hits by a Level 5 Mutalisk: report 22, true 23. Bank 7,124,698. Report lastId 194,767. Lottery
+  prizes 309, 136, 471, 28, 64, 932, 608, 367: fifty-five at this rank. 286 finds; no new kind. Card item: a Medium
+  Stimpak.
+- 2026-12-16 21:35 (02:35Z Dec 17): **bot 3.26 live from 02:33Z** (the probe can fight a set number of rounds
+  and then run or press Until Death; ordinary rules keep off the arena form and do not fight a marine). **PvP as
+  the defender, ids 194,830-194,839:** waiting from 02:33:53Z; attacked (pager lines at the wait press of
+  02:34:33Z; the attacker's card "Health (990/995)"); the bot pressed Until Death at once: "You have killed Staff
+  Sergeant <Name>! You gain 70 experience, and 2053 credits." / "You look into the Multi-Player Arena." Health
+  1,563 -> 969, credits 32,740 -> 34,793, kill line 14888-1 -> 14888-2.
+- 2026-12-16 21:41 (02:41Z Dec 17): **PvP as the attacker, two ranks down (id 195,195):** the arena list held
+  "Staff Sergeant <Name>"; "Attack!" on it answered "C'mon, leave the newbies alone!" / "You look into the
+  Multi-Player Arena." No fight. The list then also showed the bot's own entry: a refused attack leaves the
+  attacker on the waiting list. Back on ordinary play at 02:42Z ("Leaving the MP Arena", bank, hospital).
+- 2026-12-16 21:51 (02:51Z Dec 17): **PvP as the attacker, one rank down (ids 195,839-195,863): allowed.**
+  "You walk up to Master Sergeant <Name>." / "<me>: Lets get it on!" / "<them>: You and what army?!" (the list
+  entry itself still read "Staff Sergeant <Name>"). Ten rounds ("Master Sergeant hits you with Vulcan Cannon S-F2
+  for N.", N from -5 to 3; one "**POWER HIT** ... for -100."), then Until Death: "You have killed Master Sergeant
+  <Name>! You gain 80 experience, and 653 credits." / "You look into the Multi-Player Arena." Health 3,349 ->
+  2,215, kill line 14942-2 -> 14942-3. (A Staff Sergeant gave 70 experience at 02:35Z.) Ordinary play from 02:52Z.
+- 2026-12-16 22:04 (03:04Z Dec 17): plan pvp-gear-1 (Standard Weapon + Standard Armor, runs from every
+  wasteland enemy). **PvP as the attacker in that gear (one rank down), 12 rounds:** every round two lines "Master
+  Sergeant hits you with Vulcan Cannon S-F2 for N.", N from 37 to 46 (24 shots; no "for 0." line this time), and one
+  "You miss the <name>" (the Standard Weapon fires once). Health 3,790 -> 2,864. "Run" failed twice: "You turn
+  around to run away, but Master Sergeant <Name> is too fast for you!" / "Master Sergeant <Name> attacks, but does
+  not hit you!". At the second failed run the page also said "**<Name> (<ID>) Has attacked and killed you.**":
+  stasis from 03:04:21Z; half of the 17,444 on hand lost. Ordinary play (same gear) from 03:08Z.
+- 2026-12-16 22:12-22:26 (03:12-03:26Z Dec 17): arena gear series, the bot attacking a Master Sergeant <Name> (Vulcan
+  Cannon S-F2 + Seige Tank Armor) seven times, 12 rounds each (one fight 5 rounds, one 3), plans pvp-gear-2..8.
+  Hits taken from the Vulcan per armor worn: Advanced Combat Armor 34-43, Firebat Battle Suit 28-36, Level 1 Energy
+  Shield 17-22 (a halving, not a flat number), Vulture Combat Suit 20-29, Goliath Mech Armor 5-14 (three fights).
+  Power hits taken: 1700, 1550, 1100, 1000, 850, 1250, 300, 650, 300 = the reduced hit x 50 (armor comes off before
+  the multiplication). Own weapon against the Seige Tank Armor: C-10 Canister Rifle, 20mm Laser Pistol, Perdition
+  Flamethrower, Double Nozzle Flamethrower (two shots a round), Bazooka Rocket Launcher, 45mm Laser Rifle = every
+  shot "You miss"; Hellfire Missile Launcher hit for 0-4, power hits 240 and 120 (x 60). Opening shouts differ from
+  fight to fight ("Lets get it on!" / "You and what army?!" or "Lets fight!" / "Them's fightin' words!"). The captcha
+  came up once in the middle of a fight; after the answer the fight went on. "Run" worked 6 times and failed once
+  ("…is too fast for you!"), the second try worked. Twice the other marine left first: "You raise your <weapon> to
+  attack, but you find that Master Sergeant <Name> has dissapeared". Lowest health 151 of 3,875; no death. Back on
+  plan sergeantmajor-back-1 (Vulcan Cannon S-F2) from 03:26Z.
+- 2026-12-16 22:34 (03:34Z Dec 17): Sergeant Major, report 4,621 searches (true 4,657). Window: 286 searches, 106
+  kills, 3 captchas, 19 item finds (no permanent one), deaths 21:57 (Level 5 Mutalisk, power hit), 22:04 (arena),
+  22:32 (Level 4 Rogue Wraith Fighter, power hit, in Goliath Mech Armor). The Seige Tank Armor was sold at 22:03 for
+  the gear series (6,250); plan sergeantmajor-back-1 buys it back at the next cave. Bank 7,195,891.
+- 2026-12-16 22:42 (03:42Z Dec 17): one more arena fight (attacker, Vulcan + Goliath, 2 rounds, "Run" worked at once),
+  then four looks into the arena: the marine just attacked was no longer on the list although he had not moved.
+  Ordinary play again from 03:46Z.
+- 2026-12-16 23:36 (04:36Z Dec 17): Sergeant Major, report 4,940 searches (true 4,976). Window: 319 searches, 173
+  kills, 3 captchas, 16 item finds (no permanent one), 1 death (22:47, Level 5 Mutalisk, power hit, in Goliath).
+  Seige Tank Armor bought back at a cave at 23:16 (12,500; Goliath sold for 2,600). Bank 7,423,753.
+- 2026-12-17 00:38 (05:38Z): Sergeant Major, report 5,272 searches (true 5,308). Window: 332 searches, 173 kills, 4
+  captchas, 24 item finds, 2 deaths (Level 5 Mutalisk power hits). NEW ITEM KIND at 05:35:19Z (id 203,630): "You have
+  found a uncommon Targeting Scope." -> "[?]": "Increases damage you do by 1"; picked up and kept. Plan scope-miss-1
+  from 05:39Z (id 203,873): Standard Weapon for 40 searches with the scope carried, fights everything, then Vulcan
+  Cannon S-F2 again. Bank 7,697,812.
+- 2026-12-17 01:41 (06:41Z): Sergeant Major, report 5,648 searches (true 5,684). Window: 376 searches, 184 kills, 3
+  captchas, 35 item finds (none taken: the Targeting Scope holds the item slot), 1 death (01:38, Level 5 Mutalisk
+  power hit). Standard Weapon + Targeting Scope, ids 203,873-204,168 (41 searches, 28 shots): Dragoon / Wounded
+  Dragoon 6 of 6 "You miss the …"; other kinds 10 misses, hits 4-9 (9 of them). A swallowed shot stays a miss with
+  the +1 item. Vulcan Cannon S-F2 again from 05:44Z. Bank 7,934,863.
+- 2026-12-17 02:44 (07:44Z): Sergeant Major, report 6,020 searches (true 6,056). Window: 372 searches, 201 kills, 3
+  captchas, 27 item finds (none taken, Targeting Scope carried), 1 death (02:16, Level 4 Rogue Wraith Fighter power
+  hit). Bank 8,195,180.
+- 2026-12-17 03:46 (08:46Z): Sergeant Major, report 6,267 searches (true 6,303). Window: 247 searches, 134 kills, 3
+  captchas, 16 item finds (none taken, Targeting Scope carried), 3 deaths (power hits: Rogue Wraith Fighter 03:00 and
+  03:24, Level 5 Mutalisk 03:32). Bank 8,360,298.
+- 2026-12-17 04:48 (09:48Z): Sergeant Major, report 6,561 searches (true 6,597). Window: 294 searches, 165 kills, 3
+  captchas, 26 item finds (none taken, Targeting Scope carried), 1 death (03:55, Level 5 Mutalisk power hit).
+  Bank 8,598,238.
+- 2026-12-17 04:57-04:59 (09:57-09:59Z): two arena fights as the attacker against a Sergeant Major <Name> (same rank:
+  allowed), Vulcan Cannon S-F2 + Seige Tank Armor on both sides, Targeting Scope carried, 12 rounds each, "Run" worked
+  both times. Own shots: 24 misses, hits 3-6 (3x5, 4x6, 5x8, 6x5); the other marine's shots (no item): -5..4. Since
+  the scope, Vulcan hits in the wastelands are 2 higher than before (Overlord 19-24 instead of 17-22): the Targeting
+  Scope adds 2, its text says 1. From 10:00Z keepPermanentItems false (the next find replaces the scope).
+- 2026-12-17 05:08 (10:08Z): the Targeting Scope was replaced by the next find (Medium Stimpak); keepPermanentItems
+  key removed again. 05:12: arena fight as the attacker without an item (Vulcan vs Seige Tank Armor, 12 rounds, "Run"
+  worked): 13 misses, hits 1-4 (with the scope: 3-6). 05:11: attacked by a Sergeant Major <Name> while waiting in
+  the arena; the attacker fought 6 rounds and ran before the bot's next click, which showed the page line "…Is
+  attacking you." together with "…has dissapeared"; no health lost. Ordinary play from 10:13Z.
+- 2026-12-17 05:25-05:50 (10:25-10:50Z): arena weapon series, plans pvp-roll-1..8: the bot attacked a Sergeant Major
+  <Name> eight times with a different weapon each time (C-10, 20mm Laser, Perdition, Double Nozzle, Bazooka, 45mm
+  Laser, Hellfire, Standard Weapon), stood still while the other marine fired 20 rounds, then ran ("Run" worked at
+  the first try every time). Seige Tank Armor kept on; health never below 3,400. Back on Vulcan Cannon S-F2 (plan
+  sergeantmajor-back-2) from 10:50Z.
+- 2026-12-17 05:58 (10:58Z): Sergeant Major, report 6,820 searches (true 6,856). Window: 259 searches, 133 kills, 2
+  captchas, 18 item finds, 2 deaths (power hits: Rogue Wraith Fighter 05:13, Level 5 Mutalisk 05:56). NEW ITEM KIND at
+  10:02Z: Rejuvenator, "[?]": "Restores 300 HP per second" (health 2,787 -> 3,687 in six seconds); permanent ("This
+  item is not a single use item"); replaced by the next find at 10:06Z. Bank 8,791,508.
+- 2026-12-17 07:04 (12:04Z): Sergeant Major, report 7,102 searches (true 7,138). Window: 282 searches, 129 kills, 3
+  captchas, 22 item finds (none permanent), 3 deaths (Level 5 Mutalisk power hits 06:10, 06:35, 06:57). Hellfire
+  Missile Launcher on from 12:03Z (plan pvp-roll-12). Bank 8,944,649.
+- 2026-12-17 07:05-07:16 (12:05-12:16Z): arena, attacker standing still against a Sergeant Major <Name> wearing a
+  Level 1 Energy Shield, weapons Hellfire, 45mm Laser, Bazooka, Double Nozzle (plans pvp-roll-12..17). In the last
+  fight the other marine died on his own page; the bot's next page: "**<Name> (<ID>) has attacked you, but you pasted
+  the floor with him.**", credits 15,650 -> 25,650, Kills "16284-3" -> "16284-4", experience unchanged. Back on Vulcan
+  Cannon S-F2 (plan sergeantmajor-back-4) from 12:17Z.
+- 2026-12-17 08:05 (13:05Z): Sergeant Major, report 7,417 searches (true 7,453). Window: 315 searches, 146 kills, 3
+  captchas, 21 item finds (one Poor Rejuvenator), no death. Bank 9,210,008.
+- 2026-12-17 08:15-08:24 (13:15-13:24Z): arena against a Sergeant Major <Name> in a Level 1 Energy Shield: Double
+  Nozzle and Perdition fights standing still (plans pvp-roll-21, 22; one failed "Run", second try worked), then with
+  the 20mm Laser Pistol (pvp-roll-23) one Attack: "**POWER HIT** You hit the <Name> with your 20mm Laser Pistol for
+  132." / "You have killed Sergeant Major <Name>! You gain 90 experience, and 3325 credits."; Kills "16470-4" ->
+  "16470-5". Back on Vulcan Cannon S-F2 (plan sergeantmajor-back-5) from 13:26Z.
+- 2026-12-17 09:07 (14:07Z): Sergeant Major, report 7,673 searches (true 7,709). Window: 256 searches, 139 kills, 3
+  captchas, 15 item finds (none taken: a Poor Rejuvenator is carried), 2 deaths (power hits: Rogue Wraith Fighter
+  08:25, Level 5 Mutalisk 09:01). Bank 9,500,365.
+- 2026-12-17 09:09 (14:09Z): arena fight as the attacker with the Poor Rejuvenator carried (Vulcan vs Seige Tank
+  Armor, 12 rounds, "Run" worked): health fell 3,772 -> 3,753, exactly the hits printed; no healing during the fight
+  (in the wastelands it had risen 3,853 -> 3,875 in eight seconds). From 14:11Z keepPermanentItems false until the
+  next find replaces the item.
+- 2026-12-17 10:09 (15:09Z): Sergeant Major, report 7,954 searches (true 7,990). Window: 281 searches, 157 kills, 2
+  captchas, 18 item finds, 1 death (10:05, Level 5 Mutalisk power hit). Poor Rejuvenator replaced at 14:16Z, key
+  keepPermanentItems removed. Bank 9,730,729.
+- 2026-12-17 11:11 (16:11Z): Sergeant Major, report 8,233 searches (true 8,269). Window: 279 searches, 139 kills, 3
+  captchas, 27 item finds (none permanent), 1 death (10:42, Level 5 Mutalisk power hit). Bank 9,949,591.
+- 2026-12-17 12:13 (17:13Z): Sergeant Major, report 8,546 searches (true 8,582). Window: 313 searches, 164 kills, 3
+  captchas, 21 item finds (none permanent), no death. Bank 10,254,763.
+- 2026-12-17 13:15-15:19 local: no bot play (PC restart, then play by hand). 15:19 (20:19Z): bot started again, plan
+  sergeantmajor-back-5. 20:20:18Z arena, attacker, "Until Death" pressed at once against a Sergeant Major <Name>
+  (same gear): one page without round lines: "You have killed Sergeant Major <Name>! You gain 90 experience, and
+  8276 credits."; health 2,511 -> 3. 20:26:42Z attacked again and stood still; the other marine pressed Until Death;
+  next click 20:27:05Z: "**<Name> (<ID>) Has attacked and killed you.**" / "You can not play for 4 minutess and 41
+  seconds."; half of 28,886 on hand lost. Ordinary play from 20:28Z.
+- 21:24Z Dec 17: main running, Vulcan + Adamite Vest (bought 20:49Z for 1,435,200; Seige Tank Armor sold for
+  6,250), bank 9,198,224. Vest, first reading: normal hits top out at "minus 40, then halved" (L4 Overlord 5-14,
+  L5 Mutalisk 22-26, L4 Mutalisk 12-17); while running away minus 40 only (L3 Guardian 64-73); low end of the
+  ranges not explained yet. One death in the vest (L4 Rogue Wraith Fighter, power hit). The recorder on this
+  profile also holds pages of other accounts from 21:00Z on, so the rank's running totals are mixed from there.
+- 22:26Z Dec 17: main running, Vulcan + Adamite Vest, Rejuvenator carried, bank 9,788,053, no death this hour.
+  ADAMITE VEST SETTLED: armor 40, then halved (rounded down); while running away minus 40 only (L4 Overlord 50-69
+  -> 5-14 in 1,235 hits; L5 Mutalisk 84-93 -> 22-26; L6 Hydralisk 44-57 -> 2-8; L3 Guardian fleeing 104-113 ->
+  64-73). Rejuvenator: no healing in the MP Arena (fight or list), heals in the wastelands. Bank: "You cannot
+  transfer money to a player of lower rank than Corporal." Sergeant Major checklist empty.

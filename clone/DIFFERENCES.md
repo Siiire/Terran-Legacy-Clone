@@ -3,7 +3,7 @@
 The clone copies Terran Legacy Classic as it was recorded in live play, down to its spelling. This file lists
 every place where the clone knowingly does something else, and why. It is updated with every clone version.
 
-Last updated for clone v3.45 (2026-12-16).
+Last updated for clone v3.46 (2026-12-17).
 
 Three kinds of entry:
 
@@ -62,6 +62,14 @@ old forum or the FAQ only and was not seen in play.
   because its button frees you at once).
 - **Since:** v3.45.
 
+### A7. The bounty News line without its template words
+- **Live game:** when a bounty is claimed the News reads "ENEMY LOSER <Rank> <Name> has claimed the bounties on
+  <Name> worth 15000 credits!" (kill by the attacker) or "USERHASH LOSER <Rank> <Name> has claimed ..." (kill by
+  the defender). The capital words are placeholders the original never filled in. Recorded.
+- **Clone:** nobody can claim a bounty offline (C2). The line is recorded here so that it is printed without those
+  words on the day it exists: "<Rank> <Name> has claimed the bounties on <Name> worth N credits!".
+- **Since:** noted with v3.46.
+
 ## B. Display slips that are left out
 
 ### B1. The bank figure with two decimal points
@@ -87,8 +95,12 @@ old forum or the FAQ only and was not seen in play.
   - The MP Arena lets you in and shows the recorded page. "Wait for a challenge" works as recorded and lists
     your own marine, but nobody else ever comes: "Attack!" on anything but yourself answers "No one is here.
     (Single-player offline mode)".
-  - In the Dark Corner every name is unknown, so "Mark!" can only answer the minimum-price line or the
-    unknown-name error. No bounty can be placed.
+  - In the Dark Corner every name but your own is unknown, so "Mark!" can only answer with the recorded refusals
+    (your own head, the minimum price, not enough credits on hand) or the unknown-name error. No bounty can be
+    placed. How bounties work between marines is recorded (half of the price is the fee; they add up; they are
+    paid silently to the winner of the fight, attacker or defender) and waits for opponents.
+  - Fights between marines are recorded in detail (see README, v3.46) and are not built: the clone has nobody to
+    fight.
   - Bank transfers work between the accounts saved in this browser, with the recorded lines and fee.
 
 ### C3. The anti-bot check is drawn by the clone
@@ -127,7 +139,12 @@ These look like mistakes. They are the live game's, recorded, and kept:
 - The extra spaces in the stasis time ("for   5 minutess .").
 - The stasis button leads to the hospital page (its form is a hospital request). Clicking it early does not add
   time.
-- The guard at the MP Arena speaks of "a commander or better" but lets a Corporal in.
+- The guard at the MP Arena speaks of "a commander or better" but lets a Corporal in. The FAQ says the same and
+  is just as outdated.
+- The Targetting Scope's text says "Increases damage you do by 1"; it adds 2.
+- The Adamite Vest halves what gets through its armor, and its shop line does not say so.
+- "You have found a rare Rejuvenator." next to "a uncommon ..." for the other permanent kinds.
+- The casino's "No change accepted." is only talk: any amount from 100 up is taken.
 - The lines for clicking again and again while in stasis.
 
 ## E. Not differences: what is still a guess
@@ -135,3 +152,6 @@ These look like mistakes. They are the live game's, recorded, and kept:
 Numbers and texts that have not been recorded yet are estimates, not decisions. They are marked GUESS or ESTIMATE
 in the code and named in `README.txt` under the version that introduced them (for example ranks above the highest
 one played, or items that have not been found in play). They are replaced as play confirms them.
+
+The casino is the one place marked INCOMPLETE rather than guessed: its lines are recorded, its odds rest on 130
+bets, and a bigger win known only from old forum posts is left out until it is seen.
