@@ -1,4 +1,4 @@
-TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.46, ZERO NODE)
+TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.46.1, ZERO NODE)
 ==========================================================================
 
 HOW TO RUN
@@ -7,6 +7,15 @@ Extract this ZIP and double-click `index.html` in any browser.
 No Node, Python, or web server required!
 Default account: User ID `marine` (blank password), or click "Create a new character".
 Any v1 or v2 localStorage saves are migrated automatically.
+
+WHAT'S NEW IN v3.46.1 (two bugs of the clone fixed)
+---------------------------------------------------
+Both were found by an outside code review, both were the clone's own mistakes, not the game's.
+- A bank transfer to yourself was lost if you logged out or reloaded the page before your next click: the notice
+  lines were shown at the next login but the amount was never credited. It is credited now in every case.
+- A regeneration item (Poor Rejuvenator, Rejuvenator) did not heal while you clicked faster than once a second,
+  which is any fight: every click set its clock back. It has a clock of its own now and heals during fights, as
+  recorded live.
 
 WHAT'S NEW IN v3.46 (Sergeant Major closed: the Adamite Vest, three more items, the casino's real lines)
 ------------------------------------------------------------------------------------------------------

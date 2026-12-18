@@ -260,7 +260,9 @@
       showBankHistory: false,
       turnsSinceCaptcha: 0,
       nextCaptchaTurns: nextCaptchaTurnThreshold(),
-      lastTickMs: Date.now()
+      stasisSelf: false,
+      arenaWaiting: false,
+      lastRegenMs: Date.now()
     };
   }
 
@@ -340,7 +342,6 @@
   function saveAccounts() {
     try {
       if (state) {
-        state.lastTickMs = Date.now();
         accounts[activeUserId] = state;
       }
       localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
@@ -459,8 +460,9 @@
     if (state && state.pendingNotices && state.pendingNotices.length) {
       state.pendingNotices.forEach((line) => log(line, "white"));
       state.pendingNotices = [];
-      if (state.pendingSelfCredit) { state.bank += state.pendingSelfCredit; state.pendingSelfCredit = 0; }
     }
+    // v3.46.1: credited on its own, not only when the notice lines are still waiting (see attemptLogin)
+    if (state && state.pendingSelfCredit) { state.bank += state.pendingSelfCredit; state.pendingSelfCredit = 0; }
     if (!state || !CFG.captchaEnabled) return false;
     state.turnsSinceCaptcha = (state.turnsSinceCaptcha || 0) + 1;
     const limit = state.nextCaptchaTurns || 800;
@@ -496,6 +498,9 @@
     // lines that arrived while this marine was away (bank transfers): shown on the first page, as in the original
     (state.pendingNotices || []).forEach((line) => log(line, "white"));
     state.pendingNotices = [];
+    // v3.46.1: a transfer to yourself that was still waiting when you logged out or reloaded is credited here.
+    // Before, the lines were shown and cleared and the amount was lost (against DIFFERENCES.md, A3).
+    if (state.pendingSelfCredit) { state.bank = (state.bank || 0) + state.pendingSelfCredit; state.pendingSelfCredit = 0; }
     accounts[uid] = state;
     saveAccounts();
 
@@ -610,15 +615,18 @@
 
     const item = getItem(state.itemId);
     if (item && item.effect === "regen" && state.location !== "stasis" && state.hp > 0 && state.hp < state.maxHp) {
-      const elapsedSec = Math.floor((now - (state.lastTickMs || now)) / 1000);
+      // v3.46.1: the regeneration clock is its own (lastRegenMs) and only moves on by the whole seconds that were
+      // paid out. Before, every save set the shared clock back to "now", so clicking faster than once a second
+      // (any fight) kept a full second from ever passing and the item never healed.
+      const elapsedSec = Math.floor((now - (state.lastRegenMs || now)) / 1000);
       if (elapsedSec >= 1) {
         const healAmt = elapsedSec * item.value;
         state.hp = Math.min(state.maxHp, state.hp + healAmt);
-        state.lastTickMs = now;
+        state.lastRegenMs = (state.lastRegenMs || now) + elapsedSec * 1000;
         dirty = true;
       }
     } else {
-      state.lastTickMs = now;
+      state.lastRegenMs = now;
     }
 
     if (dirty) {
@@ -1233,7 +1241,8 @@
       // VERIFIED (five tickets at Staff Sergeant): "You use the Lottery Ticket..." / "You feel 95 credits richer!",
       // and the prize is added to the BANK, not to the credits on hand. Prizes seen: 14 at Staff Sergeant (42 to
       // 995) and 30 at Master Sergeant (26 to 986), spread evenly, never 1,000 or more and no higher at the higher
-      // rank. The range used here (1 to 999, every amount equally likely) fits those 44; its exact ends are a guess.
+      // rank. At Sergeant Major 100 more prizes were read, the lowest 2, again none of 1,000 or more. The range used here
+      // (1 to 999, every amount equally likely) fits all 144; its exact ends are a guess.
       const prize = 1 + Math.floor(Math.random() * 999);
       state.bank = (state.bank || 0) + prize;
       log(`You use the ${item.name}...`, "white");

@@ -1356,3 +1356,20 @@ more than they bring (decide from the deaths).
   -> 5-14 in 1,235 hits; L5 Mutalisk 84-93 -> 22-26; L6 Hydralisk 44-57 -> 2-8; L3 Guardian fleeing 104-113 ->
   64-73). Rejuvenator: no healing in the MP Arena (fight or list), heals in the wastelands. Bank: "You cannot
   transfer money to a player of lower rank than Corporal." Sergeant Major checklist empty.
+- 23:08Z Dec 17: PROMOTED to Warrant Officer ("You have recieved a promotion!" / "You are now a Warrant Officer").
+  Buy Life: 4,356 credits a click for 363 HP (12 a point), six clicks, maximum health 6,053. Main on Vulcan +
+  Adamite Vest, Rejuvenator carried, bank 9,916,587. Check-ins verify the rank "Warrant Officer" from here on.
+- 23:29Z Dec 17: main at Warrant Officer, running, no death. 352 searches at the rank: the same eleven enemy kinds
+  and damage ranges as at Sergeant Major; kills pay 2,600-2,682 credits and 52,040-118,780 experience; 47,304,728
+  experience to the next rank. Bank 10,356,772. 23:31Z plan wo-fight-all-1: Vulcan + Adamite Vest, runs from
+  nothing.
+- 00:32Z Dec 18: main at Warrant Officer on bot 3.29, running, no death at the rank (739 searches). Bank
+  10,987,754. Level 3 Wounded Dragoon now killed (44; 2,600-2,681 credits, to 121,320 experience). 00:34Z plan
+  wo-fight-all-2: fightForData on, so the Dragoon, Guardian, Level 4 Wounded Dragoon and Wraith fights go to the end.
+- 01:36Z Dec 18: main at Warrant Officer, running, no death at the rank (1,015 searches), bank 11,613,212. With
+  fightForData on, all eleven kinds have 11 or more kills; kills pay 2,600-2,703 credits and 52,040-125,700
+  experience. Two more accounts started at Recruit on bot 3.29 in their own browser profiles (a farmer and a gear
+  tour with waitForMoney); a new marine starts with 45/45 health, 50 credits, Standard Weapon and Standard Armor.
+- 02:38Z Dec 18: main at Warrant Officer, running, no death at the rank (1,296 searches), bank 12,247,118. Enemy
+  health on the cards = base x 10 (Dragoon 1,750). Power hits through the Adamite Vest = the halved hit x (top of
+  the roll + 1), e.g. Level 3 Guardian 3,648 = 32 x 114. Hospital at this rank: 5 credits a point.

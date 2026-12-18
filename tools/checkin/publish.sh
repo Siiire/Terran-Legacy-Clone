@@ -28,8 +28,8 @@ cp $O/bot/tampermonkey-loader.user.js bot/
 # the campaign bot is the 3.14 build (3.15 is 3.13 plus item handling, without the campaign mode)
 cp /home/claude/out/terran-legacy-recorder-3.14.user.js bot/terran-legacy-bot-campaign.js
 cp $O/bot/tampermonkey-loader-campaign.user.js $O/bot/CAMPAIGN-SETUP.md bot/
-# level mode (second account, 3.28): the levelling build, its loader and the setup guide
-cp /home/claude/out/terran-legacy-recorder-3.28.user.js bot/terran-legacy-bot-level.js
+# level mode (second account, 3.29): the levelling build, its loader and the setup guide
+cp /home/claude/out/terran-legacy-recorder-3.29.user.js bot/terran-legacy-bot-level.js
 cp $O/bot/tampermonkey-loader-level.user.js $O/bot/LEVEL-SETUP.md bot/
 cp $O/tools/tl_analyze.py $O/tools/captcha-rebuild.py $O/tools/captcha-letters.json tools/
 cp /home/claude/work/remote/{digest_core.js,make_digest_js.py,power_survey.js,power_context.js,rng_rounds.js,checkin_core.js,campaign.js,build_314.py,RUNBOOK.md,publish.sh} tools/checkin/

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Terran Legacy Recorder + Autoplayer
 // @namespace    tl-clone-research
-// @version      3.26
+// @version      3.29
 // @description  Saves every Terran Legacy page you load and can play the Wastelands loop for you (search, fight, heal, repeat) so the log fills up on its own. Reads the bot-killer captcha once it has learned the letters from you.
 // @match        *://netnexus.com/*
 // @match        *://*.netnexus.com/*
@@ -80,6 +80,7 @@
     untilDeathMargin: 2,           // ...= health above this many times (rounds still needed x the enemy's biggest hit)
     // 3.17 level mode (second account; on when localStorage "tl-level-on" is "1", set by the levelling loader):
     // promote straight up to levelTarget, wearing levelArmor from Corporal on, then stay there and earn money.
+    levelBankKeep: 0,              // 3.29: level mode, at or above the target rank: credits to keep on hand (0 = by rank)
     levelTarget: "Staff Sergeant", // the rank to stop at (the main account's measured rank: best known income, arena open)
     levelArmor: "TANKA",           // armor (Forbidden Armor Locker code) that must be worn before promoting from Corporal on
     levelRunFrom: ["Level 3 Dragoon"],   // at the target rank: enemies to run from on sight
@@ -156,7 +157,7 @@
   const SETTINGS_KEY = "tl-bot-settings", PLAN_KEY = "tl-bot-plan", PLAN_STATE_KEY = "tl-bot-plan-state";
   const STATUS_KEY = "tl-bot-status", COMMAND_KEY = "tl-bot-command", COMMAND_DONE_KEY = "tl-bot-command-done";
   const GEAR_NAMES_KEY = "tl-gear-names";
-  const VERSION = "3.26";
+  const VERSION = "3.29";
   const BOT_DEFAULTS = JSON.parse(JSON.stringify(Object.fromEntries(
     Object.entries(BOT).filter(([k, v]) => k !== "labels" && !(v instanceof RegExp)))));
   const readJson = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
@@ -178,7 +179,7 @@
       PERDITION: "Perdition Flamethrower", "2PERDITION": "Double Nozzle Flamethrower", BAZOOKA: "Bazooka Rocket Launcher",
       "45MMLASER": "45mm Laser Rifle", MISSILE: "Hellfire Missile Launcher", VULCAN: "Vulcan Cannon S-F2" },
     ARMOR: { STANDARD: "Standard Armor", ADVANCED: "Advanced Combat Armor", FIREBAT: "Firebat Battle Suit",
-      SHIELD01: "Level 1 Energy Shield", GOLIATH: "Goliath Mech Armor" },
+      SHIELD01: "Level 1 Energy Shield", VULTURE: "Vulture Combat Suit", GOLIATH: "Goliath Mech Armor", SHIELD04: "Adamite Vest" },
   };
   const EMPTY_SLOT = { WEAPON: "Fist", ARMOR: "No Armor" };
   const normName = (x) => String(x || "").toUpperCase().replace(/[^A-Z0-9]+/g, "");
@@ -236,9 +237,16 @@
   }
   // ---------- level mode (3.17) ----------
   const LEVEL_KEY = "tl-level-on";
-  const RANK_ORDER = ["Recruit", "Private", "Private First Class", "Specialist", "Corporal", "Sergeant", "Staff Sergeant", "Master Sergeant"];
-  const RANK_CAPS = { "Recruit": 65, "Private": 75, "Private First Class": 95, "Specialist": 155, "Corporal": 275, "Sergeant": 515, "Staff Sergeant": 995 };
-  const levelOn = () => { try { return localStorage.getItem(LEVEL_KEY) === "1"; } catch (e) { return false; } };
+  // 3.29: every rank name (the first ten played; the rest from the Top Marines boards and old forum posts)
+  const RANK_ORDER = ["Recruit", "Private", "Private First Class", "Specialist", "Corporal", "Sergeant", "Staff Sergeant", "Master Sergeant",
+    "Sergeant Major", "Warrant Officer", "Lieutenant", "Commander", "Captain", "Major", "Lieutenant Colonel", "Colonel", "Brigadier General",
+    "General", "Commodore", "Admiral", "Prince", "Emperor", "Lesser Deity", "Deity", "Supreme Cosmic Force"];
+  // maximum health once all Buy Life of the rank is bought (measured; ranks without a number are not known yet)
+  const RANK_CAPS = { "Recruit": 65, "Private": 75, "Private First Class": 95, "Specialist": 155, "Corporal": 275, "Sergeant": 515, "Staff Sergeant": 995,
+    "Master Sergeant": 1955, "Sergeant Major": 3875, "Warrant Officer": 6053 };
+  // 3.27: "tl-level-off" = "1" overrides the loader's "tl-level-on" (the loader sets it again at every page), so
+  // the second account can be put on an ordinary gear plan for a while without touching Tampermonkey.
+  const levelOn = () => { try { return localStorage.getItem(LEVEL_KEY) === "1" && localStorage.getItem("tl-level-off") !== "1"; } catch (e) { return false; } };
   let levelPhase = null;
   // Called after applySettings on every tick: sets the promotion / armor / money settings for where the marine is.
   function applyLevel(text, s) {
@@ -263,21 +271,25 @@
       }
     } else {
       BOT.autoPromote = false; BOT.promoteFromRank = "";
-      if (i === t) {
+      if (i === t && t <= 6) {   // 3.29: these lists were measured for Staff Sergeant and below; above it the settings decide
         BOT.alwaysRunFrom = BOT.levelRunFrom || [];
         BOT.fightOnly = BOT.levelFightOnly || [];
         if (BOT.levelHealBelowPct) BOT.healBelowPct = BOT.levelHealBelowPct;
       }
       BOT.bankKeep = 2000; BOT.withdrawBelow = 500; BOT.bankAbove = 4000; BOT.bankTripAbove = 6000;
+      // 3.29: from Master Sergeant on a full heal costs far more than 2,000: keep about six credits a point of the
+      // rank's maximum health on hand (or "levelBankKeep" from the settings)
+      const keep = BOT.levelBankKeep > 0 ? BOT.levelBankKeep : (i >= 7 ? Math.max(2000, ((hp && hp.max) || cap || 0) * 6) : 0);
+      if (keep > 0) { BOT.bankKeep = keep; BOT.withdrawBelow = Math.round(keep / 3); BOT.bankAbove = Math.round(keep * 1.5); BOT.bankTripAbove = keep * 2; }
       levelPhase = armorOk ? "earning money" : "earning money, waiting for a cave to buy the " + want;
     }
     // health left unbought at this rank: one Buy Life trip (again after half an hour if it did not work)
     if (lifeGap > 0 && !s.lifePending && !s.promotePending && !s.lifeSession &&
-        (!s.levelLifeAt || Date.now() - s.levelLifeAt > 30 * 60000)) {
+        (!s.levelLifeAt || Date.now() - s.levelLifeAt > 30 * 60000 || (s.levelLifeMax && hp.max > s.levelLifeMax && Date.now() - s.levelLifeAt > 60000))) {   // 3.29: the last click worked: go again
       const credits = readCredits(text), bank = readBank(text);
       if (credits !== null && (credits + (bank || 0)) >= lifeGap * perHp(i) + 300) {
         BOT.promoteCash = Math.max(BOT.promoteCash, lifeGap * perHp(i) + 600);
-        Object.assign(s, patchBot({ lifePending: true, lifePendingAt: Date.now(), promoteCashTried: false, levelLifeAt: Date.now() }));
+        Object.assign(s, patchBot({ lifePending: true, lifePendingAt: Date.now(), promoteCashTried: false, levelLifeAt: Date.now(), levelLifeMax: hp.max }));
       }
     }
   }
@@ -1136,6 +1148,12 @@
     let b;
     let P = planNow(s, text);
     let need = P && P.step ? P.need : null;
+    // 3.29: "waitForMoney" (on the step or on the plan): gear that cannot be paid yet is not asked for; the bot keeps
+    // playing in what it wears until credits + bank reach the price (the step's clock only starts once the gear is on)
+    if (need && (P.step.waitForMoney || P.plan.waitForMoney)) {
+      const c0 = readCredits(text), b0 = readBank(text);
+      if (c0 !== null && c0 + (b0 || 0) < need.price) need = null;
+    }
     // Locker mode sold your armor but the purchase didn't go through: buy armor back at the armor shop
     const armorNow = gearParts(text).ARMOR;
     const lockerHere = findLockerForm(docs);
@@ -1239,7 +1257,17 @@
 
     // Dead: wait out stasis, then ask once a minute
     if ((b = btn("stasis"))) {
-      const seen = s.stasisSeenAt || Date.now();
+      // 3.29: a new death: when the page states the time left ("You can not play for 4 minutess and 41 seconds.") and
+      // that is less than the setting, count from it (plus 3 s). Read once per death: the line stays in the box.
+      let seen = s.stasisSeenAt || Date.now();
+      if (!s.stasisSeenAt) {
+        const all = [...text.matchAll(/You can not play for\s+(?:(\d+)\s+minutes+\s*)?(?:and\s+)?(?:(\d+)\s+seconds?)?\s*\./g)];
+        const lastM = all.length ? all[all.length - 1] : null;
+        if (lastM && (lastM[1] || lastM[2])) {
+          const rem = ((+lastM[1] || 0) * 60 + (+lastM[2] || 0)) * 1000 + 3000;
+          if (rem < BOT.stasisWaitMs) seen = Date.now() - (BOT.stasisWaitMs - rem);
+        }
+      }
       if (!s.stasisSeenAt) {
         // A new death. One from an enemy POWER HIT (rare: one hit x the top of its damage range) is bad luck that better
         // gear barely changes, so it doesn't count toward the brake or the promotion rule.
@@ -1539,7 +1567,7 @@
       else if (!need.empty) {
         const sell = btn("sell");
         const form = shop.sel.form;
-        if (sell && form && form.elements.ACT && sell.tagName === "A" && /setAct\(\s*['"]SELL/i.test(sell.getAttribute("href") || "")) {
+        if (sell && form && form.elements.ACT && sell.tagName === "A" && /setAct\(\s*['"]SELL/i.test((sell.getAttribute("href") || "") + " " + (sell.getAttribute("onclick") || ""))) {   // 3.28: onclick too
           // The sidebar's Sell link asks "Do you really want to sell that?" in a browser dialog, which
           // stops everything until someone clicks OK. Send the same request the link sends after an OK.
           return go({ click: () => { form.elements.ACT.value = "SELL"; HTMLFormElement.prototype.submit.call(form); } },
