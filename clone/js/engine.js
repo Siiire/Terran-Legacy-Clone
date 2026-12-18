@@ -614,7 +614,9 @@
     let dirty = false;
 
     const item = getItem(state.itemId);
-    if (item && item.effect === "regen" && state.location !== "stasis" && state.hp > 0 && state.hp < state.maxHp) {
+    // VERIFIED live (Poor Rejuvenator and Rejuvenator, 2026-12-17): no healing in the MP Arena, neither in a fight nor
+    // while waiting in the list. The else branch keeps the clock at "now", so nothing is paid out on leaving either.
+    if (item && item.effect === "regen" && state.location !== "stasis" && state.location !== "mp_arena" && state.hp > 0 && state.hp < state.maxHp) {
       // v3.46.1: the regeneration clock is its own (lastRegenMs) and only moves on by the whole seconds that were
       // paid out. Before, every save set the shared clock back to "now", so clicking faster than once a second
       // (any fight) kept a full second from ever passing and the item never healed.
@@ -1423,15 +1425,16 @@
       render();
       return;
     }
-    const perHp = (CFG.buyLifeCostBase || 3) + state.rankIndex; // VERIFIED at every rank up to Sergeant Major (11 a point)
+    const perHp = (CFG.buyLifeCostBase || 3) + state.rankIndex; // VERIFIED at every rank up to Warrant Officer (12 a point)
     // One click buys at most a fixed number of points, set by the rank (ranks.js, buyLifePerClick). VERIFIED on two
     // accounts with different health and money at the time: Sergeant 203 then 37 (of 240), Staff Sergeant 240 then
     // 240 (of 480); on one account: Master Sergeant 279, 279, 279, 123 (of 960). Up to Corporal the whole amount
     // came in one click (Specialist 60, Corporal 120), so those ranks carry no limit here. Sergeant Major: six
-    // clicks of 320 (VERIFIED 2026-12-16). The four recorded limits fit (n + 2) x (n + 24) for rank index n
-    // (203, 240, 279, 320 for n = 5 to 8); 320 was predicted that way before it was seen. Below Sergeant the
-    // formula's limit is larger than everything there is to buy, which matches the single click recorded there.
-    // The formula is NOT used here: ranks above Sergeant Major have no recorded limit and keep buying everything
+    // clicks of 320 (VERIFIED 2026-12-16). Warrant Officer: six clicks of 363 (VERIFIED 2026-12-17). The five recorded
+    // limits fit (n + 2) x (n + 24) for rank index n (203, 240, 279, 320, 363 for n = 5 to 9); 320 and 363 were
+    // predicted that way before they were seen. Below Sergeant the formula's limit is larger than everything there
+    // is to buy, which matches the single click recorded there. The last two ranks each added exactly six clicks.
+    // The formula is NOT used here: ranks above Warrant Officer have no recorded limit and keep buying everything
     // in one click until a promotion there confirms the step (owner's decision, 2026-12-16).
     const perClick = rank.buyLifePerClick || remainingHp;
     const buyHp = Math.min(remainingHp, perClick);
@@ -1684,7 +1687,9 @@
   // unknown. Before v3.46 the clone's casino was invented (other texts, a jackpot, 44% wins).
   function gambleSlots(amountStr) {
     if (recordTurn()) return;
-    const bet = Math.floor(Number(String(amountStr).replace(/[^0-9.]/g, "")));
+    // v3.47.1: only "$", commas and blanks are dropped, so "-100" stays negative and gets the minimum-bet line
+    // (before, the minus sign was stripped and 100 was staked)
+    const bet = Math.floor(Number(String(amountStr).replace(/[$,\s]/g, "")));
     if (!Number.isFinite(bet) || bet < 100) {
       log("Minimum bet: $100. No change accepted.", "white");
     } else if (bet > state.credits) {
@@ -2554,7 +2559,7 @@
         //  - half of the price is the man's fee, the other half is the bounty; no rank limit upward or downward
         //    between Corporal and Sergeant Major; several bounties on one marine add up.
         // The order in which the original checks these is a GUESS (each was seen alone).
-        const price = parseInt(String(document.getElementById("tl-bounty-amount").value).replace(/[^0-9]/g, ""), 10) || 0;
+        const price = parseInt(String(document.getElementById("tl-bounty-amount").value).replace(/[$,\s]/g, ""), 10) || 0; // v3.47.1: a minus sign is kept
         const who = String(document.getElementById("tl-bounty-name").value || "").trim().toLowerCase();
         if (recordTurn()) return; // a click like any other: counts toward the bot-killer and is saved
         if (who && who === String(activeUserId || "").toLowerCase()) log("You cannot put a price on your own head, sir!", "white");

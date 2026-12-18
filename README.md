@@ -43,7 +43,7 @@ Download the repository and open `clone/index.html` in a browser.
 
 ## Status
 
-Updated 2026-12-18. Clone version: 3.47. From this version on there is one release per finished rank.
+Updated 2026-12-18. Clone version: 3.47.1 (3.47 plus two fixes: regeneration items no longer heal in the MP Arena, and a negative casino bet is refused). From this version on there is one release per finished rank.
 
 Where the clone knowingly departs from the live game (bugs of the original that are fixed, what cannot exist
 offline) is listed in [DIFFERENCES.md](DIFFERENCES.md).

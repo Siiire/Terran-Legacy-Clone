@@ -70,7 +70,7 @@ window.TL_DATA.config = {
   itemDropMinRankIndex: 6,          // Staff Sergeant
   casinoDoubleChance: 0.031,       // INCOMPLETE: 4 of 130 recorded bets doubled, 11 were handed back (see engine.js)
   casinoPushChance: 0.085,
-  itemDropOnlySeen: true,          // hand out only the four items seen in live play (see items.js)
+  itemDropOnlySeen: true,          // hand out only the items seen in live play: those with seen: true in items.js (ten so far)
   // MEASURED: 11 times in 5,134 fight rounds (0.21%), at the start of a round or of a run:
   // "You have successfully dodged a blow that could have done N damage!" N is a normal roll of
   // the enemy before armor. Nothing else happens; the round goes on as usual.

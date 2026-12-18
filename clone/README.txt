@@ -1,4 +1,4 @@
-TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.47, ZERO NODE)
+TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.47.1, ZERO NODE)
 ==========================================================================
 
 HOW TO RUN
@@ -7,6 +7,14 @@ Extract this ZIP and double-click `index.html` in any browser.
 No Node, Python, or web server required!
 Default account: User ID `marine` (blank password), or click "Create a new character".
 Any v1 or v2 localStorage saves are migrated automatically.
+
+WHAT'S NEW IN v3.47.1 (two more bugs of the clone fixed)
+--------------------------------------------------------
+Both found by an outside code review, both the clone's own mistakes.
+- A Rejuvenator or Poor Rejuvenator healed while you stood in the MP Arena. Recorded live, they do not heal there,
+  neither in a fight nor while waiting in the list. They no longer do here, and nothing is made up on leaving.
+- A negative amount at the casino ("-100") was taken as a positive stake. It now gets "Minimum bet: $100. No
+  change accepted." The Dark Corner's price field had the same slip.
 
 WHAT'S NEW IN v3.47 (Warrant Officer as measured; "Targeting Scope"; Recruit re-measured)
 --------------------------------------------------------------------------------------

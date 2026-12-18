@@ -1380,3 +1380,7 @@ more than they bring (decide from the deaths).
   Guardian, power hit). Bank 13,086,286.
 - 05:49Z Dec 18: main still waiting on the Anti-Bot page of 04:25:57Z. No play.
 - 07:00Z Dec 18: main still waiting on the Anti-Bot page of 04:25:57Z. No play.
+- 08:04Z Dec 18: main still waiting on the Anti-Bot page of 04:25:57Z. No play. Clone v3.47 pushed (c1a3b4f).
+- 09:07Z Dec 18: main still waiting on the Anti-Bot page of 04:25:57Z. No play.
+- 10:10Z Dec 18: main playing again (the Anti-Bot page was answered by hand at about 09:58Z). 1,732 searches and 1 death at the rank, bank 13,192,125.
+- 11:13Z Dec 18: main running, no death this hour, 1,871 searches and 1 death at the rank, bank 13,515,727.
