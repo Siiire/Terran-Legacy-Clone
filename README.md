@@ -34,7 +34,7 @@ recap of the recorded play with each clone update.
 
 - clone/   the playable clone (HTML and JavaScript, no dependencies). See clone/README.txt for the change history.
 - bot/     the recorder and autoplayer userscript used to gather data, and a Tampermonkey loader for it
-- tools/   the log analyzer (tl_analyze.py) and the check-in scripts
+- tools/   the log analyzer (tl_analyze.py), the check-in scripts, and tools/obs: the observation table built from the logs, the generator for the clone's enemy lists and the replay tests
 - logs/    summaries of each data-gathering session
 
 ## Play the clone
@@ -43,7 +43,7 @@ Download the repository and open `clone/index.html` in a browser.
 
 ## Status
 
-Updated 2026-12-18. Clone version: 3.47.1 (3.47 plus two fixes: regeneration items no longer heal in the MP Arena, and a negative casino bet is refused). From this version on there is one release per finished rank.
+Updated 2026-12-18. Clone version: 3.48 (Warrant Officer's health limit corrected to 7,620; Lieutenant's card numbers; enemy lists generated from the recorded logs). One release per finished rank, plus corrections like this one when a published number proves wrong.
 
 Where the clone knowingly departs from the live game (bugs of the original that are fixed, what cannot exist
 offline) is listed in [DIFFERENCES.md](DIFFERENCES.md).
@@ -74,6 +74,14 @@ Measured from live play and built into the clone:
   and how often;
 - the base pages: the Dark Corner is a bounty service and opens at Corporal, as does the MP Arena; the Barracks
   with its Flirt, News, Top Marines, Pager and Casino pages.
+
+New in version 3.48: a correction and a new way of building the data. A Warrant Officer can buy life up to 7,620
+(the old forum post was right): the 6,053 of version 3.47 came from the bot, which stopped buying after six clicks.
+Lieutenant's card is measured (97,185,894 experience to the next rank; Buy Life in clicks of 408 at 13 credits a
+point, up to 15,295); its enemies are still estimates. The Goliath Mech Suit V2 was bought and measured: armor 75,
+then halved. The enemy list of every rank from Recruit to Warrant Officer is now generated from an observation
+table built from all recorded logs (about 53,000 fights), and the clone's damage rules are checked by replaying those
+logs against them: see `tools/obs/` (the table, the generator, the replay tests and their reports).
 
 New in version 3.47: Warrant Officer as measured on two accounts. Maximum health is 6,053, not the 7,620 of an old
 forum post (Buy Life: six clicks of 363 at 12 credits a point). The same eleven enemies as at Sergeant Major, with

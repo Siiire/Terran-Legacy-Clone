@@ -1,0 +1,1156 @@
+{
+ "Recruit": {
+  "locker": {
+   "pages": 231,
+   "variants": 1,
+   "options": [
+    [
+     "SHIELD02",
+     "Level 2 Energy Shield - $6200"
+    ],
+    [
+     "SHIELD03",
+     "Level 3 Energy Shield - $10000"
+    ],
+    [
+     "TANKA",
+     "Seige Tank Armor - $12500"
+    ],
+    [
+     "SHIELD05",
+     "Goliath Mech Suit V2 - $8732500"
+    ],
+    [
+     "SHIELD07",
+     "Hyperion Armored Suit - $1000500000"
+    ],
+    [
+     "SHIELD08",
+     "Hyperion Adamantite Suit - $1600000000"
+    ],
+    [
+     "SHIELD09",
+     "Portable Particle Disruptor - $14500450300"
+    ],
+    [
+     "SHIELD10",
+     "Atomic Refraction Engine - $65750500000"
+    ]
+   ]
+  },
+  "armor shop": {
+   "pages": 48,
+   "variants": 1,
+   "options": [
+    [
+     "STANDARD",
+     "Standard Combat Armor - $15"
+    ],
+    [
+     "ADVANCED",
+     "Advanced Combat Armor - $200"
+    ],
+    [
+     "FIREBAT",
+     "Firebat Battle Suit - $800"
+    ],
+    [
+     "SHIELD01",
+     "Level 1 Energy Shield - $1200"
+    ],
+    [
+     "VULTURE",
+     "Vulture Combat Suit - $2400"
+    ],
+    [
+     "GOLIATH",
+     "Goliath Mech-Armor - $5200"
+    ],
+    [
+     "SHIELD04",
+     "Adamite Vest - $1435200"
+    ]
+   ]
+  },
+  "guns": {
+   "pages": 51,
+   "variants": 1,
+   "options": [
+    [
+     "STANDARD",
+     "Standard Combat Rifle - $100"
+    ],
+    [
+     "C10RIFLE",
+     "C-10 Canister Rifle - $120"
+    ],
+    [
+     "20MMLASER",
+     "20mm Laser Pistol - $550"
+    ],
+    [
+     "PERDITION",
+     "Perdition Flame-thrower - $1000"
+    ],
+    [
+     "2PERDITION",
+     "Double Perdition (2x) - $1850"
+    ],
+    [
+     "BAZOOKA",
+     "Bazooka Rocket Launcher - $2650"
+    ],
+    [
+     "45MMLASER",
+     "45mm Laser Rifle - $3600"
+    ],
+    [
+     "MISSILE",
+     "Hellfire Missile Launcher - $5999"
+    ],
+    [
+     "VULCAN",
+     "Vulcan Cannon S-F2 (2x) - $9000"
+    ],
+    [
+     "FLAKCAN",
+     "Flak Cannon - $9500000"
+    ]
+   ]
+  }
+ },
+ "Private": {
+  "locker": {
+   "pages": 76,
+   "variants": 1,
+   "options": [
+    [
+     "SHIELD02",
+     "Level 2 Energy Shield - $6200"
+    ],
+    [
+     "SHIELD03",
+     "Level 3 Energy Shield - $10000"
+    ],
+    [
+     "TANKA",
+     "Seige Tank Armor - $12500"
+    ],
+    [
+     "SHIELD05",
+     "Goliath Mech Suit V2 - $8732500"
+    ],
+    [
+     "SHIELD07",
+     "Hyperion Armored Suit - $1000500000"
+    ],
+    [
+     "SHIELD08",
+     "Hyperion Adamantite Suit - $1600000000"
+    ],
+    [
+     "SHIELD09",
+     "Portable Particle Disruptor - $14500450300"
+    ],
+    [
+     "SHIELD10",
+     "Atomic Refraction Engine - $65750500000"
+    ]
+   ]
+  },
+  "armor shop": {
+   "pages": 42,
+   "variants": 1,
+   "options": [
+    [
+     "STANDARD",
+     "Standard Combat Armor - $15"
+    ],
+    [
+     "ADVANCED",
+     "Advanced Combat Armor - $200"
+    ],
+    [
+     "FIREBAT",
+     "Firebat Battle Suit - $800"
+    ],
+    [
+     "SHIELD01",
+     "Level 1 Energy Shield - $1200"
+    ],
+    [
+     "VULTURE",
+     "Vulture Combat Suit - $2400"
+    ],
+    [
+     "GOLIATH",
+     "Goliath Mech-Armor - $5200"
+    ],
+    [
+     "SHIELD04",
+     "Adamite Vest - $1435200"
+    ]
+   ]
+  },
+  "guns": {
+   "pages": 42,
+   "variants": 1,
+   "options": [
+    [
+     "STANDARD",
+     "Standard Combat Rifle - $100"
+    ],
+    [
+     "C10RIFLE",
+     "C-10 Canister Rifle - $120"
+    ],
+    [
+     "20MMLASER",
+     "20mm Laser Pistol - $550"
+    ],
+    [
+     "PERDITION",
+     "Perdition Flame-thrower - $1000"
+    ],
+    [
+     "2PERDITION",
+     "Double Perdition (2x) - $1850"
+    ],
+    [
+     "BAZOOKA",
+     "Bazooka Rocket Launcher - $2650"
+    ],
+    [
+     "45MMLASER",
+     "45mm Laser Rifle - $3600"
+    ],
+    [
+     "MISSILE",
+     "Hellfire Missile Launcher - $5999"
+    ],
+    [
+     "VULCAN",
+     "Vulcan Cannon S-F2 (2x) - $9000"
+    ],
+    [
+     "FLAKCAN",
+     "Flak Cannon - $9500000"
+    ]
+   ]
+  }
+ },
+ "Private First Class": {
+  "locker": {
+   "pages": 64,
+   "variants": 1,
+   "options": [
+    [
+     "SHIELD02",
+     "Level 2 Energy Shield - $6200"
+    ],
+    [
+     "SHIELD03",
+     "Level 3 Energy Shield - $10000"
+    ],
+    [
+     "TANKA",
+     "Seige Tank Armor - $12500"
+    ],
+    [
+     "SHIELD05",
+     "Goliath Mech Suit V2 - $8732500"
+    ],
+    [
+     "SHIELD07",
+     "Hyperion Armored Suit - $1000500000"
+    ],
+    [
+     "SHIELD08",
+     "Hyperion Adamantite Suit - $1600000000"
+    ],
+    [
+     "SHIELD09",
+     "Portable Particle Disruptor - $14500450300"
+    ],
+    [
+     "SHIELD10",
+     "Atomic Refraction Engine - $65750500000"
+    ]
+   ]
+  },
+  "armor shop": {
+   "pages": 23,
+   "variants": 1,
+   "options": [
+    [
+     "STANDARD",
+     "Standard Combat Armor - $15"
+    ],
+    [
+     "ADVANCED",
+     "Advanced Combat Armor - $200"
+    ],
+    [
+     "FIREBAT",
+     "Firebat Battle Suit - $800"
+    ],
+    [
+     "SHIELD01",
+     "Level 1 Energy Shield - $1200"
+    ],
+    [
+     "VULTURE",
+     "Vulture Combat Suit - $2400"
+    ],
+    [
+     "GOLIATH",
+     "Goliath Mech-Armor - $5200"
+    ],
+    [
+     "SHIELD04",
+     "Adamite Vest - $1435200"
+    ]
+   ]
+  },
+  "guns": {
+   "pages": 55,
+   "variants": 1,
+   "options": [
+    [
+     "STANDARD",
+     "Standard Combat Rifle - $100"
+    ],
+    [
+     "C10RIFLE",
+     "C-10 Canister Rifle - $120"
+    ],
+    [
+     "20MMLASER",
+     "20mm Laser Pistol - $550"
+    ],
+    [
+     "PERDITION",
+     "Perdition Flame-thrower - $1000"
+    ],
+    [
+     "2PERDITION",
+     "Double Perdition (2x) - $1850"
+    ],
+    [
+     "BAZOOKA",
+     "Bazooka Rocket Launcher - $2650"
+    ],
+    [
+     "45MMLASER",
+     "45mm Laser Rifle - $3600"
+    ],
+    [
+     "MISSILE",
+     "Hellfire Missile Launcher - $5999"
+    ],
+    [
+     "VULCAN",
+     "Vulcan Cannon S-F2 (2x) - $9000"
+    ],
+    [
+     "FLAKCAN",
+     "Flak Cannon - $9500000"
+    ]
+   ]
+  }
+ },
+ "Specialist": {
+  "locker": {
+   "pages": 45,
+   "variants": 1,
+   "options": [
+    [
+     "SHIELD02",
+     "Level 2 Energy Shield - $6200"
+    ],
+    [
+     "SHIELD03",
+     "Level 3 Energy Shield - $10000"
+    ],
+    [
+     "TANKA",
+     "Seige Tank Armor - $12500"
+    ],
+    [
+     "SHIELD05",
+     "Goliath Mech Suit V2 - $8732500"
+    ],
+    [
+     "SHIELD07",
+     "Hyperion Armored Suit - $1000500000"
+    ],
+    [
+     "SHIELD08",
+     "Hyperion Adamantite Suit - $1600000000"
+    ],
+    [
+     "SHIELD09",
+     "Portable Particle Disruptor - $14500450300"
+    ],
+    [
+     "SHIELD10",
+     "Atomic Refraction Engine - $65750500000"
+    ]
+   ]
+  },
+  "armor shop": {
+   "pages": 13,
+   "variants": 1,
+   "options": [
+    [
+     "STANDARD",
+     "Standard Combat Armor - $15"
+    ],
+    [
+     "ADVANCED",
+     "Advanced Combat Armor - $200"
+    ],
+    [
+     "FIREBAT",
+     "Firebat Battle Suit - $800"
+    ],
+    [
+     "SHIELD01",
+     "Level 1 Energy Shield - $1200"
+    ],
+    [
+     "VULTURE",
+     "Vulture Combat Suit - $2400"
+    ],
+    [
+     "GOLIATH",
+     "Goliath Mech-Armor - $5200"
+    ],
+    [
+     "SHIELD04",
+     "Adamite Vest - $1435200"
+    ]
+   ]
+  },
+  "guns": {
+   "pages": 7,
+   "variants": 1,
+   "options": [
+    [
+     "STANDARD",
+     "Standard Combat Rifle - $100"
+    ],
+    [
+     "C10RIFLE",
+     "C-10 Canister Rifle - $120"
+    ],
+    [
+     "20MMLASER",
+     "20mm Laser Pistol - $550"
+    ],
+    [
+     "PERDITION",
+     "Perdition Flame-thrower - $1000"
+    ],
+    [
+     "2PERDITION",
+     "Double Perdition (2x) - $1850"
+    ],
+    [
+     "BAZOOKA",
+     "Bazooka Rocket Launcher - $2650"
+    ],
+    [
+     "45MMLASER",
+     "45mm Laser Rifle - $3600"
+    ],
+    [
+     "MISSILE",
+     "Hellfire Missile Launcher - $5999"
+    ],
+    [
+     "VULCAN",
+     "Vulcan Cannon S-F2 (2x) - $9000"
+    ],
+    [
+     "FLAKCAN",
+     "Flak Cannon - $9500000"
+    ]
+   ]
+  }
+ },
+ "Corporal": {
+  "locker": {
+   "pages": 85,
+   "variants": 1,
+   "options": [
+    [
+     "SHIELD02",
+     "Level 2 Energy Shield - $6200"
+    ],
+    [
+     "SHIELD03",
+     "Level 3 Energy Shield - $10000"
+    ],
+    [
+     "TANKA",
+     "Seige Tank Armor - $12500"
+    ],
+    [
+     "SHIELD05",
+     "Goliath Mech Suit V2 - $8732500"
+    ],
+    [
+     "SHIELD07",
+     "Hyperion Armored Suit - $1000500000"
+    ],
+    [
+     "SHIELD08",
+     "Hyperion Adamantite Suit - $1600000000"
+    ],
+    [
+     "SHIELD09",
+     "Portable Particle Disruptor - $14500450300"
+    ],
+    [
+     "SHIELD10",
+     "Atomic Refraction Engine - $65750500000"
+    ]
+   ]
+  },
+  "armor shop": {
+   "pages": 37,
+   "variants": 1,
+   "options": [
+    [
+     "STANDARD",
+     "Standard Combat Armor - $15"
+    ],
+    [
+     "ADVANCED",
+     "Advanced Combat Armor - $200"
+    ],
+    [
+     "FIREBAT",
+     "Firebat Battle Suit - $800"
+    ],
+    [
+     "SHIELD01",
+     "Level 1 Energy Shield - $1200"
+    ],
+    [
+     "VULTURE",
+     "Vulture Combat Suit - $2400"
+    ],
+    [
+     "GOLIATH",
+     "Goliath Mech-Armor - $5200"
+    ],
+    [
+     "SHIELD04",
+     "Adamite Vest - $1435200"
+    ]
+   ]
+  },
+  "guns": {
+   "pages": 10,
+   "variants": 1,
+   "options": [
+    [
+     "STANDARD",
+     "Standard Combat Rifle - $100"
+    ],
+    [
+     "C10RIFLE",
+     "C-10 Canister Rifle - $120"
+    ],
+    [
+     "20MMLASER",
+     "20mm Laser Pistol - $550"
+    ],
+    [
+     "PERDITION",
+     "Perdition Flame-thrower - $1000"
+    ],
+    [
+     "2PERDITION",
+     "Double Perdition (2x) - $1850"
+    ],
+    [
+     "BAZOOKA",
+     "Bazooka Rocket Launcher - $2650"
+    ],
+    [
+     "45MMLASER",
+     "45mm Laser Rifle - $3600"
+    ],
+    [
+     "MISSILE",
+     "Hellfire Missile Launcher - $5999"
+    ],
+    [
+     "VULCAN",
+     "Vulcan Cannon S-F2 (2x) - $9000"
+    ],
+    [
+     "FLAKCAN",
+     "Flak Cannon - $9500000"
+    ]
+   ]
+  }
+ },
+ "Sergeant": {
+  "locker": {
+   "pages": 32,
+   "variants": 1,
+   "options": [
+    [
+     "SHIELD02",
+     "Level 2 Energy Shield - $6200"
+    ],
+    [
+     "SHIELD03",
+     "Level 3 Energy Shield - $10000"
+    ],
+    [
+     "TANKA",
+     "Seige Tank Armor - $12500"
+    ],
+    [
+     "SHIELD05",
+     "Goliath Mech Suit V2 - $8732500"
+    ],
+    [
+     "SHIELD07",
+     "Hyperion Armored Suit - $1000500000"
+    ],
+    [
+     "SHIELD08",
+     "Hyperion Adamantite Suit - $1600000000"
+    ],
+    [
+     "SHIELD09",
+     "Portable Particle Disruptor - $14500450300"
+    ],
+    [
+     "SHIELD10",
+     "Atomic Refraction Engine - $65750500000"
+    ]
+   ]
+  },
+  "armor shop": {
+   "pages": 6,
+   "variants": 1,
+   "options": [
+    [
+     "STANDARD",
+     "Standard Combat Armor - $15"
+    ],
+    [
+     "ADVANCED",
+     "Advanced Combat Armor - $200"
+    ],
+    [
+     "FIREBAT",
+     "Firebat Battle Suit - $800"
+    ],
+    [
+     "SHIELD01",
+     "Level 1 Energy Shield - $1200"
+    ],
+    [
+     "VULTURE",
+     "Vulture Combat Suit - $2400"
+    ],
+    [
+     "GOLIATH",
+     "Goliath Mech-Armor - $5200"
+    ],
+    [
+     "SHIELD04",
+     "Adamite Vest - $1435200"
+    ]
+   ]
+  }
+ },
+ "Staff Sergeant": {
+  "locker": {
+   "pages": 89,
+   "variants": 1,
+   "options": [
+    [
+     "SHIELD02",
+     "Level 2 Energy Shield - $6200"
+    ],
+    [
+     "SHIELD03",
+     "Level 3 Energy Shield - $10000"
+    ],
+    [
+     "TANKA",
+     "Seige Tank Armor - $12500"
+    ],
+    [
+     "SHIELD05",
+     "Goliath Mech Suit V2 - $8732500"
+    ],
+    [
+     "SHIELD07",
+     "Hyperion Armored Suit - $1000500000"
+    ],
+    [
+     "SHIELD08",
+     "Hyperion Adamantite Suit - $1600000000"
+    ],
+    [
+     "SHIELD09",
+     "Portable Particle Disruptor - $14500450300"
+    ],
+    [
+     "SHIELD10",
+     "Atomic Refraction Engine - $65750500000"
+    ]
+   ]
+  },
+  "guns": {
+   "pages": 6,
+   "variants": 1,
+   "options": [
+    [
+     "STANDARD",
+     "Standard Combat Rifle - $100"
+    ],
+    [
+     "C10RIFLE",
+     "C-10 Canister Rifle - $120"
+    ],
+    [
+     "20MMLASER",
+     "20mm Laser Pistol - $550"
+    ],
+    [
+     "PERDITION",
+     "Perdition Flame-thrower - $1000"
+    ],
+    [
+     "2PERDITION",
+     "Double Perdition (2x) - $1850"
+    ],
+    [
+     "BAZOOKA",
+     "Bazooka Rocket Launcher - $2650"
+    ],
+    [
+     "45MMLASER",
+     "45mm Laser Rifle - $3600"
+    ],
+    [
+     "MISSILE",
+     "Hellfire Missile Launcher - $5999"
+    ],
+    [
+     "VULCAN",
+     "Vulcan Cannon S-F2 (2x) - $9000"
+    ],
+    [
+     "FLAKCAN",
+     "Flak Cannon - $9500000"
+    ]
+   ]
+  },
+  "armor shop": {
+   "pages": 3,
+   "variants": 1,
+   "options": [
+    [
+     "STANDARD",
+     "Standard Combat Armor - $15"
+    ],
+    [
+     "ADVANCED",
+     "Advanced Combat Armor - $200"
+    ],
+    [
+     "FIREBAT",
+     "Firebat Battle Suit - $800"
+    ],
+    [
+     "SHIELD01",
+     "Level 1 Energy Shield - $1200"
+    ],
+    [
+     "VULTURE",
+     "Vulture Combat Suit - $2400"
+    ],
+    [
+     "GOLIATH",
+     "Goliath Mech-Armor - $5200"
+    ],
+    [
+     "SHIELD04",
+     "Adamite Vest - $1435200"
+    ]
+   ]
+  }
+ },
+ "Master Sergeant": {
+  "locker": {
+   "pages": 49,
+   "variants": 1,
+   "options": [
+    [
+     "SHIELD02",
+     "Level 2 Energy Shield - $6200"
+    ],
+    [
+     "SHIELD03",
+     "Level 3 Energy Shield - $10000"
+    ],
+    [
+     "TANKA",
+     "Seige Tank Armor - $12500"
+    ],
+    [
+     "SHIELD05",
+     "Goliath Mech Suit V2 - $8732500"
+    ],
+    [
+     "SHIELD07",
+     "Hyperion Armored Suit - $1000500000"
+    ],
+    [
+     "SHIELD08",
+     "Hyperion Adamantite Suit - $1600000000"
+    ],
+    [
+     "SHIELD09",
+     "Portable Particle Disruptor - $14500450300"
+    ],
+    [
+     "SHIELD10",
+     "Atomic Refraction Engine - $65750500000"
+    ]
+   ]
+  },
+  "armor shop": {
+   "pages": 3,
+   "variants": 1,
+   "options": [
+    [
+     "STANDARD",
+     "Standard Combat Armor - $15"
+    ],
+    [
+     "ADVANCED",
+     "Advanced Combat Armor - $200"
+    ],
+    [
+     "FIREBAT",
+     "Firebat Battle Suit - $800"
+    ],
+    [
+     "SHIELD01",
+     "Level 1 Energy Shield - $1200"
+    ],
+    [
+     "VULTURE",
+     "Vulture Combat Suit - $2400"
+    ],
+    [
+     "GOLIATH",
+     "Goliath Mech-Armor - $5200"
+    ],
+    [
+     "SHIELD04",
+     "Adamite Vest - $1435200"
+    ]
+   ]
+  },
+  "guns": {
+   "pages": 6,
+   "variants": 1,
+   "options": [
+    [
+     "STANDARD",
+     "Standard Combat Rifle - $100"
+    ],
+    [
+     "C10RIFLE",
+     "C-10 Canister Rifle - $120"
+    ],
+    [
+     "20MMLASER",
+     "20mm Laser Pistol - $550"
+    ],
+    [
+     "PERDITION",
+     "Perdition Flame-thrower - $1000"
+    ],
+    [
+     "2PERDITION",
+     "Double Perdition (2x) - $1850"
+    ],
+    [
+     "BAZOOKA",
+     "Bazooka Rocket Launcher - $2650"
+    ],
+    [
+     "45MMLASER",
+     "45mm Laser Rifle - $3600"
+    ],
+    [
+     "MISSILE",
+     "Hellfire Missile Launcher - $5999"
+    ],
+    [
+     "VULCAN",
+     "Vulcan Cannon S-F2 (2x) - $9000"
+    ],
+    [
+     "FLAKCAN",
+     "Flak Cannon - $9500000"
+    ]
+   ]
+  }
+ },
+ "Sergeant Major": {
+  "locker": {
+   "pages": 165,
+   "variants": 1,
+   "options": [
+    [
+     "SHIELD02",
+     "Level 2 Energy Shield - $6200"
+    ],
+    [
+     "SHIELD03",
+     "Level 3 Energy Shield - $10000"
+    ],
+    [
+     "TANKA",
+     "Seige Tank Armor - $12500"
+    ],
+    [
+     "SHIELD05",
+     "Goliath Mech Suit V2 - $8732500"
+    ],
+    [
+     "SHIELD07",
+     "Hyperion Armored Suit - $1000500000"
+    ],
+    [
+     "SHIELD08",
+     "Hyperion Adamantite Suit - $1600000000"
+    ],
+    [
+     "SHIELD09",
+     "Portable Particle Disruptor - $14500450300"
+    ],
+    [
+     "SHIELD10",
+     "Atomic Refraction Engine - $65750500000"
+    ]
+   ]
+  },
+  "guns": {
+   "pages": 105,
+   "variants": 1,
+   "options": [
+    [
+     "STANDARD",
+     "Standard Combat Rifle - $100"
+    ],
+    [
+     "C10RIFLE",
+     "C-10 Canister Rifle - $120"
+    ],
+    [
+     "20MMLASER",
+     "20mm Laser Pistol - $550"
+    ],
+    [
+     "PERDITION",
+     "Perdition Flame-thrower - $1000"
+    ],
+    [
+     "2PERDITION",
+     "Double Perdition (2x) - $1850"
+    ],
+    [
+     "BAZOOKA",
+     "Bazooka Rocket Launcher - $2650"
+    ],
+    [
+     "45MMLASER",
+     "45mm Laser Rifle - $3600"
+    ],
+    [
+     "MISSILE",
+     "Hellfire Missile Launcher - $5999"
+    ],
+    [
+     "VULCAN",
+     "Vulcan Cannon S-F2 (2x) - $9000"
+    ],
+    [
+     "FLAKCAN",
+     "Flak Cannon - $9500000"
+    ]
+   ]
+  },
+  "armor shop": {
+   "pages": 31,
+   "variants": 1,
+   "options": [
+    [
+     "STANDARD",
+     "Standard Combat Armor - $15"
+    ],
+    [
+     "ADVANCED",
+     "Advanced Combat Armor - $200"
+    ],
+    [
+     "FIREBAT",
+     "Firebat Battle Suit - $800"
+    ],
+    [
+     "SHIELD01",
+     "Level 1 Energy Shield - $1200"
+    ],
+    [
+     "VULTURE",
+     "Vulture Combat Suit - $2400"
+    ],
+    [
+     "GOLIATH",
+     "Goliath Mech-Armor - $5200"
+    ],
+    [
+     "SHIELD04",
+     "Adamite Vest - $1435200"
+    ]
+   ]
+  }
+ },
+ "Warrant Officer": {
+  "locker": {
+   "pages": 120,
+   "variants": 1,
+   "options": [
+    [
+     "SHIELD02",
+     "Level 2 Energy Shield - $6200"
+    ],
+    [
+     "SHIELD03",
+     "Level 3 Energy Shield - $10000"
+    ],
+    [
+     "TANKA",
+     "Seige Tank Armor - $12500"
+    ],
+    [
+     "SHIELD05",
+     "Goliath Mech Suit V2 - $8732500"
+    ],
+    [
+     "SHIELD07",
+     "Hyperion Armored Suit - $1000500000"
+    ],
+    [
+     "SHIELD08",
+     "Hyperion Adamantite Suit - $1600000000"
+    ],
+    [
+     "SHIELD09",
+     "Portable Particle Disruptor - $14500450300"
+    ],
+    [
+     "SHIELD10",
+     "Atomic Refraction Engine - $65750500000"
+    ]
+   ]
+  },
+  "guns": {
+   "pages": 27,
+   "variants": 1,
+   "options": [
+    [
+     "STANDARD",
+     "Standard Combat Rifle - $100"
+    ],
+    [
+     "C10RIFLE",
+     "C-10 Canister Rifle - $120"
+    ],
+    [
+     "20MMLASER",
+     "20mm Laser Pistol - $550"
+    ],
+    [
+     "PERDITION",
+     "Perdition Flame-thrower - $1000"
+    ],
+    [
+     "2PERDITION",
+     "Double Perdition (2x) - $1850"
+    ],
+    [
+     "BAZOOKA",
+     "Bazooka Rocket Launcher - $2650"
+    ],
+    [
+     "45MMLASER",
+     "45mm Laser Rifle - $3600"
+    ],
+    [
+     "MISSILE",
+     "Hellfire Missile Launcher - $5999"
+    ],
+    [
+     "VULCAN",
+     "Vulcan Cannon S-F2 (2x) - $9000"
+    ],
+    [
+     "FLAKCAN",
+     "Flak Cannon - $9500000"
+    ]
+   ]
+  },
+  "armor shop": {
+   "pages": 24,
+   "variants": 1,
+   "options": [
+    [
+     "STANDARD",
+     "Standard Combat Armor - $15"
+    ],
+    [
+     "ADVANCED",
+     "Advanced Combat Armor - $200"
+    ],
+    [
+     "FIREBAT",
+     "Firebat Battle Suit - $800"
+    ],
+    [
+     "SHIELD01",
+     "Level 1 Energy Shield - $1200"
+    ],
+    [
+     "VULTURE",
+     "Vulture Combat Suit - $2400"
+    ],
+    [
+     "GOLIATH",
+     "Goliath Mech-Armor - $5200"
+    ],
+    [
+     "SHIELD04",
+     "Adamite Vest - $1435200"
+    ]
+   ]
+  }
+ }
+}

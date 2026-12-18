@@ -1,4 +1,4 @@
-TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.47.1, ZERO NODE)
+TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.48, ZERO NODE)
 ==========================================================================
 
 HOW TO RUN
@@ -7,6 +7,25 @@ Extract this ZIP and double-click `index.html` in any browser.
 No Node, Python, or web server required!
 Default account: User ID `marine` (blank password), or click "Create a new character".
 Any v1 or v2 localStorage saves are migrated automatically.
+
+WHAT'S NEW IN v3.48 (Warrant Officer's health limit corrected; Lieutenant's card; enemy lists generated from the logs)
+---------------------------------------------------------------------------------------------------------------------
+- CORRECTED: a Warrant Officer can buy life up to 7,620, not 6,053. The lower figure came from the bot that did the
+  buying: it stopped after six clicks. Recorded on 2026-12-18: four more clicks of 363 and a last one of 115.
+- Lieutenant as measured: 97,185,894 experience to the next rank; Buy Life at 13 a point in clicks of 408 ("You pay
+  5304 credits."), up to 15,295. Its enemies and pay-outs are still estimates until the rank is played out.
+- Goliath Mech Suit V2 (8,732,500 in the Forbidden Armor Locker) bought and measured: armor 75, then halved - what the
+  clone already assumed from old forum posts. The card calls it "Goliath Mech Suit V2"; the locker's description table
+  spells it "Suite". Level 3 Energy Shield measured too: armor 20, then halved.
+- The enemy list of every rank from Recruit to Warrant Officer is now GENERATED from the observation table (about
+  53,000 recorded fights) instead of typed in: how often each kind is met and the lowest and highest reward seen.
+  No kind was missing or extra; about 80 reward ranges widened a little (largest: a Level 1 Overlord at Recruit paid
+  32-156 experience, not a flat 90).
+- Checked by replaying the logs against the clone's rules: enemy hits on the marine in 363 of 364 combinations of
+  enemy kind and armor (the odd one is a single unflagged power hit), the marine's hits on enemies in all 281
+  combinations of weapon, damage item and enemy kind (212,626 hits).
+- Confirmed by hand on a new account: the MP Arena and the Dark Corner open at Corporal (already so in the clone).
+- An equal-rank arena kill at Warrant Officer paid 100 experience: 10 x the rank number, as coded.
 
 WHAT'S NEW IN v3.47.1 (two more bugs of the clone fixed)
 --------------------------------------------------------

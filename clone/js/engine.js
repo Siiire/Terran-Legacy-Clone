@@ -1425,16 +1425,18 @@
       render();
       return;
     }
-    const perHp = (CFG.buyLifeCostBase || 3) + state.rankIndex; // VERIFIED at every rank up to Warrant Officer (12 a point)
+    const perHp = (CFG.buyLifeCostBase || 3) + state.rankIndex; // VERIFIED at every rank up to Lieutenant (13 a point)
     // One click buys at most a fixed number of points, set by the rank (ranks.js, buyLifePerClick). VERIFIED on two
     // accounts with different health and money at the time: Sergeant 203 then 37 (of 240), Staff Sergeant 240 then
     // 240 (of 480); on one account: Master Sergeant 279, 279, 279, 123 (of 960). Up to Corporal the whole amount
     // came in one click (Specialist 60, Corporal 120), so those ranks carry no limit here. Sergeant Major: six
-    // clicks of 320 (VERIFIED 2026-12-16). Warrant Officer: six clicks of 363 (VERIFIED 2026-12-17). The five recorded
-    // limits fit (n + 2) x (n + 24) for rank index n (203, 240, 279, 320, 363 for n = 5 to 9); 320 and 363 were
-    // predicted that way before they were seen. Below Sergeant the formula's limit is larger than everything there
-    // is to buy, which matches the single click recorded there. The last two ranks each added exactly six clicks.
-    // The formula is NOT used here: ranks above Warrant Officer have no recorded limit and keep buying everything
+    // clicks of 320 (VERIFIED 2026-12-16). Warrant Officer: clicks of 363 up to 7,620, the last one 115 (VERIFIED
+    // 2026-12-18). Lieutenant: clicks of 408 up to 15,295, the last one 311 (VERIFIED 2026-12-18). The six recorded
+    // limits fit (n + 2) x (n + 24) for rank index n (203, 240, 279, 320, 363, 408 for n = 5 to 10); 320, 363 and 408
+    // were predicted that way before they were seen. Below Sergeant the formula's limit is larger than everything
+    // there is to buy, which matches the single click recorded there. How many clicks a rank takes is set by its
+    // health limit alone (Warrant Officer about 10.3, Lieutenant about 18.8 from the limit below).
+    // The formula is NOT used here: ranks above Lieutenant have no recorded limit and keep buying everything
     // in one click until a promotion there confirms the step (owner's decision, 2026-12-16).
     const perClick = rank.buyLifePerClick || remainingHp;
     const buyHp = Math.min(remainingHp, perClick);

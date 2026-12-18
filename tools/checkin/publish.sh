@@ -33,6 +33,8 @@ cp /home/claude/out/terran-legacy-recorder-3.29.user.js bot/terran-legacy-bot-le
 cp $O/bot/tampermonkey-loader-level.user.js $O/bot/LEVEL-SETUP.md bot/
 cp $O/tools/tl_analyze.py $O/tools/captcha-rebuild.py $O/tools/captcha-letters.json tools/
 cp /home/claude/work/remote/{digest_core.js,make_digest_js.py,power_survey.js,power_context.js,rng_rounds.js,checkin_core.js,campaign.js,build_314.py,RUNBOOK.md,publish.sh} tools/checkin/
+# the observation table, the clone-data generator and the replay tests (no logs, no names: enemy kinds, gear and numbers only)
+mkdir -p tools/obs && cp /home/claude/work/obs/{run_digest.js,build_obs.py,gen_pools.py,shops.py,dump_clone.js,replay_hits.py,replay_mine.py,obs_kills.csv,obs_hits.csv,obs_rank.json,shops.json} tools/obs/ && cp /home/claude/work/obs/gen/*.md /home/claude/work/obs/gen/enemy_pools.generated.js tools/obs/
 # one consolidated recap per clone push (the 30-minute notes stay on the owner's PC only)
 RECAPNAME=recap-$(date -u +%Y-%m-%d-%H%M)Z-clone-$CV.md
 cp "$RECAP" logs/checkins/$RECAPNAME

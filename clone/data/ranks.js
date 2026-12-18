@@ -38,12 +38,18 @@ window.TL_DATA.ranks = [
   // 2,594 points (4.5 a point). Enemy health is the species base x 9. Kills pay 2,100-2,194 credits
   // (the enemy list in enemies.js has each kind's own range, from 1,959 fights).
   { name: "Sergeant Major",      maxHpCap: 3875,     buyLifePerClick: 320, expNext: 13576270,     enemyTier: 8,  creditBase: 2147,  creditSpread: 94, verified: true },
-  // VERIFIED live 2026-12-17/18 on two accounts: "You are now a Warrant Officer". Buy Life 12 a point in six clicks
-  // of 363 ("You pay 4356 credits."): cap 6,053, not the 7,620 of an old forum post. 47,304,728 experience to the
+  // VERIFIED live 2026-12-17/18 on two accounts: "You are now a Warrant Officer". Buy Life 12 a point in clicks of
+  // 363 ("You pay 4356 credits."). The limit is 7,620, as an old forum post said: on 2026-12-18 a marine at 6,053 was
+  // still offered "363 more HP" four times and then "You can still buy 115 more HP for more 1380 credits". (Until
+  // v3.47.1 the clone stopped at 6,053: the bot that did the buying gave up after six clicks.) 47,304,728 experience to the
   // next rank (the forum figure, confirmed). The hospital charges 5 a point (13,240 for 2,648). Enemy health is the
   // species base x 10. Kills pay 2,600-2,703 credits (each kind's own range is in enemies.js).
-  { name: "Warrant Officer",     maxHpCap: 6053,     buyLifePerClick: 363, expNext: 47304728,     enemyTier: 9,  creditBase: 2651,  creditSpread: 103, verified: true  },
-  { name: "Lieutenant",          maxHpCap: 16500,    expNext: 125000000,    enemyTier: 10, creditBase: 3100,  creditSpread: 900, verified: false },
+  { name: "Warrant Officer",     maxHpCap: 7620,     buyLifePerClick: 363, expNext: 47304728,     enemyTier: 9,  creditBase: 2651,  creditSpread: 103, verified: true  },
+  // MEASURED live 2026-12-18 on two accounts: "You are now a Lieutenant". 97,185,894 experience to the next rank.
+  // Buy Life 13 a point in clicks of 408 ("You pay 5304 credits."), up to 15,295: the last click read "You can still
+  // buy 311 more HP for more 4043 credits", the one after it "You pay 0 credits." The first kill paid 3,869 credits;
+  // creditBase / creditSpread and the enemy list are still estimates (verified: false) until the rank is played out.
+  { name: "Lieutenant",          maxHpCap: 15295,    buyLifePerClick: 408, expNext: 97185894,     enemyTier: 10, creditBase: 3850,  creditSpread: 100, verified: false },
   // VERIFIED: Commander = 34550 HP, expNext 265698345
   { name: "Commander",           maxHpCap: 34550,    expNext: 265698345,    enemyTier: 11, creditBase: 4200,  creditSpread: 1100, verified: true },
   // VERIFIED: Captain expNext 565357823

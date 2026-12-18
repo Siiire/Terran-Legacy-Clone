@@ -133,7 +133,7 @@ window.TL_DATA.armors = [
     shop: "forbidden",
     cost: 10000,
     armor: 20,
-    halvesDamage: true,
+    halvesDamage: true, // VERIFIED live 2026-12-18 (Warrant Officer, a second account): armor 20, then halved; running away -20 only
     vip: false,
     note: "Absorbs 1/2 damage from all attacks"
   },
@@ -150,11 +150,15 @@ window.TL_DATA.armors = [
   },
   {
     id: "goliath_mech_v2",
-    name: "Goliath Mech Suite V2", // VERIFIED spelling ("Suite")
+    name: "Goliath Mech Suite V2", // VERIFIED spelling ("Suite") in the locker's description table
+    equippedName: "Goliath Mech Suit V2", // VERIFIED 2026-12-18: the card (and the locker's own drop-down) say "Suit"
     shop: "forbidden",
     cost: 8732500,
     armor: 75,
-    halvesDamage: true, // forum player testing
+    halvesDamage: true, // VERIFIED live 2026-12-18 (bought for 8,732,500; about 1,300 attacks at Warrant Officer): armor 75, then
+                        // halved, rounded down. Level 3 Dragoon (roll 94-113) did 9-19, Level 3 Guardian (104-113) 14-19,
+                        // Level 3 Wounded Dragoon (82-101) 3-13, Level 5 Mutalisk (84-93) 4-9; Overlords, Hydralisks and
+                        // Level 4 Mutalisks never got through. Not yet seen: a hit while running away (assumed -75 only).
     vip: false,
     note: "Love it? Of course you do."
   },

@@ -258,142 +258,131 @@ window.TL_DATA.enemySpecies = {
   "Rogue Wraith Fighter": { id: "rogue_wraith", unitType: "Air",  weapon: "Ground Blast Laser", armorName: "Cloaking",     baseHp: 100,  armor: 4 /*VERIFIED directly: Hellfire did 42-56*/, damageByLevel: { 1: [20, 39] /*VERIFIED: 70 hits through Firebat, 20-39 (was 18-39)*/, 2: [48, 67] /*VERIFIED at Sergeant: 324 hits through armor 45, 3-22*/, 3: [82, 101] /*ESTIMATE, never met: the Wounded Dragoon's Level 3, because the two kinds have the same range at Levels 1, 2 and 4*/, 4: [92, 111] /*VERIFIED at Staff Sergeant: 170 hits through armor 45, 47-66; same at Master Sergeant (370 hits). Level 3 has not been met*/ } }
 };
 
-// Which enemies you meet at each rank. weight = times met in the logs.
-// exp / credits = range seen per kill (experience varies a lot from kill to kill).
+// Which enemies you meet at each rank. GENERATED from the observation table (tools/obs/gen_pools.py, built from every
+// recorded log: about 53,000 fights on five accounts, 2026-12-12 to 2026-12-18). Do not edit by hand: change the table
+// and generate again. weight = times met; exp / credits = the lowest and highest reward seen for a kill of that kind.
 window.TL_DATA.rankEnemyPools = {
-  0: [ // Recruit (about 1,040 fights on two accounts)
-    { species: "Zergling",             level: 1, weight: 313,  exp: [30, 88],         credits: [15, 17] },
-    { species: "Zergling",             level: 2, weight: 304,  exp: [30, 88],         credits: [15, 21] },
-    { species: "Drone",                level: 1, weight: 153,  exp: [30, 82],         credits: [15, 15] },
-    { species: "Pair of Broodlings",   level: 1, weight: 62,   exp: [32, 92],         credits: [15, 15] },
-    { species: "Hydralisk",            level: 1, weight: 56,   exp: [30, 90],         credits: [15, 15] },
-    { species: "Zergling",             level: 3, weight: 55,   exp: [30, 88],         credits: [16, 26] },
-    { species: "Pair of Broodlings",   level: 2, weight: 41,   exp: [36, 92],         credits: [15, 18] },
-    { species: "Rogue Marine",         level: 1, weight: 40,   exp: [40, 152],        credits: [15, 15] },
-    { species: "Overlord",             level: 1, weight: 14,   exp: [90, 90],         credits: [17, 18] /*2 kills*/ }
+  0: [ // Recruit: 13,625 fights in the logs
+    { species: "Zergling", level: 1, weight: 4043, exp: [30, 88], credits: [15, 17] },
+    { species: "Zergling", level: 2, weight: 4023, exp: [30, 88], credits: [15, 21] },
+    { species: "Drone", level: 1, weight: 2155, exp: [30, 82], credits: [15, 17] },
+    { species: "Pair of Broodlings", level: 1, weight: 740, exp: [30, 92], credits: [15, 15] },
+    { species: "Rogue Marine", level: 1, weight: 670, exp: [30, 158], credits: [15, 15] },
+    { species: "Zergling", level: 3, weight: 660, exp: [30, 88], credits: [15, 26] },
+    { species: "Pair of Broodlings", level: 2, weight: 603, exp: [30, 92], credits: [15, 18] },
+    { species: "Hydralisk", level: 1, weight: 589, exp: [30, 108], credits: [15, 15] },
+    { species: "Overlord", level: 1, weight: 142, exp: [32, 156], credits: [15, 19] }
   ],
-  1: [ // Private (about 1,670 fights on two accounts)
-    { species: "Zergling",             level: 2, weight: 429,  exp: [88, 292],        credits: [22, 28] },
-    { species: "Zergling",             level: 1, weight: 257,  exp: [88, 292],        credits: [22, 24] },
-    { species: "Hydralisk",            level: 1, weight: 254,  exp: [88, 364],        credits: [22, 22] },
-    { species: "Rogue Marine",         level: 2, weight: 177,  exp: [92, 552],        credits: [22, 28] },
-    { species: "Pair of Broodlings",   level: 2, weight: 170,  exp: [88, 312],        credits: [22, 25] },
-    { species: "Hydralisk",            level: 2, weight: 139,  exp: [100, 368],       credits: [22, 32] },
-    { species: "Drone",                level: 1, weight: 93,   exp: [88, 272],        credits: [22, 22] },
-    { species: "Overlord",             level: 1, weight: 80,   exp: [104, 520],       credits: [22, 26] },
-    { species: "Pair of Broodlings",   level: 3, weight: 70,   exp: [104, 304],       credits: [22, 29] }
+  1: [ // Private: 4,390 fights in the logs
+    { species: "Zergling", level: 2, weight: 1098, exp: [88, 292], credits: [22, 28] },
+    { species: "Zergling", level: 1, weight: 680, exp: [88, 292], credits: [22, 24] },
+    { species: "Hydralisk", level: 1, weight: 633, exp: [88, 372], credits: [22, 22] },
+    { species: "Rogue Marine", level: 2, weight: 458, exp: [92, 560], credits: [22, 28] },
+    { species: "Pair of Broodlings", level: 2, weight: 454, exp: [88, 312], credits: [22, 25] },
+    { species: "Hydralisk", level: 2, weight: 413, exp: [92, 372], credits: [22, 32] },
+    { species: "Drone", level: 1, weight: 227, exp: [88, 272], credits: [22, 22] },
+    { species: "Overlord", level: 1, weight: 224, exp: [104, 568], credits: [22, 26] },
+    { species: "Pair of Broodlings", level: 3, weight: 203, exp: [88, 308], credits: [22, 29] }
   ],
-  2: [ // Private First Class (about 1,860 fights on two accounts). Kill rewards are random over a wide range:
-       // 456-2,244 exp and 76-110 credits; Mutalisks pay a little more.
-    { species: "Pair of Broodlings", level: 4, weight: 380, exp: [456, 1218], credits: [76, 85] },
-    { species: "Pair of Broodlings", level: 3, weight: 370, exp: [456, 1218], credits: [76, 83] },
-    { species: "Pair of Broodlings", level: 2, weight: 296, exp: [456, 1218], credits: [76, 79] },
-    { species: "Zealot",             level: 1, weight: 176, exp: [486, 1428], credits: [76, 87] },
-    { species: "Mutalisk",           level: 2, weight: 107, exp: [492, 2244], credits: [76, 110] },
-    { species: "Mutalisk",           level: 1, weight: 100, exp: [552, 2016], credits: [76, 92] },
-    { species: "Hydralisk",          level: 1, weight: 97,  exp: [462, 1344], credits: [76, 76] },
-    { species: "Zergling",           level: 2, weight: 89,  exp: [456, 1164], credits: [76, 82] },
-    { species: "Hydralisk",          level: 3, weight: 88,  exp: [456, 1350], credits: [76, 99] },
-    { species: "Hydralisk",          level: 2, weight: 85,  exp: [480, 1356], credits: [76, 86] },
-    { species: "Overlord",           level: 1, weight: 70,  exp: [600, 1734], credits: [76, 80] }
+  2: [ // Private First Class: 3,742 fights in the logs
+    { species: "Pair of Broodlings", level: 4, weight: 755, exp: [456, 1218], credits: [76, 85] },
+    { species: "Pair of Broodlings", level: 3, weight: 735, exp: [456, 1218], credits: [76, 83] },
+    { species: "Pair of Broodlings", level: 2, weight: 575, exp: [456, 1218], credits: [76, 79] },
+    { species: "Zealot", level: 1, weight: 355, exp: [456, 1446], credits: [76, 87] },
+    { species: "Hydralisk", level: 1, weight: 205, exp: [456, 1350], credits: [76, 76] },
+    { species: "Mutalisk", level: 2, weight: 204, exp: [492, 2244], credits: [76, 110] },
+    { species: "Hydralisk", level: 3, weight: 193, exp: [456, 1350], credits: [76, 99] },
+    { species: "Mutalisk", level: 1, weight: 192, exp: [504, 2256], credits: [76, 92] },
+    { species: "Zergling", level: 2, weight: 185, exp: [456, 1170], credits: [76, 82] },
+    { species: "Hydralisk", level: 2, weight: 176, exp: [474, 1356], credits: [76, 86] },
+    { species: "Overlord", level: 1, weight: 167, exp: [456, 1782], credits: [76, 80] }
   ],
-  3: [ // Specialist (814 fights, Vulcan Cannon + Goliath). Every kill paid 140-174 credits.
-    { species: "Mutalisk",             level: 1, weight: 200, exp: [1136, 4616], credits: [140, 156] },
-    { species: "Overlord",             level: 2, weight: 198, exp: [1136, 3800], credits: [140, 161] },
-    { species: "Hydralisk",            level: 3, weight: 116, exp: [1136, 3024], credits: [140, 163] },
-    { species: "Dragoon",              level: 1, weight: 78,  exp: [1128, 7632], credits: [140, 164] },
-    { species: "Wounded Dragoon",      level: 1, weight: 71,  exp: [1216, 5016], credits: [140, 159] },
-    { species: "Guardian",             level: 1, weight: 49,  exp: [1300, 5000] /*~ one kill: 3552*/, credits: [140, 160] /*~*/ },
-    { species: "Rogue Wraith Fighter", level: 1, weight: 49,  exp: [1304, 5280], credits: [140, 159] },
-    { species: "Mutalisk",             level: 2, weight: 28,  exp: [1136, 4288], credits: [140, 174] },
-    { species: "Zealot",               level: 2, weight: 25,  exp: [1320, 3176], credits: [140, 165] }
+  3: [ // Specialist: 2,379 fights in the logs
+    { species: "Mutalisk", level: 1, weight: 582, exp: [1136, 4616], credits: [140, 156] },
+    { species: "Overlord", level: 2, weight: 522, exp: [1136, 3832], credits: [140, 161] },
+    { species: "Hydralisk", level: 3, weight: 338, exp: [1120, 3024], credits: [140, 163] },
+    { species: "Dragoon", level: 1, weight: 241, exp: [1128, 7632], credits: [140, 164] },
+    { species: "Wounded Dragoon", level: 1, weight: 230, exp: [1120, 5024], credits: [140, 159] },
+    { species: "Rogue Wraith Fighter", level: 1, weight: 136, exp: [1120, 5344], credits: [140, 159] },
+    { species: "Guardian", level: 1, weight: 122, exp: [1240, 5376], credits: [140, 174] },
+    { species: "Mutalisk", level: 2, weight: 105, exp: [1136, 4440], credits: [140, 174] },
+    { species: "Zealot", level: 2, weight: 103, exp: [1120, 3192], credits: [140, 165] }
   ],
-  4: [ // Corporal (2,378 searches, 2,207 fights). Kills pay 330-387 credits; a Level 3 Wounded Dragoon up to 409.
-    { species: "Wounded Dragoon",      level: 2, weight: 555, exp: [3300, 10920], credits: [330, 377] },
-    { species: "Hydralisk",            level: 4, weight: 457, exp: [3300, 7840],  credits: [330, 357] },
-    { species: "Mutalisk",             level: 3, weight: 319, exp: [3300, 10320], credits: [330, 387] },
-    { species: "Dragoon",              level: 2, weight: 205, exp: [4330, 15250] /*36 kills: the best-paying kind*/, credits: [330, 385] },
-    { species: "Overlord",             level: 3, weight: 184, exp: [3300, 9090],  credits: [330, 372] },
-    { species: "Guardian",             level: 1, weight: 176, exp: [3350, 11470], credits: [330, 364] },
-    { species: "Hydralisk",            level: 3, weight: 111, exp: [3310, 7830],  credits: [330, 353] },
-    { species: "Mutalisk",             level: 2, weight: 104, exp: [3340, 10300], credits: [331, 364] },
-    { species: "Wounded Dragoon",      level: 3, weight: 63,  exp: [3840, 9540] /*6 kills*/, credits: [342, 409] /*6 kills*/ },
-    { species: "Rogue Wraith Fighter", level: 1, weight: 33,  exp: [3490, 11380], credits: [330, 348] }
+  4: [ // Corporal: 2,678 fights in the logs
+    { species: "Wounded Dragoon", level: 2, weight: 662, exp: [3300, 10920], credits: [330, 377] },
+    { species: "Hydralisk", level: 4, weight: 555, exp: [3300, 7840], credits: [330, 357] },
+    { species: "Mutalisk", level: 3, weight: 386, exp: [3300, 10320], credits: [330, 387] },
+    { species: "Dragoon", level: 2, weight: 253, exp: [4330, 15250], credits: [330, 385] },
+    { species: "Overlord", level: 3, weight: 220, exp: [3300, 9090], credits: [330, 372] },
+    { species: "Guardian", level: 1, weight: 217, exp: [3350, 11470], credits: [330, 364] },
+    { species: "Hydralisk", level: 3, weight: 137, exp: [3310, 7830], credits: [330, 353] },
+    { species: "Mutalisk", level: 2, weight: 128, exp: [3340, 10300], credits: [331, 364] },
+    { species: "Wounded Dragoon", level: 3, weight: 76, exp: [3840, 9540], credits: [342, 409] },
+    { species: "Rogue Wraith Fighter", level: 1, weight: 44, exp: [3410, 11380], credits: [330, 348] }
   ],
-  5: [ // Sergeant (2,267 searches, 2,122 fights, 2026-12-14). Kills pay 495-575 credits.
-    { species: "Overlord",             level: 3, weight: 595,  exp: [5952, 15468],    credits: [495, 537] },
-    { species: "Mutalisk",             level: 3, weight: 240,  exp: [6000, 17268],    credits: [495, 552] },
-    { species: "Hydralisk",            level: 5, weight: 208,  exp: [5964, 13656],    credits: [495, 532] },
-    { species: "Dragoon",              level: 2, weight: 199,  exp: [9324, 23976],    credits: [495, 549] /*24 kills: the best-paying kind*/ },
-    { species: "Wounded Dragoon",      level: 2, weight: 192,  exp: [5940, 18168],    credits: [495, 542] },
-    { species: "Rogue Wraith Fighter", level: 2, weight: 122,  exp: [6228, 19044],    credits: [495, 542] },
-    { species: "Hydralisk",            level: 4, weight: 121,  exp: [5964, 13668],    credits: [495, 522] },
-    { species: "Guardian",             level: 2, weight: 118,  exp: [6588, 17712],    credits: [499, 552] /*14 kills*/ },
-    { species: "Wounded Dragoon",      level: 3, weight: 112,  exp: [7068, 17832],    credits: [501, 575] /*14 kills*/ },
-    { species: "Hydralisk",            level: 3, weight: 110,  exp: [5964, 13644],    credits: [495, 518] },
-    { species: "Mutalisk",             level: 4, weight: 105,  exp: [6492, 17232],    credits: [495, 559] }
+  5: [ // Sergeant: 2,199 fights in the logs
+    { species: "Overlord", level: 3, weight: 622, exp: [5952, 15468], credits: [495, 537] },
+    { species: "Mutalisk", level: 3, weight: 245, exp: [6000, 17268], credits: [495, 552] },
+    { species: "Hydralisk", level: 5, weight: 215, exp: [5964, 13656], credits: [495, 532] },
+    { species: "Dragoon", level: 2, weight: 205, exp: [9324, 23976], credits: [495, 549] },
+    { species: "Wounded Dragoon", level: 2, weight: 199, exp: [5940, 18168], credits: [495, 542] },
+    { species: "Hydralisk", level: 4, weight: 126, exp: [5964, 13668], credits: [495, 522] },
+    { species: "Rogue Wraith Fighter", level: 2, weight: 125, exp: [6120, 19044], credits: [495, 542] },
+    { species: "Guardian", level: 2, weight: 120, exp: [6588, 17712], credits: [499, 552] },
+    { species: "Wounded Dragoon", level: 3, weight: 118, exp: [7068, 17832], credits: [501, 575] },
+    { species: "Hydralisk", level: 3, weight: 112, exp: [5964, 13644], credits: [495, 518] },
+    { species: "Mutalisk", level: 4, weight: 112, exp: [6492, 17232], credits: [495, 559] }
   ],
-  6: [ // Staff Sergeant (1,671 searches, 1,541 fights, 2026-12-15). Kills pay 880-971 credits.
-       // Enemy HP is the species base x 7 here (Level 3 Dragoon 1,225, Guardian and Rogue Wraith Fighter 700).
-    { species: "Overlord",             level: 3, weight: 454,  exp: [12362, 29512],   credits: [880, 922] },
-    { species: "Dragoon",              level: 3, weight: 191,  exp: [14602, 41062],   credits: [901, 966] /*9 kills in 23 fights: the best-paying kind; it takes two Vulcan power hits*/ },
-    { species: "Guardian",             level: 2, weight: 158,  exp: [12418, 34258],   credits: [882, 945] /*45 kills*/ },
-    { species: "Hydralisk",            level: 5, weight: 154,  exp: [12320, 27062],   credits: [880, 917] },
-    { species: "Wounded Dragoon",      level: 2, weight: 145,  exp: [12362, 32634],   credits: [880, 927] },
-    { species: "Mutalisk",             level: 4, weight: 80,   exp: [12334, 31906],   credits: [880, 944] },
-    { species: "Hydralisk",            level: 3, weight: 80,   exp: [12474, 26992],   credits: [880, 903] },
-    { species: "Rogue Wraith Fighter", level: 4, weight: 73,   exp: [12768, 33516],   credits: [881, 963] /*22 kills*/ },
-    { species: "Mutalisk",             level: 3, weight: 71,   exp: [12334, 31500],   credits: [881, 937] },
-    { species: "Hydralisk",            level: 4, weight: 70,   exp: [12320, 27062],   credits: [880, 907] },
-    { species: "Wounded Dragoon",      level: 4, weight: 65,   exp: [12838, 31304],   credits: [883, 971] /*20 kills*/ }
+  6: [ // Staff Sergeant: 5,791 fights in the logs
+    { species: "Overlord", level: 3, weight: 1768, exp: [12320, 29526], credits: [880, 922] },
+    { species: "Dragoon", level: 3, weight: 620, exp: [14602, 41062], credits: [901, 967] },
+    { species: "Guardian", level: 2, weight: 587, exp: [12418, 34258], credits: [882, 945] },
+    { species: "Wounded Dragoon", level: 2, weight: 576, exp: [12320, 33194], credits: [880, 927] },
+    { species: "Hydralisk", level: 5, weight: 569, exp: [12320, 27076], credits: [880, 917] },
+    { species: "Mutalisk", level: 4, weight: 292, exp: [12334, 31906], credits: [880, 944] },
+    { species: "Wounded Dragoon", level: 4, weight: 282, exp: [12838, 32830], credits: [883, 971] },
+    { species: "Rogue Wraith Fighter", level: 4, weight: 282, exp: [12768, 33516], credits: [881, 963] },
+    { species: "Hydralisk", level: 3, weight: 278, exp: [12320, 27062], credits: [880, 903] },
+    { species: "Hydralisk", level: 4, weight: 270, exp: [12320, 27076], credits: [880, 907] },
+    { species: "Mutalisk", level: 3, weight: 267, exp: [12334, 31962], credits: [880, 937] }
   ],
-  7: [ // Master Sergeant (1,774 searches, 1,503 fights, 2026-12-16). Kills pay 1,200-1,303 credits.
-       // Enemy HP is the species base x 8 here (cards read for all eleven kinds: Level 3 Dragoon 1,400, Guardian and
-       // Rogue Wraith Fighter 800, Wounded Dragoon 700, Mutalisk 600, Overlord 400, Hydralisk 200).
-    { species: "Overlord",             level: 4, weight: 428,  exp: [19232, 44784],   credits: [1200, 1255] },
-    { species: "Hydralisk",            level: 6, weight: 167,  exp: [19216, 41568],   credits: [1200, 1243] },
-    { species: "Dragoon",              level: 3, weight: 157,  exp: [20608, 45824],   credits: [1202, 1279] /*7 kills in 7 fights fought to the end; one Vulcan power hit is not enough*/ },
-    { species: "Wounded Dragoon",      level: 3, weight: 155,  exp: [19248, 49536],   credits: [1200, 1281] },
-    { species: "Guardian",             level: 3, weight: 149,  exp: [19408, 51040],   credits: [1200, 1303] /*24 kills: the hardest hitter here (59-68 through armor 45)*/ },
-    { species: "Hydralisk",            level: 5, weight: 85,   exp: [19296, 41520],   credits: [1200, 1236] },
-    { species: "Hydralisk",            level: 4, weight: 78,   exp: [19280, 41488],   credits: [1200, 1227] },
-    { species: "Wounded Dragoon",      level: 4, weight: 76,   exp: [19328, 49552],   credits: [1200, 1288] },
-    { species: "Rogue Wraith Fighter", level: 4, weight: 74,   exp: [19312, 50512],   credits: [1200, 1291] },
-    { species: "Mutalisk",             level: 5, weight: 69,   exp: [19440, 47856],   credits: [1201, 1283] },
-    { species: "Mutalisk",             level: 4, weight: 65,   exp: [19488, 47952],   credits: [1203, 1261] }
+  7: [ // Master Sergeant: 2,390 fights in the logs
+    { species: "Overlord", level: 4, weight: 694, exp: [19232, 44784], credits: [1200, 1255] },
+    { species: "Hydralisk", level: 6, weight: 264, exp: [19216, 41568], credits: [1200, 1243] },
+    { species: "Guardian", level: 3, weight: 251, exp: [19408, 51136], credits: [1200, 1303] },
+    { species: "Wounded Dragoon", level: 3, weight: 245, exp: [19248, 49536], credits: [1200, 1281] },
+    { species: "Dragoon", level: 3, weight: 230, exp: [20608, 45824], credits: [1202, 1279] },
+    { species: "Hydralisk", level: 5, weight: 128, exp: [19248, 41536], credits: [1200, 1237] },
+    { species: "Hydralisk", level: 4, weight: 123, exp: [19280, 41504], credits: [1200, 1227] },
+    { species: "Wounded Dragoon", level: 4, weight: 119, exp: [19328, 49552], credits: [1200, 1289] },
+    { species: "Mutalisk", level: 4, weight: 116, exp: [19312, 47952], credits: [1200, 1263] },
+    { species: "Rogue Wraith Fighter", level: 4, weight: 110, exp: [19312, 50512], credits: [1200, 1291] },
+    { species: "Mutalisk", level: 5, weight: 110, exp: [19232, 47952], credits: [1200, 1283] }
   ],
-  8: [ // Sergeant Major (measured 2026-12-16: 2,302 searches, 1,959 fights). Kills pay 2,100-2,194 credits. The
-       // same eleven kinds as at Master Sergeant, in other shares, with the same damage ranges (seen again through
-       // armor 45, and the three Hydralisk kinds through armor 35 as well). Enemy HP is the species base x 9 here
-       // (Level 3 Dragoon 1,575, Guardian and Rogue Wraith Fighter 900, Wounded Dragoon 787, Mutalisk 675,
-       // Overlord 450, Hydralisk 225). weight = times met.
-    { species: "Overlord",             level: 4, weight: 558,  exp: [37836, 83682],   credits: [2100, 2149] },
-    { species: "Wounded Dragoon",      level: 3, weight: 209,  exp: [38106, 88290],   credits: [2100, 2177] /*36 kills*/ },
-    { species: "Guardian",             level: 3, weight: 206,  exp: [39186, 88596],   credits: [2110, 2194] /*16 kills*/ },
-    { species: "Hydralisk",            level: 6, weight: 201,  exp: [37818, 79578],   credits: [2100, 2143] },
-    { species: "Dragoon",              level: 3, weight: 199,  exp: [39510, 103662],  credits: [2103, 2186] /*16 kills; the best-paying kind in experience, as at the ranks below*/ },
-    { species: "Wounded Dragoon",      level: 4, weight: 110,  exp: [38286, 89172],   credits: [2107, 2186] /*24 kills*/ },
-    { species: "Rogue Wraith Fighter", level: 4, weight: 101,  exp: [37962, 90864],   credits: [2100, 2191] },
-    { species: "Mutalisk",             level: 5, weight: 95,   exp: [38088, 87732],   credits: [2102, 2183] },
-    { species: "Hydralisk",            level: 5, weight: 94,   exp: [37818, 79632],   credits: [2101, 2136] },
-    { species: "Mutalisk",             level: 4, weight: 93,   exp: [38016, 87210],   credits: [2100, 2163] },
-    { species: "Hydralisk",            level: 4, weight: 93,   exp: [37944, 79632],   credits: [2100, 2127] }
+  8: [ // Sergeant Major: 9,974 fights in the logs
+    { species: "Overlord", level: 4, weight: 2968, exp: [37800, 83682], credits: [2100, 2149] },
+    { species: "Hydralisk", level: 6, weight: 1037, exp: [37800, 79632], credits: [2100, 2143] },
+    { species: "Wounded Dragoon", level: 3, weight: 1023, exp: [38106, 89424], credits: [2100, 2181] },
+    { species: "Guardian", level: 3, weight: 986, exp: [39186, 88596], credits: [2110, 2194] },
+    { species: "Dragoon", level: 3, weight: 973, exp: [39510, 103662], credits: [2103, 2192] },
+    { species: "Rogue Wraith Fighter", level: 4, weight: 512, exp: [37962, 91656], credits: [2100, 2191] },
+    { species: "Wounded Dragoon", level: 4, weight: 511, exp: [38286, 89172], credits: [2107, 2186] },
+    { species: "Mutalisk", level: 5, weight: 500, exp: [37800, 87732], credits: [2100, 2183] },
+    { species: "Hydralisk", level: 5, weight: 490, exp: [37800, 79632], credits: [2100, 2137] },
+    { species: "Mutalisk", level: 4, weight: 489, exp: [37944, 87732], credits: [2100, 2164] },
+    { species: "Hydralisk", level: 4, weight: 485, exp: [37800, 79632], credits: [2100, 2127] }
   ],
-  9: [ // Warrant Officer (measured 2026-12-17/18: 1,676 searches on the main account, 1,422 fights, every kind fought
-       // to the end). The same eleven kinds as at Sergeant Major and Master Sergeant, with the same damage ranges
-       // (taken through the Adamite Vest and, on a second account, through every shop armor). Enemy HP is the
-       // species base x 10 (Level 3 Dragoon 1,750, Guardian and Rogue Wraith Fighter 1,000, Wounded Dragoon 875,
-       // Mutalisk 750, Overlord 500, Hydralisk 250), read from the fight cards. weight = times met.
-    { species: "Overlord",             level: 4, weight: 408,  exp: [52020, 113980],  credits: [2600, 2649] },
-    { species: "Wounded Dragoon",      level: 3, weight: 154,  exp: [52120, 121320],  credits: [2600, 2681] /*119 kills*/ },
-    { species: "Hydralisk",            level: 6, weight: 141,  exp: [52180, 108960],  credits: [2600, 2643] },
-    { species: "Guardian",             level: 3, weight: 136,  exp: [52160, 123980],  credits: [2602, 2703] /*81 kills*/ },
-    { species: "Dragoon",              level: 3, weight: 131,  exp: [52080, 138940],  credits: [2601, 2693] /*72 kills; the best-paying kind in experience, as below*/ },
-    { species: "Mutalisk",             level: 5, weight: 86,   exp: [52140, 118780],  credits: [2601, 2683] },
-    { species: "Wounded Dragoon",      level: 4, weight: 83,   exp: [52200, 120820],  credits: [2600, 2684] /*42 kills*/ },
-    { species: "Hydralisk",            level: 5, weight: 83,   exp: [52020, 108940],  credits: [2601, 2637] },
-    { species: "Hydralisk",            level: 4, weight: 72,   exp: [52040, 108700],  credits: [2600, 2627] },
-    { species: "Rogue Wraith Fighter", level: 4, weight: 64,   exp: [53500, 123940],  credits: [2600, 2691] /*40 kills*/ },
-    { species: "Mutalisk",             level: 4, weight: 64,   exp: [52140, 118600],  credits: [2601, 2661] }
+  9: [ // Warrant Officer: 6,093 fights in the logs
+    { species: "Overlord", level: 4, weight: 1816, exp: [52020, 113980], credits: [2600, 2649] },
+    { species: "Hydralisk", level: 6, weight: 619, exp: [52000, 108980], credits: [2600, 2643] },
+    { species: "Guardian", level: 3, weight: 614, exp: [52160, 123980], credits: [2601, 2703] },
+    { species: "Wounded Dragoon", level: 3, weight: 606, exp: [52040, 121320], credits: [2600, 2681] },
+    { species: "Dragoon", level: 3, weight: 565, exp: [52000, 138940], credits: [2600, 2693] },
+    { species: "Mutalisk", level: 5, weight: 324, exp: [52140, 118960], credits: [2600, 2683] },
+    { species: "Mutalisk", level: 4, weight: 324, exp: [52020, 118600], credits: [2600, 2664] },
+    { species: "Hydralisk", level: 5, weight: 320, exp: [52000, 108940], credits: [2600, 2637] },
+    { species: "Hydralisk", level: 4, weight: 304, exp: [52040, 108960], credits: [2600, 2627] },
+    { species: "Rogue Wraith Fighter", level: 4, weight: 302, exp: [52680, 123940], credits: [2600, 2691] },
+    { species: "Wounded Dragoon", level: 4, weight: 299, exp: [52200, 121440], credits: [2600, 2687] }
   ]
 };

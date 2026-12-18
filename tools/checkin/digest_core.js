@@ -1,7 +1,8 @@
 // Turns recorder pages into a compact summary for Claude's check-ins.
 // tlDigestCore(records, sinceId) -> plain object. records: recorder rows in id order; rows with
 // id <= sinceId only set the scene (the message box before them) and aren't counted.
-function tlDigestCore(records, sinceId) {
+function tlDigestCore(records, sinceId, opts) {   // opts.byItem: group key gets a 4th part, the item on the card
+  opts = opts || {};
   sinceId = sinceId || 0;
   const CARD = /^[ \t ]*(.+?)[ \t ]+\S+[ \t ]*\n[ \t ]*Credits\t\$([\d,.]+)\n[ \t ]*Bank\t\$([\d,.]+)\n[ \t ]*Health\t\((\d+)\/(\d+)\)\n[ \t ]*Weapon\t(.+)\n[ \t ]*Armor\t(.+)/m;
   const KNOWN = [/^You encounter /, /^The Level \d+ .+? (hits you with|misses you!|attacks, but does not hit you!|has killed you)/,
@@ -33,7 +34,7 @@ function tlDigestCore(records, sinceId) {
     return m ? r.text.slice(0, m.index).split("\n").map((l) => l.replace(/ /g, " ").trim()).filter(Boolean) : null;
   };
   let prev = null, card = null, enemy = null, justMet = null;
-  const G = () => { const k = card ? `${card.rank} | ${card.weapon} | ${card.armor}` : "?"; return out.groups[k] || (out.groups[k] = { enemies: {} }); };
+  const G = () => { const k = card ? `${card.rank} | ${card.weapon} | ${card.armor}` + (opts.byItem ? ` | ${card.item || "?"}` : "") : "?"; return out.groups[k] || (out.groups[k] = { enemies: {} }); };
   const E = (name) => { const g = G(); return g.enemies[name] || (g.enemies[name] = { met: 0, kills: 0, fightFirst: 0, runFirst: 0, fight: {}, flee: {}, mine: {}, enemyPower: [], myPower: [], exp: [], credits: [] }); };
   for (const r of records) {
     const live = r.id > sinceId;
@@ -43,6 +44,7 @@ function tlDigestCore(records, sinceId) {
     const m = CARD.exec(r.text);
     if (m) {
       card = { rank: m[1], credits: +m[2].replace(/,/g, ""), bank: +m[3].replace(/,/g, ""), hp: +m[4], maxHp: +m[5], weapon: m[6].trim(), armor: m[7].trim() };
+      { const im = /\n[ \t\u00a0]*Item\t(.+)/.exec(r.text.slice(m.index)); card.item = im ? im[1].trim() : "?"; }
       if (live && !out.money.first) out.money.first = { t: r.t, credits: card.credits, bank: card.bank };
       if (live) out.money.last = { t: r.t, credits: card.credits, bank: card.bank };
       const ec = r.text.match(/^\s*(Level \d+ .+?) - (\w+)\s*\n\s*Health\t\((\d+)\/(\d+)\)\s*\n\s*Weapon\t(.+)\n\s*Armor\t(.+)/m);
@@ -70,7 +72,7 @@ function tlDigestCore(records, sinceId) {
         const e = E(x[1]); if (power) e.myPower.push(+x[2]); else inc(e.mine, +x[2]);
       } else if ((x = l.match(/^You miss the (Level \d+ .+)$/))) { inc(E(x[1]).mine, 0); }
       else if ((x = l.match(/^You have killed the (Level \d+ .+?)!/))) { E(x[1]).kills++; }
-      else if ((x = l.match(/^You gain ([\d,]+) experience, and ([\d,]+) credits/)) && enemy) {
+      else if ((x = l.match(/^You gain ([\d,]+) experience, and ([\d,]+) credits/)) && enemy && /^You have killed the Level \d+ /.test(p)) {   // not an arena kill ("You have killed <rank> <Name>!")
         const e = E(enemy); e.exp.push(+x[1].replace(/,/g, "")); e.credits.push(+x[2].replace(/,/g, ""));
       } else if ((x = l.match(/^The (Level \d+ .+?) has killed you/))) {
         let pw = false;

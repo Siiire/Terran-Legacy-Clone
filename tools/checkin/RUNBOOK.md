@@ -1384,3 +1384,10 @@ more than they bring (decide from the deaths).
 - 09:07Z Dec 18: main still waiting on the Anti-Bot page of 04:25:57Z. No play.
 - 10:10Z Dec 18: main playing again (the Anti-Bot page was answered by hand at about 09:58Z). 1,732 searches and 1 death at the rank, bank 13,192,125.
 - 11:13Z Dec 18: main running, no death this hour, 1,871 searches and 1 death at the rank, bank 13,515,727.
+- 12:15Z Dec 18: main running, no death this hour, 2,010 searches and 1 death at the rank, bank 13,827,123. Clone v3.47.1 pushed (b3a949d). Level 3 Energy Shield measured on a second account: armor 20, then halved; running away minus 20 only.
+- 13:18Z Dec 18: main running, no death this hour, 2,118 searches and 1 death at the rank, bank 14,076,668.
+- 14:20Z Dec 18: main running, no death this hour, 2,229 searches and 1 death at the rank, bank 14,332,886. The new pair went from Private to Private First Class (2,247 searches at Private between them).
+- 15:27Z Dec 18: main running, no death this hour, 2,345 searches and 1 death at the rank, bank 14,566,091.
+- 16:30Z Dec 18: main running, no death this hour, 2,569 searches and 1 death at the rank, bank 15,122,907. Log exported and browser reset by the owner at about 15:50Z; pace since then about 5,400 pages an hour (was 1,250).
+- 17:38Z Dec 18: main running, 2,840 searches and 1 wasteland death at the rank, bank 7,637,492. Equal-rank arena fight done (kill experience 100 = 10 x rank number). Goliath Mech Suit V2 bought in the locker for 8,732,500 at 17:37Z (Adamite Vest sold for 717,600); now being measured. Warrant Officer checklist complete.
+- 18:40Z Dec 18: Goliath Mech Suit V2 measured (armor 75, then halved). Main promoted to Lieutenant at 18:41Z (3,102 searches, 1 wasteland death at Warrant Officer). Buy Life at Lieutenant: 5,304 credits for 408 health a click, maximum 15,295. Warrant Officer's real maximum is 7,620 (read on a second account; the bot had stopped after six clicks at 6,053).
