@@ -38,8 +38,11 @@ window.TL_DATA.ranks = [
   // 2,594 points (4.5 a point). Enemy health is the species base x 9. Kills pay 2,100-2,194 credits
   // (the enemy list in enemies.js has each kind's own range, from 1,959 fights).
   { name: "Sergeant Major",      maxHpCap: 3875,     buyLifePerClick: 320, expNext: 13576270,     enemyTier: 8,  creditBase: 2147,  creditSpread: 94, verified: true },
-  // VERIFIED: Warrant Officer = 7620 HP, expNext 47304728
-  { name: "Warrant Officer",     maxHpCap: 7620,     expNext: 47304728,     enemyTier: 9,  creditBase: 2200,  creditSpread: 700, verified: true  },
+  // VERIFIED live 2026-12-17/18 on two accounts: "You are now a Warrant Officer". Buy Life 12 a point in six clicks
+  // of 363 ("You pay 4356 credits."): cap 6,053, not the 7,620 of an old forum post. 47,304,728 experience to the
+  // next rank (the forum figure, confirmed). The hospital charges 5 a point (13,240 for 2,648). Enemy health is the
+  // species base x 10. Kills pay 2,600-2,703 credits (each kind's own range is in enemies.js).
+  { name: "Warrant Officer",     maxHpCap: 6053,     buyLifePerClick: 363, expNext: 47304728,     enemyTier: 9,  creditBase: 2651,  creditSpread: 103, verified: true  },
   { name: "Lieutenant",          maxHpCap: 16500,    expNext: 125000000,    enemyTier: 10, creditBase: 3100,  creditSpread: 900, verified: false },
   // VERIFIED: Commander = 34550 HP, expNext 265698345
   { name: "Commander",           maxHpCap: 34550,    expNext: 265698345,    enemyTier: 11, creditBase: 4200,  creditSpread: 1100, verified: true },

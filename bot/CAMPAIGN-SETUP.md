@@ -10,6 +10,9 @@ It runs in a second Chrome profile, so the main account's bot is not touched.
 2. Install **Tampermonkey** from the Chrome Web Store.
 3. Open `chrome://extensions`, switch on **Developer mode** (top right), then Tampermonkey > **Details** > switch on
    **Allow access to file URLs** (and **Allow user scripts**, if that switch is shown).
+   Each Chrome profile has its own Tampermonkey with its own switches. If the bot's panel does not appear on the game
+   page, open the browser console there: the line "couldn't load @require from URL 'file:///...': Access to this or all
+   local files is forbidden!" means **Allow access to file URLs** is off in that profile.
 4. Tampermonkey icon > **Create a new script**, delete what is there, paste the whole content of
    `Documents\Terran Legacy\bot\tampermonkey-loader-campaign.user.js`, and save (Ctrl+S).
 5. Open the game and **create the new account**. From this point every page is recorded, the signup pages included.

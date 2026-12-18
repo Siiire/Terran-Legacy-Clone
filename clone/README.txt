@@ -1,4 +1,4 @@
-TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.46.1, ZERO NODE)
+TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.47, ZERO NODE)
 ==========================================================================
 
 HOW TO RUN
@@ -7,6 +7,30 @@ Extract this ZIP and double-click `index.html` in any browser.
 No Node, Python, or web server required!
 Default account: User ID `marine` (blank password), or click "Create a new character".
 Any v1 or v2 localStorage saves are migrated automatically.
+
+WHAT'S NEW IN v3.47 (Warrant Officer as measured; "Targeting Scope"; Recruit re-measured)
+--------------------------------------------------------------------------------------
+Warrant Officer, played on two accounts for about 4,400 searches:
+- Maximum health 6,053, not the 7,620 of an old forum post: Buy Life is 12 credits a point in six clicks of 363
+  ("You pay 4356 credits."). 47,304,728 experience to the next rank, as the forum said. The hospital charges 5 a
+  point. These follow the rules that held at every rank below: Buy Life costs 3 + the rank number a point, a
+  click buys (rank number + 2) x (rank number + 24) points from Sergeant on, the hospital half a credit a point
+  per rank.
+- Enemies: the same eleven kinds as at Sergeant Major, in other shares, with the same damage ranges. Their health
+  is the base x 10 (Level 3 Dragoon 1,750). Kills pay 2,600-2,703 credits and 52,020-138,940 experience; each kind
+  has its own measured range.
+- Enemy power hits through a halving armor: the halved hit times the top of the enemy's roll plus one (a Level 3
+  Guardian's 3,648 = 32 x 114 in the Adamite Vest). The clone already worked this way.
+- Bob's Guns, the armor shop and the Forbidden Armor Locker sell the same goods at the same prices as below.
+- Lottery Tickets at this rank: 12 prizes read, 303 to 871. Still never 1,000 or more.
+Items:
+- The scope is spelled "Targeting Scope" on the live card and in the find line. The clone had "Targetting Scope"
+  from old forum copies.
+Recruit, measured again with two fresh accounts (about 9,000 searches):
+- A new marine has 45 health, 50 credits, a Standard Weapon and Standard Armor. Buy Life: "You pay 60 credits." for
+  20 health. The hospital charges half a credit a point. All as the clone had them.
+- Both shops sell their whole list to a Recruit, the Vulcan Cannon and the Goliath included, and caves with the
+  Forbidden Armor Locker turn up at Recruit too (about one search in sixty). No item was found in 9,000 searches.
 
 WHAT'S NEW IN v3.46.1 (two bugs of the clone fixed)
 ---------------------------------------------------
@@ -28,9 +52,9 @@ on the main account, every shop item of the rank worn or fired, and a second acc
 - Defence items (Small Shield Generator, Shield Generator): their number comes off last, after a power hit's
   multiplication, and not at all from a hit taken while running away. The clone took it off first, fleeing or not.
 - Three more permanent items dropped at Sergeant Major and are handed out from that rank on, all rare finds:
-  Shield Generator ("uncommon", lowers damage by 20), Targetting Scope ("uncommon") and Rejuvenator (announced as
+  Shield Generator ("uncommon", lowers damage by 20), Targeting Scope ("uncommon") and Rejuvenator (announced as
   "rare", the first kind with that word; "Restores 300 HP per second").
-- Targetting Scope: its text says "Increases damage you do by 1"; every shot was 2 higher. Copied as it is: the
+- Targeting Scope: its text says "Increases damage you do by 1"; every shot was 2 higher. Copied as it is: the
   text says 1, the game adds 2.
 - Damage items, now verified: a shot that armor swallowed stays a miss, and a power hit multiplies the damage with
   the bonus in it.

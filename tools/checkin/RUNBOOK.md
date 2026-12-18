@@ -1373,3 +1373,10 @@ more than they bring (decide from the deaths).
 - 02:38Z Dec 18: main at Warrant Officer, running, no death at the rank (1,296 searches), bank 12,247,118. Enemy
   health on the cards = base x 10 (Dragoon 1,750). Power hits through the Adamite Vest = the halved hit x (top of
   the roll + 1), e.g. Level 3 Guardian 3,648 = 32 x 114. Hospital at this rank: 5 credits a point.
+- 03:41Z Dec 18: main at Warrant Officer, running, no death at the rank (1,537 searches), bank 12,790,987. Shops and
+  locker at Warrant Officer list the same goods and prices as at the ranks below. Clone v3.46.1 pushed (078f0b4).
+- 04:45Z Dec 18: main WAITING on an Anti-Bot page since 04:25:57Z (the reader could not find the letters; nothing
+  typed). Only a hand answer on the game tab gets it going. 1,676 searches and 1 death at the rank (04:19Z, Level 3
+  Guardian, power hit). Bank 13,086,286.
+- 05:49Z Dec 18: main still waiting on the Anti-Bot page of 04:25:57Z. No play.
+- 07:00Z Dec 18: main still waiting on the Anti-Bot page of 04:25:57Z. No play.

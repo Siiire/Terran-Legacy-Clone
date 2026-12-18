@@ -3,7 +3,7 @@
 The clone copies Terran Legacy Classic as it was recorded in live play, down to its spelling. This file lists
 every place where the clone knowingly does something else, and why. It is updated with every clone version.
 
-Last updated for clone v3.46 (2026-12-17).
+Last updated for clone v3.47 (2026-12-18).
 
 Three kinds of entry:
 
@@ -141,7 +141,7 @@ These look like mistakes. They are the live game's, recorded, and kept:
   time.
 - The guard at the MP Arena speaks of "a commander or better" but lets a Corporal in. The FAQ says the same and
   is just as outdated.
-- The Targetting Scope's text says "Increases damage you do by 1"; it adds 2.
+- The Targeting Scope's text says "Increases damage you do by 1"; it adds 2.
 - The Adamite Vest halves what gets through its armor, and its shop line does not say so.
 - "You have found a rare Rejuvenator." next to "a uncommon ..." for the other permanent kinds.
 - The casino's "No change accepted." is only talk: any amount from 100 up is taken.

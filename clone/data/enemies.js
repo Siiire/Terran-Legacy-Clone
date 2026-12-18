@@ -378,5 +378,22 @@ window.TL_DATA.rankEnemyPools = {
     { species: "Hydralisk",            level: 5, weight: 94,   exp: [37818, 79632],   credits: [2101, 2136] },
     { species: "Mutalisk",             level: 4, weight: 93,   exp: [38016, 87210],   credits: [2100, 2163] },
     { species: "Hydralisk",            level: 4, weight: 93,   exp: [37944, 79632],   credits: [2100, 2127] }
+  ],
+  9: [ // Warrant Officer (measured 2026-12-17/18: 1,676 searches on the main account, 1,422 fights, every kind fought
+       // to the end). The same eleven kinds as at Sergeant Major and Master Sergeant, with the same damage ranges
+       // (taken through the Adamite Vest and, on a second account, through every shop armor). Enemy HP is the
+       // species base x 10 (Level 3 Dragoon 1,750, Guardian and Rogue Wraith Fighter 1,000, Wounded Dragoon 875,
+       // Mutalisk 750, Overlord 500, Hydralisk 250), read from the fight cards. weight = times met.
+    { species: "Overlord",             level: 4, weight: 408,  exp: [52020, 113980],  credits: [2600, 2649] },
+    { species: "Wounded Dragoon",      level: 3, weight: 154,  exp: [52120, 121320],  credits: [2600, 2681] /*119 kills*/ },
+    { species: "Hydralisk",            level: 6, weight: 141,  exp: [52180, 108960],  credits: [2600, 2643] },
+    { species: "Guardian",             level: 3, weight: 136,  exp: [52160, 123980],  credits: [2602, 2703] /*81 kills*/ },
+    { species: "Dragoon",              level: 3, weight: 131,  exp: [52080, 138940],  credits: [2601, 2693] /*72 kills; the best-paying kind in experience, as below*/ },
+    { species: "Mutalisk",             level: 5, weight: 86,   exp: [52140, 118780],  credits: [2601, 2683] },
+    { species: "Wounded Dragoon",      level: 4, weight: 83,   exp: [52200, 120820],  credits: [2600, 2684] /*42 kills*/ },
+    { species: "Hydralisk",            level: 5, weight: 83,   exp: [52020, 108940],  credits: [2601, 2637] },
+    { species: "Hydralisk",            level: 4, weight: 72,   exp: [52040, 108700],  credits: [2600, 2627] },
+    { species: "Rogue Wraith Fighter", level: 4, weight: 64,   exp: [53500, 123940],  credits: [2600, 2691] /*40 kills*/ },
+    { species: "Mutalisk",             level: 4, weight: 64,   exp: [52140, 118600],  credits: [2601, 2661] }
   ]
 };

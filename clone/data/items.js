@@ -16,7 +16,7 @@
 // Shield Generator again, and the Assisted Aim for the first time (`minRankIndex: 8`). Lottery prizes there, 35
 // tickets: 2 to 937, none of 1,000 or more.
 // SERGEANT MAJOR, closed 2026-12-17 (about 670 finds in some 9,600 searches): three more permanent kinds dropped
-// there: Shield Generator ("uncommon", 2 finds), Targetting Scope ("uncommon", 1 find) and Rejuvenator (announced
+// there: Shield Generator ("uncommon", 2 finds), Targeting Scope ("uncommon", 1 find) and Rejuvenator (announced
 // as "rare", the first kind with that word; 2 finds). They carry `seen: true` and `minRankIndex: 8`.
 window.TL_DATA = window.TL_DATA || {};
 
@@ -130,7 +130,7 @@ window.TL_DATA.items = [
   // Passive Damage Boost
   {
     id: "targetting_scope",
-    name: "Targetting Scope", // Exact original spelling
+    name: "Targeting Scope", // VERIFIED 2026-12-18 from the card's HTML: one t (old forum copies have "Targetting")
     usable: false,
     effect: "damage",
     value: 2, // MEASURED: the text says 1, the game adds 2 (see below)

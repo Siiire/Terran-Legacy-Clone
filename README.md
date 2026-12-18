@@ -43,7 +43,7 @@ Download the repository and open `clone/index.html` in a browser.
 
 ## Status
 
-Updated 2026-12-17. Clone version: 3.46. From this version on there is one release per finished rank.
+Updated 2026-12-18. Clone version: 3.47. From this version on there is one release per finished rank.
 
 Where the clone knowingly departs from the live game (bugs of the original that are fixed, what cannot exist
 offline) is listed in [DIFFERENCES.md](DIFFERENCES.md).
@@ -75,10 +75,17 @@ Measured from live play and built into the clone:
 - the base pages: the Dark Corner is a bounty service and opens at Corporal, as does the MP Arena; the Barracks
   with its Flirt, News, Top Marines, Pager and Casino pages.
 
+New in version 3.47: Warrant Officer as measured on two accounts. Maximum health is 6,053, not the 7,620 of an old
+forum post (Buy Life: six clicks of 363 at 12 credits a point). The same eleven enemies as at Sergeant Major, with
+ten times their base health; kills pay 2,600 to 2,703 credits. The scope is spelled "Targeting Scope", as on the live
+card. Recruit was measured again with two fresh accounts: a new marine starts with 45 health and 50 credits, both
+shops sell their whole list to a Recruit, and caves turn up there too. (3.46.1 fixed two bugs of the clone itself: a
+transfer to yourself lost on reload, and regeneration items that did not heal during fast clicking.)
+
 New in version 3.46: Sergeant Major is finished (about 9,600 searches). The Adamite Vest was bought and measured:
 armor 40, then the rest of a hit is halved; running away, only the 40 comes off. Defence items come off after a power
 hit's multiplication and not at all while running away. Three more permanent items dropped and are handed out from
-Sergeant Major on: Shield Generator, Targetting Scope (its text says 1, it adds 2) and Rejuvenator (announced as
+Sergeant Major on: Shield Generator, Targeting Scope (its text says 1, it adds 2) and Rejuvenator (announced as
 "rare"). The casino prints the recorded lines; its odds rest on 130 bets and are marked incomplete. The Dark Corner
 has two more recorded answers, the find line is blue, and the find page carries the original's sidebar note.
 Fights between two marines, bounties and the pager were recorded with a second account; they are written down in
@@ -152,7 +159,7 @@ Potatoes; a marine carries one at a time. The clone hands out these four in the 
 the Turkey Dinner heal 250, 500 and 750; a Lottery Ticket pays a prize into the bank. From Master Sergeant on, about
 one find in sixty is a permanent item instead: a Poor Rejuvenator (100 HP for each second between two pages) or a
 Small Shield Generator (5 off every enemy hit); from Sergeant Major on also an Assisted Aim (5 on every shot of
-yours), a Targetting Scope (2 on every shot), a Shield Generator (20 off every enemy hit) and a Rejuvenator (300 HP
+yours), a Targeting Scope (2 on every shot), a Shield Generator (20 off every enemy hit) and a Rejuvenator (300 HP
 a second). A permanent item has no [use] link and is replaced by the next pickup.
 
 Recorded in live play but not built, because the clone has no other players: fights between marines in the MP

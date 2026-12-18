@@ -1011,7 +1011,7 @@
     // VERIFIED (Assisted Aim, Sergeant Major, 2026-12-16): a damage item's bonus is added after armor and after
     // every halving: Vulcan on a shielded Level 3 Dragoon did 19-23 with it (14-18 without), Hellfire on a ground
     // Level 6 Hydralisk 26-33 (21-28 without). Before v3.45 the clone added it to the roll, before the halving.
-    // VERIFIED since: a shot that armor swallowed stays a miss (Targetting Scope, Standard Weapon on Dragoons: 6
+    // VERIFIED since: a shot that armor swallowed stays a miss (Targeting Scope, Standard Weapon on Dragoons: 6
     // misses of 6), and a power hit multiplies the damage with the bonus in it (35 power hits with the Assisted Aim).
     if (dmg > 0) dmg += bonusDmg;
     if (dmg <= 0) return { dmg: 0, isPower: false, miss: true };
