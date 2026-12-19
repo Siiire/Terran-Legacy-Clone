@@ -100,6 +100,7 @@ window.TL_DATA.armors = [
     name: "Adamite Vest",
     shop: "armor",
     cost: 1435200, // VERIFIED: "You pay 1435200 credits." (Sergeant Major, 2026-12-17)
+    listedArmor: 55, // VERIFIED (shop page, owner's screenshot): the shop's table says "Armor: 55"; the measured effect is below
     // MEASURED live at Sergeant Major (about 2,000 enemy attacks): armor 40, then the rest is halved, rounded down;
     // a hit while running away only loses the 40. Level 4 Overlord (rolls 50-69) hits for 5-14 in 1,235 hits,
     // Level 5 Mutalisk (84-93) 22-26, Level 4 Mutalisk (65-74) 12-17, Level 6 Hydralisk (44-57) 2-8 and never

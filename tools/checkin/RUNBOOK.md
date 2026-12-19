@@ -1391,3 +1391,9 @@ more than they bring (decide from the deaths).
 - 16:30Z Dec 18: main running, no death this hour, 2,569 searches and 1 death at the rank, bank 15,122,907. Log exported and browser reset by the owner at about 15:50Z; pace since then about 5,400 pages an hour (was 1,250).
 - 17:38Z Dec 18: main running, 2,840 searches and 1 wasteland death at the rank, bank 7,637,492. Equal-rank arena fight done (kill experience 100 = 10 x rank number). Goliath Mech Suit V2 bought in the locker for 8,732,500 at 17:37Z (Adamite Vest sold for 717,600); now being measured. Warrant Officer checklist complete.
 - 18:40Z Dec 18: Goliath Mech Suit V2 measured (armor 75, then halved). Main promoted to Lieutenant at 18:41Z (3,102 searches, 1 wasteland death at Warrant Officer). Buy Life at Lieutenant: 5,304 credits for 408 health a click, maximum 15,295. Warrant Officer's real maximum is 7,620 (read on a second account; the bot had stopped after six clicks at 6,053).
+- 19:46Z Dec 18: main running at Lieutenant, no death, 230 searches at the rank, bank 8,888,227. The same eleven enemy kinds; kills pay 3,780-3,875 credits. The new pair went from Private First Class to Specialist (4,095 searches at Private First Class between them).
+- 20:48Z Dec 18: main running at Lieutenant, no death, 483 searches at the rank, bank 9,673,086.
+- 21:50Z Dec 18: main running at Lieutenant, no death, 661 searches at the rank, bank 10,277,316. Hospital at Lieutenant: 5.5 credits a point.
+- 22:55Z Dec 18: all four on bot 3.30. Main running at Lieutenant, no death, 843 searches at the rank, bank 10,862,109. Clone v3.49 is at preview 2 (not pushed).
+- 23:56Z Dec 18: main running at Lieutenant, no death, 1,006 searches at the rank, bank 11,394,404. Clone v3.49 is at preview 3 (not pushed).
+- 00:58Z Dec 19: main running at Lieutenant, no death, 1,143 searches at the rank, bank 11,850,130. New pair promoted to Corporal (max health 275, new plans). Clone v3.49 at preview 4 (not pushed).

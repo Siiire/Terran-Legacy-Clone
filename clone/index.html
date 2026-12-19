@@ -3,43 +3,53 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Terran Legacy Classic</title>
+  <title>Terran Legacy</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="login-mode">
-  <!-- 1. TITLE / LOGIN SCREEN (1:1 NetNexus Classic) -->
-  <section class="tl-login-screen" id="tl-login-screen"></section>
-
-  <!-- 2. ANTI-BOT CAPTCHA SCREEN (on login & every ~800 turns) -->
-  <section class="tl-captcha-screen hidden" id="tl-captcha-screen"></section>
-
-  <!-- 3. MAIN GAME SHELL -->
-  <div class="tl-shell hidden" id="tl-game-shell">
-    <aside class="tl-sidebar">
-      <div class="tl-location-title" id="tl-location-title">MAIN BASE</div>
-      <nav class="tl-nav-stack" id="tl-nav-stack"></nav>
-      <div class="tl-scene-art" id="tl-scene-art"></div>
-
-      <div class="tl-sidebar-footer" id="tl-sidebar-footer">
-        <label class="tl-checkbox-row">
-          <input type="checkbox" id="tl-text-sidebars-cb">
-          <span>Text Sidebars <span class="xenotron-hint">(Use xenotron font)</span></span>
-        </label>
-        <div class="tl-local-tools">
-          <button type="button" class="tl-mini-btn" id="tl-open-settings">Marine / Save / VIP</button>
-          <button type="button" class="tl-mini-btn" id="tl-logout-btn">LOG OUT</button>
+  <!-- v3.49: the original is a frameset: a 245-pixel left column (the Nav frame above the 100-pixel BotNav frame) and the
+       Feature frame on the right. Every screen - login, captcha, stasis, play - lives inside that same layout. -->
+  <div class="tl-frameset">
+    <aside class="tl-leftframe tl-sidebar">
+      <div class="tl-navframe">
+        <!-- blank.html: what the Nav frame shows on the login, captcha and stasis pages -->
+        <div class="tl-blank-nav" id="tl-blank-nav">
+          <a href="https://liberamanifesto.com/" target="_blank" rel="noopener"><img src="images/libera-manifesto.svg" width="106" height="20" alt="The Libera Manifesto" border="0"></a>
         </div>
+        <div class="tl-game-nav hidden" id="tl-game-nav">
+          <div class="tl-location-title" id="tl-location-title">MAIN BASE</div>
+          <nav class="tl-nav-stack" id="tl-nav-stack"></nav>
+          <div class="tl-scene-art" id="tl-scene-art"></div>
+        </div>
+      </div>
+      <!-- navbar.html (BotNav) -->
+      <div class="tl-botnav tl-sidebar-footer" id="tl-sidebar-footer">
+        <label class="tl-checkbox-row"><input type="checkbox" id="tl-text-sidebars-cb"> Text Sidebars <a class="xenotron-hint" href="fonts/xenotron.ttf">(Use xenotron font)</a></label>
+        <a class="tl-botnav-img" id="tl-forums-btn" href="https://github.com/Siiire/Terran-Legacy-Clone" target="_blank" rel="noopener"><img src="images/new_forums.gif" width="200" height="20" alt="Forums" border="0"></a>
+        <a class="tl-botnav-img" id="tl-gamequest-btn" href="https://web.archive.org/web/20040814034504/http://www.bigbig.com/gq/" target="_blank" rel="noopener"><img src="images/new_gamequest.gif" width="200" height="20" alt="GameQuest" border="0"></a>
+        <a class="tl-botnav-img" id="tl-logout-btn" href="#"><img src="images/new_logout.gif" width="200" height="20" alt="Log out" border="0"></a>
+        <button type="button" class="tl-mini-btn" id="tl-open-settings" title="The clone's own panel (not part of the original)">Marine / Save / VIP</button>
       </div>
     </aside>
 
-    <main class="tl-main">
-      <div class="tl-terminal-frame">
-        <div class="tl-terminal" id="tl-terminal">
-          <div class="tl-terminal-inner" id="tl-terminal-inner"></div>
+    <main class="tl-featureframe">
+      <!-- login.php -->
+      <section class="tl-login-screen" id="tl-login-screen"></section>
+      <!-- nobots.php -->
+      <section class="tl-captcha-screen hidden" id="tl-captcha-screen"></section>
+      <!-- faq2.html, join.html, admin.php, top.php: whole pages in the Feature frame -->
+      <section class="tl-page-screen hidden" id="tl-page-screen"></section>
+      <!-- Main.cgi -->
+      <div class="tl-shell hidden" id="tl-game-shell">
+        <div class="tl-main">
+          <div class="tl-terminal-frame">
+            <div class="tl-terminal" id="tl-terminal">
+              <div class="tl-terminal-inner" id="tl-terminal-inner"></div>
+            </div>
+          </div>
+          <div id="tl-workspace"></div>
         </div>
       </div>
-
-      <div id="tl-workspace"></div>
     </main>
   </div>
 

@@ -89,7 +89,7 @@ campaign,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Hydra
 campaign,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Overlord,F,7,1
 campaign,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Overlord,M,5,1
 campaign,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Overlord,R,11,1
-campaign,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Zergling,F,0,9
+campaign,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Zergling,F,0,8
 campaign,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Zergling,M,4,1
 campaign,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Zergling,M,5,1
 campaign,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Zergling,M,8,1
@@ -325,7 +325,7 @@ campaign,Recruit,Standard Weapon,No Armor,No item,Level 2 Pair of Broodlings,M,8
 campaign,Recruit,Standard Weapon,No Armor,No item,Level 2 Pair of Broodlings,R,4,2
 campaign,Recruit,Standard Weapon,No Armor,No item,Level 2 Pair of Broodlings,R,6,1
 campaign,Recruit,Standard Weapon,No Armor,No item,Level 2 Pair of Broodlings,R,7,2
-campaign,Recruit,Standard Weapon,No Armor,No item,Level 2 Zergling,F,7,14
+campaign,Recruit,Standard Weapon,No Armor,No item,Level 2 Zergling,F,7,13
 campaign,Recruit,Standard Weapon,No Armor,No item,Level 2 Zergling,F,8,13
 campaign,Recruit,Standard Weapon,No Armor,No item,Level 2 Zergling,F,9,12
 campaign,Recruit,Standard Weapon,No Armor,No item,Level 2 Zergling,M,0,6
@@ -417,7 +417,7 @@ campaign,Recruit,Standard Weapon,Standard Armor,No item,Level 2 Zergling,M,5,6
 campaign,Recruit,Standard Weapon,Standard Armor,No item,Level 2 Zergling,M,6,5
 campaign,Recruit,Standard Weapon,Standard Armor,No item,Level 2 Zergling,M,7,6
 campaign,Recruit,Standard Weapon,Standard Armor,No item,Level 2 Zergling,M,8,6
-campaign,Private,20mm Laser Pistol,Advanced Combat Armor,No item,Level 1 Drone,F,0,4
+campaign,Private,20mm Laser Pistol,Advanced Combat Armor,No item,Level 1 Drone,F,0,3
 campaign,Private,20mm Laser Pistol,Advanced Combat Armor,No item,Level 1 Drone,M,17,1
 campaign,Private,20mm Laser Pistol,Advanced Combat Armor,No item,Level 1 Drone,M,18,1
 campaign,Private,20mm Laser Pistol,Advanced Combat Armor,No item,Level 1 Drone,M,21,1
@@ -637,7 +637,7 @@ campaign,Private,20mm Laser Pistol,No Armor,No item,Level 2 Hydralisk,F,14,2
 campaign,Private,20mm Laser Pistol,No Armor,No item,Level 2 Hydralisk,F,15,3
 campaign,Private,20mm Laser Pistol,No Armor,No item,Level 2 Hydralisk,F,16,1
 campaign,Private,20mm Laser Pistol,No Armor,No item,Level 2 Hydralisk,F,17,1
-campaign,Private,20mm Laser Pistol,No Armor,No item,Level 2 Hydralisk,F,18,3
+campaign,Private,20mm Laser Pistol,No Armor,No item,Level 2 Hydralisk,F,18,2
 campaign,Private,20mm Laser Pistol,No Armor,No item,Level 2 Hydralisk,F,19,1
 campaign,Private,20mm Laser Pistol,No Armor,No item,Level 2 Hydralisk,F,20,2
 campaign,Private,20mm Laser Pistol,No Armor,No item,Level 2 Hydralisk,F,21,1
@@ -1444,7 +1444,7 @@ campaign,Private First Class,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level
 campaign,Private First Class,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Mutalisk,M,900,1
 campaign,Private First Class,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Mutalisk,M,950,4
 campaign,Private First Class,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Mutalisk,M,1000,1
-campaign,Private First Class,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Overlord,F,0,45
+campaign,Private First Class,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Overlord,F,0,44
 campaign,Private First Class,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Overlord,M,17,12
 campaign,Private First Class,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Overlord,M,18,22
 campaign,Private First Class,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Overlord,M,19,20
@@ -1549,7 +1549,7 @@ campaign,Private First Class,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level
 campaign,Private First Class,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 4 Pair of Broodlings,M,46,11
 campaign,Private First Class,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 4 Pair of Broodlings,M,47,14
 campaign,Private First Class,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 4 Pair of Broodlings,M,48,11
-main,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Drone,F,0,56
+main,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Drone,F,0,55
 main,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Drone,M,5,5
 main,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Drone,M,6,5
 main,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Drone,M,7,3
@@ -1916,20 +1916,20 @@ main,Private,20mm Laser Pistol,Advanced Combat Armor,No item,Level 1 Overlord,R,
 main,Private,20mm Laser Pistol,Advanced Combat Armor,No item,Level 1 Overlord,R,15,1
 main,Private,20mm Laser Pistol,Advanced Combat Armor,No item,Level 1 Overlord,R,16,1
 main,Private,20mm Laser Pistol,Advanced Combat Armor,No item,Level 1 Overlord,R,17,2
-main,Private,20mm Laser Pistol,Advanced Combat Armor,No item,Level 1 Zergling,F,0,173
+main,Private,20mm Laser Pistol,Advanced Combat Armor,No item,Level 1 Zergling,F,0,172
 main,Private,20mm Laser Pistol,Advanced Combat Armor,No item,Level 1 Zergling,M,16,36
 main,Private,20mm Laser Pistol,Advanced Combat Armor,No item,Level 1 Zergling,M,17,34
 main,Private,20mm Laser Pistol,Advanced Combat Armor,No item,Level 1 Zergling,M,18,39
 main,Private,20mm Laser Pistol,Advanced Combat Armor,No item,Level 1 Zergling,M,19,29
 main,Private,20mm Laser Pistol,Advanced Combat Armor,No item,Level 1 Zergling,M,20,34
 main,Private,20mm Laser Pistol,Advanced Combat Armor,No item,Level 2 Hydralisk,F,5,8
-main,Private,20mm Laser Pistol,Advanced Combat Armor,No item,Level 2 Hydralisk,F,6,3
+main,Private,20mm Laser Pistol,Advanced Combat Armor,No item,Level 2 Hydralisk,F,6,2
 main,Private,20mm Laser Pistol,Advanced Combat Armor,No item,Level 2 Hydralisk,F,7,5
 main,Private,20mm Laser Pistol,Advanced Combat Armor,No item,Level 2 Hydralisk,F,8,4
 main,Private,20mm Laser Pistol,Advanced Combat Armor,No item,Level 2 Hydralisk,F,9,4
 main,Private,20mm Laser Pistol,Advanced Combat Armor,No item,Level 2 Hydralisk,F,10,8
 main,Private,20mm Laser Pistol,Advanced Combat Armor,No item,Level 2 Hydralisk,F,11,6
-main,Private,20mm Laser Pistol,Advanced Combat Armor,No item,Level 2 Hydralisk,F,12,6
+main,Private,20mm Laser Pistol,Advanced Combat Armor,No item,Level 2 Hydralisk,F,12,5
 main,Private,20mm Laser Pistol,Advanced Combat Armor,No item,Level 2 Hydralisk,F,13,2
 main,Private,20mm Laser Pistol,Advanced Combat Armor,No item,Level 2 Hydralisk,F,14,4
 main,Private,20mm Laser Pistol,Advanced Combat Armor,No item,Level 2 Hydralisk,F,15,5
@@ -2113,7 +2113,6 @@ main,Private,20mm Laser Pistol,Level 1 Energy Shield,No item,Level 2 Hydralisk,F
 main,Private,20mm Laser Pistol,Level 1 Energy Shield,No item,Level 2 Hydralisk,F,7,4
 main,Private,20mm Laser Pistol,Level 1 Energy Shield,No item,Level 2 Hydralisk,F,8,3
 main,Private,20mm Laser Pistol,Level 1 Energy Shield,No item,Level 2 Hydralisk,F,9,3
-main,Private,20mm Laser Pistol,Level 1 Energy Shield,No item,Level 2 Hydralisk,F,18,1
 main,Private,20mm Laser Pistol,Level 1 Energy Shield,No item,Level 2 Hydralisk,M,15,3
 main,Private,20mm Laser Pistol,Level 1 Energy Shield,No item,Level 2 Hydralisk,M,16,7
 main,Private,20mm Laser Pistol,Level 1 Energy Shield,No item,Level 2 Hydralisk,M,17,8
@@ -2461,7 +2460,7 @@ main,Private First Class,20mm Laser Pistol,Firebat Battle Suit,No item,Level 3 H
 main,Private First Class,20mm Laser Pistol,Firebat Battle Suit,No item,Level 3 Hydralisk,R,21,3
 main,Private First Class,20mm Laser Pistol,Firebat Battle Suit,No item,Level 3 Hydralisk,R,22,1
 main,Private First Class,20mm Laser Pistol,Firebat Battle Suit,No item,Level 3 Hydralisk,R,24,1
-main,Private First Class,20mm Laser Pistol,Firebat Battle Suit,No item,Level 3 Pair of Broodlings,F,0,200
+main,Private First Class,20mm Laser Pistol,Firebat Battle Suit,No item,Level 3 Pair of Broodlings,F,0,199
 main,Private First Class,20mm Laser Pistol,Firebat Battle Suit,No item,Level 3 Pair of Broodlings,M,16,44
 main,Private First Class,20mm Laser Pistol,Firebat Battle Suit,No item,Level 3 Pair of Broodlings,M,17,40
 main,Private First Class,20mm Laser Pistol,Firebat Battle Suit,No item,Level 3 Pair of Broodlings,M,18,47
@@ -3238,7 +3237,7 @@ main,Private First Class,Double Nozzle Flamethrower,Goliath Mech Armor,No item,L
 main,Private First Class,Double Nozzle Flamethrower,Goliath Mech Armor,No item,Level 1 Mutalisk,M,15,4
 main,Private First Class,Double Nozzle Flamethrower,Goliath Mech Armor,No item,Level 1 Mutalisk,M,16,5
 main,Private First Class,Double Nozzle Flamethrower,Goliath Mech Armor,No item,Level 1 Mutalisk,M,240,1
-main,Private First Class,Double Nozzle Flamethrower,Goliath Mech Armor,No item,Level 1 Overlord,F,0,50
+main,Private First Class,Double Nozzle Flamethrower,Goliath Mech Armor,No item,Level 1 Overlord,F,0,49
 main,Private First Class,Double Nozzle Flamethrower,Goliath Mech Armor,No item,Level 1 Overlord,M,2,6
 main,Private First Class,Double Nozzle Flamethrower,Goliath Mech Armor,No item,Level 1 Overlord,M,3,7
 main,Private First Class,Double Nozzle Flamethrower,Goliath Mech Armor,No item,Level 1 Overlord,M,4,9
@@ -3745,7 +3744,7 @@ main,Private First Class,Standard Weapon,Goliath Mech Armor,No item,Level 1 Muta
 main,Private First Class,Standard Weapon,Goliath Mech Armor,No item,Level 1 Zealot,F,0,11
 main,Private First Class,Standard Weapon,Goliath Mech Armor,No item,Level 1 Zealot,M,0,9
 main,Private First Class,Standard Weapon,Goliath Mech Armor,No item,Level 1 Zealot,M,1,1
-main,Private First Class,Standard Weapon,Goliath Mech Armor,No item,Level 3 Pair of Broodlings,F,0,5
+main,Private First Class,Standard Weapon,Goliath Mech Armor,No item,Level 3 Pair of Broodlings,F,0,4
 main,Private First Class,Standard Weapon,Goliath Mech Armor,No item,Level 3 Pair of Broodlings,M,3,1
 main,Private First Class,Standard Weapon,Goliath Mech Armor,No item,Level 3 Pair of Broodlings,M,8,2
 main,Private First Class,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Hydralisk,M,38,1
@@ -3771,7 +3770,7 @@ main,Private First Class,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 M
 main,Private First Class,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Mutalisk,M,950,3
 main,Private First Class,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Mutalisk,M,1000,1
 main,Private First Class,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Mutalisk,M,1050,2
-main,Private First Class,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Overlord,F,0,53
+main,Private First Class,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Overlord,F,0,52
 main,Private First Class,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Overlord,M,17,13
 main,Private First Class,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Overlord,M,18,33
 main,Private First Class,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Overlord,M,19,25
@@ -3899,7 +3898,7 @@ main,Specialist,Hellfire Missile Launcher,Firebat Battle Suit,No item,Level 1 Dr
 main,Specialist,Hellfire Missile Launcher,Firebat Battle Suit,No item,Level 1 Dragoon,F,18,2
 main,Specialist,Hellfire Missile Launcher,Firebat Battle Suit,No item,Level 1 Dragoon,F,20,1
 main,Specialist,Hellfire Missile Launcher,Firebat Battle Suit,No item,Level 1 Dragoon,F,21,4
-main,Specialist,Hellfire Missile Launcher,Firebat Battle Suit,No item,Level 1 Dragoon,F,22,2
+main,Specialist,Hellfire Missile Launcher,Firebat Battle Suit,No item,Level 1 Dragoon,F,22,1
 main,Specialist,Hellfire Missile Launcher,Firebat Battle Suit,No item,Level 1 Dragoon,F,23,2
 main,Specialist,Hellfire Missile Launcher,Firebat Battle Suit,No item,Level 1 Dragoon,F,24,2
 main,Specialist,Hellfire Missile Launcher,Firebat Battle Suit,No item,Level 1 Dragoon,F,25,2
@@ -3932,7 +3931,7 @@ main,Specialist,Hellfire Missile Launcher,Firebat Battle Suit,No item,Level 1 Gu
 main,Specialist,Hellfire Missile Launcher,Firebat Battle Suit,No item,Level 1 Guardian,F,28,3
 main,Specialist,Hellfire Missile Launcher,Firebat Battle Suit,No item,Level 1 Guardian,F,29,6
 main,Specialist,Hellfire Missile Launcher,Firebat Battle Suit,No item,Level 1 Guardian,F,30,3
-main,Specialist,Hellfire Missile Launcher,Firebat Battle Suit,No item,Level 1 Guardian,F,31,5
+main,Specialist,Hellfire Missile Launcher,Firebat Battle Suit,No item,Level 1 Guardian,F,31,4
 main,Specialist,Hellfire Missile Launcher,Firebat Battle Suit,No item,Level 1 Guardian,F,32,2
 main,Specialist,Hellfire Missile Launcher,Firebat Battle Suit,No item,Level 1 Guardian,M,35,2
 main,Specialist,Hellfire Missile Launcher,Firebat Battle Suit,No item,Level 1 Guardian,M,36,3
@@ -4279,7 +4278,7 @@ main,Specialist,Vulcan Cannon S-F2,Firebat Battle Suit,No item,Level 3 Hydralisk
 main,Specialist,Vulcan Cannon S-F2,Firebat Battle Suit,No item,Level 3 Hydralisk,R,12,1
 main,Specialist,Vulcan Cannon S-F2,Firebat Battle Suit,No item,Level 3 Hydralisk,R,15,1
 main,Specialist,Vulcan Cannon S-F2,Firebat Battle Suit,No item,Level 3 Hydralisk,R,22,1
-main,Specialist,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Dragoon,F,0,320
+main,Specialist,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Dragoon,F,0,318
 main,Specialist,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Dragoon,F,1,29
 main,Specialist,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Dragoon,F,2,28
 main,Specialist,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Dragoon,F,3,28
@@ -4332,7 +4331,7 @@ main,Specialist,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Guardian,R
 main,Specialist,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Guardian,R,6,3
 main,Specialist,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Guardian,R,7,3
 main,Specialist,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Guardian,R,9,3
-main,Specialist,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Mutalisk,F,0,1312
+main,Specialist,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Mutalisk,F,0,1311
 main,Specialist,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Mutalisk,M,17,637
 main,Specialist,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Mutalisk,M,18,566
 main,Specialist,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Mutalisk,M,19,580
@@ -4468,7 +4467,7 @@ main,Specialist,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 1 Guardian,M,8
 main,Specialist,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 1 Guardian,M,850,1
 main,Specialist,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 1 Guardian,M,900,3
 main,Specialist,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 1 Guardian,M,950,5
-main,Specialist,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 1 Mutalisk,F,0,635
+main,Specialist,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 1 Mutalisk,F,0,633
 main,Specialist,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 1 Mutalisk,M,17,278
 main,Specialist,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 1 Mutalisk,M,18,291
 main,Specialist,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 1 Mutalisk,M,19,306
@@ -4513,7 +4512,7 @@ main,Specialist,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 2 Mutalisk,M,9
 main,Specialist,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 2 Mutalisk,M,950,3
 main,Specialist,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 2 Mutalisk,M,1000,1
 main,Specialist,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 2 Mutalisk,M,1050,1
-main,Specialist,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 2 Overlord,F,0,405
+main,Specialist,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 2 Overlord,F,0,404
 main,Specialist,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 2 Overlord,M,17,105
 main,Specialist,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 2 Overlord,M,18,167
 main,Specialist,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 2 Overlord,M,19,190
@@ -4758,7 +4757,7 @@ main,Corporal,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 4 Hydralisk,M,
 main,Corporal,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 4 Hydralisk,M,47,12
 main,Corporal,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 4 Hydralisk,M,2050,1
 main,Corporal,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 4 Hydralisk,M,2300,1
-main,Corporal,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 1 Guardian,F,0,800
+main,Corporal,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 1 Guardian,F,0,797
 main,Corporal,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 1 Guardian,M,15,374
 main,Corporal,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 1 Guardian,M,16,305
 main,Corporal,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 1 Guardian,M,17,345
@@ -4913,7 +4912,7 @@ main,Corporal,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 3 Mutalisk,F,15,
 main,Corporal,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 3 Mutalisk,F,16,95
 main,Corporal,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 3 Mutalisk,F,17,116
 main,Corporal,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 3 Mutalisk,F,18,102
-main,Corporal,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 3 Mutalisk,F,19,114
+main,Corporal,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 3 Mutalisk,F,19,113
 main,Corporal,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 3 Mutalisk,F,20,124
 main,Corporal,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 3 Mutalisk,F,21,112
 main,Corporal,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 3 Mutalisk,F,22,113
@@ -4935,7 +4934,7 @@ main,Corporal,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 3 Mutalisk,R,17,
 main,Corporal,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 3 Mutalisk,R,18,3
 main,Corporal,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 3 Mutalisk,R,19,3
 main,Corporal,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 3 Mutalisk,R,21,4
-main,Corporal,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 3 Overlord,F,0,73
+main,Corporal,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 3 Overlord,F,0,72
 main,Corporal,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 3 Overlord,F,1,38
 main,Corporal,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 3 Overlord,F,2,43
 main,Corporal,Vulcan Cannon S-F2,Seige Tank Armor,No item,Level 3 Overlord,F,3,27
@@ -5039,7 +5038,6 @@ main,Corporal,Vulcan Cannon S-F2,Vulture Combat Suit,No item,Level 2 Dragoon,R,5
 main,Corporal,Vulcan Cannon S-F2,Vulture Combat Suit,No item,Level 2 Dragoon,R,53,1
 main,Corporal,Vulcan Cannon S-F2,Vulture Combat Suit,No item,Level 2 Dragoon,R,55,1
 main,Corporal,Vulcan Cannon S-F2,Vulture Combat Suit,No item,Level 2 Mutalisk,R,21,1
-main,Corporal,Vulcan Cannon S-F2,Vulture Combat Suit,No item,Level 2 Wounded Dragoon,F,46,1
 main,Corporal,Vulcan Cannon S-F2,Vulture Combat Suit,No item,Level 2 Wounded Dragoon,R,29,2
 main,Corporal,Vulcan Cannon S-F2,Vulture Combat Suit,No item,Level 2 Wounded Dragoon,R,30,3
 main,Corporal,Vulcan Cannon S-F2,Vulture Combat Suit,No item,Level 2 Wounded Dragoon,R,31,4
@@ -6072,7 +6070,7 @@ main,Staff Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Light Stimpak,Level 3 Ov
 main,Staff Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Light Stimpak,Level 3 Overlord,M,1050,14
 main,Staff Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Light Stimpak,Level 3 Overlord,M,1100,13
 main,Staff Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Light Stimpak,Level 3 Overlord,R,6,1
-main,Staff Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Light Stimpak,Level 4 Hydralisk,F,0,50
+main,Staff Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Light Stimpak,Level 4 Hydralisk,F,0,49
 main,Staff Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Light Stimpak,Level 4 Hydralisk,M,38,16
 main,Staff Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Light Stimpak,Level 4 Hydralisk,M,39,13
 main,Staff Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Light Stimpak,Level 4 Hydralisk,M,40,13
@@ -6116,7 +6114,7 @@ main,Staff Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Light Stimpak,Level 4 Ro
 main,Staff Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Light Stimpak,Level 4 Rogue Wraith Fighter,F,55,3
 main,Staff Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Light Stimpak,Level 4 Rogue Wraith Fighter,F,56,2
 main,Staff Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Light Stimpak,Level 4 Rogue Wraith Fighter,F,57,4
-main,Staff Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Light Stimpak,Level 4 Rogue Wraith Fighter,F,58,4
+main,Staff Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Light Stimpak,Level 4 Rogue Wraith Fighter,F,58,3
 main,Staff Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Light Stimpak,Level 4 Rogue Wraith Fighter,F,59,2
 main,Staff Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Light Stimpak,Level 4 Rogue Wraith Fighter,F,60,3
 main,Staff Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Light Stimpak,Level 4 Rogue Wraith Fighter,F,61,2
@@ -7053,7 +7051,7 @@ main,Staff Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Turkey Dinner w/ Potatoe
 main,Staff Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Turkey Dinner w/ Potatoes,Level 3 Mutalisk,M,900,6
 main,Staff Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Turkey Dinner w/ Potatoes,Level 3 Mutalisk,M,950,5
 main,Staff Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Turkey Dinner w/ Potatoes,Level 3 Mutalisk,M,1000,9
-main,Staff Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Turkey Dinner w/ Potatoes,Level 3 Overlord,F,0,238
+main,Staff Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Turkey Dinner w/ Potatoes,Level 3 Overlord,F,0,237
 main,Staff Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Turkey Dinner w/ Potatoes,Level 3 Overlord,F,1,73
 main,Staff Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Turkey Dinner w/ Potatoes,Level 3 Overlord,F,2,71
 main,Staff Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Turkey Dinner w/ Potatoes,Level 3 Overlord,F,3,67
@@ -9198,7 +9196,7 @@ main,Sergeant Major,Hellfire Missile Launcher,Seige Tank Armor,Assisted Aim,Leve
 main,Sergeant Major,Hellfire Missile Launcher,Seige Tank Armor,Assisted Aim,Level 5 Mutalisk,M,55,2
 main,Sergeant Major,Hellfire Missile Launcher,Seige Tank Armor,Assisted Aim,Level 5 Mutalisk,M,57,3
 main,Sergeant Major,Hellfire Missile Launcher,Seige Tank Armor,Assisted Aim,Level 5 Mutalisk,M,58,3
-main,Sergeant Major,Hellfire Missile Launcher,Seige Tank Armor,Assisted Aim,Level 6 Hydralisk,F,0,10
+main,Sergeant Major,Hellfire Missile Launcher,Seige Tank Armor,Assisted Aim,Level 6 Hydralisk,F,0,9
 main,Sergeant Major,Hellfire Missile Launcher,Seige Tank Armor,Assisted Aim,Level 6 Hydralisk,F,1,6
 main,Sergeant Major,Hellfire Missile Launcher,Seige Tank Armor,Assisted Aim,Level 6 Hydralisk,F,2,4
 main,Sergeant Major,Hellfire Missile Launcher,Seige Tank Armor,Assisted Aim,Level 6 Hydralisk,F,3,3
@@ -9302,22 +9300,17 @@ main,Sergeant Major,Standard Weapon,Seige Tank Armor,Targeting Scope,Level 6 Hyd
 main,Sergeant Major,Standard Weapon,Seige Tank Armor,Targeting Scope,Level 6 Hydralisk,R,2,1
 main,Sergeant Major,Standard Weapon,Seige Tank Armor,Targeting Scope,Level 6 Hydralisk,R,5,1
 main,Sergeant Major,Standard Weapon,Seige Tank Armor,Targeting Scope,Level 6 Hydralisk,R,12,1
-main,Sergeant Major,Vulcan Cannon S-F2,Adamite Vest,Light Stimpak,Level 3 Dragoon,F,58,1
-main,Sergeant Major,Vulcan Cannon S-F2,Adamite Vest,Light Stimpak,Level 3 Dragoon,F,59,1
-main,Sergeant Major,Vulcan Cannon S-F2,Adamite Vest,Light Stimpak,Level 3 Dragoon,F,66,1
 main,Sergeant Major,Vulcan Cannon S-F2,Adamite Vest,Light Stimpak,Level 3 Dragoon,R,55,1
 main,Sergeant Major,Vulcan Cannon S-F2,Adamite Vest,Light Stimpak,Level 3 Dragoon,R,56,2
 main,Sergeant Major,Vulcan Cannon S-F2,Adamite Vest,Light Stimpak,Level 3 Dragoon,R,58,3
 main,Sergeant Major,Vulcan Cannon S-F2,Adamite Vest,Light Stimpak,Level 3 Dragoon,R,59,2
 main,Sergeant Major,Vulcan Cannon S-F2,Adamite Vest,Light Stimpak,Level 3 Dragoon,R,66,1
-main,Sergeant Major,Vulcan Cannon S-F2,Adamite Vest,Light Stimpak,Level 3 Guardian,F,68,1
 main,Sergeant Major,Vulcan Cannon S-F2,Adamite Vest,Light Stimpak,Level 3 Guardian,R,65,1
 main,Sergeant Major,Vulcan Cannon S-F2,Adamite Vest,Light Stimpak,Level 3 Guardian,R,66,1
 main,Sergeant Major,Vulcan Cannon S-F2,Adamite Vest,Light Stimpak,Level 3 Guardian,R,67,1
 main,Sergeant Major,Vulcan Cannon S-F2,Adamite Vest,Light Stimpak,Level 3 Guardian,R,68,2
 main,Sergeant Major,Vulcan Cannon S-F2,Adamite Vest,Light Stimpak,Level 3 Guardian,R,69,2
 main,Sergeant Major,Vulcan Cannon S-F2,Adamite Vest,Light Stimpak,Level 3 Guardian,R,72,1
-main,Sergeant Major,Vulcan Cannon S-F2,Adamite Vest,Light Stimpak,Level 3 Wounded Dragoon,F,54,1
 main,Sergeant Major,Vulcan Cannon S-F2,Adamite Vest,Light Stimpak,Level 3 Wounded Dragoon,R,42,1
 main,Sergeant Major,Vulcan Cannon S-F2,Adamite Vest,Light Stimpak,Level 3 Wounded Dragoon,R,44,1
 main,Sergeant Major,Vulcan Cannon S-F2,Adamite Vest,Light Stimpak,Level 3 Wounded Dragoon,R,45,2
@@ -11973,7 +11966,7 @@ main,Sergeant Major,Vulcan Cannon S-F2,Seige Tank Armor,Shield Generator,Level 4
 main,Sergeant Major,Vulcan Cannon S-F2,Seige Tank Armor,Shield Generator,Level 4 Mutalisk,M,950,2
 main,Sergeant Major,Vulcan Cannon S-F2,Seige Tank Armor,Shield Generator,Level 4 Mutalisk,M,1000,6
 main,Sergeant Major,Vulcan Cannon S-F2,Seige Tank Armor,Shield Generator,Level 4 Mutalisk,M,1050,3
-main,Sergeant Major,Vulcan Cannon S-F2,Seige Tank Armor,Shield Generator,Level 4 Overlord,F,0,931
+main,Sergeant Major,Vulcan Cannon S-F2,Seige Tank Armor,Shield Generator,Level 4 Overlord,F,0,930
 main,Sergeant Major,Vulcan Cannon S-F2,Seige Tank Armor,Shield Generator,Level 4 Overlord,F,1,57
 main,Sergeant Major,Vulcan Cannon S-F2,Seige Tank Armor,Shield Generator,Level 4 Overlord,F,2,65
 main,Sergeant Major,Vulcan Cannon S-F2,Seige Tank Armor,Shield Generator,Level 4 Overlord,F,3,72
@@ -13055,7 +13048,7 @@ new1,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Pair of B
 new1,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Pair of Broodlings,M,16,35
 new1,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Pair of Broodlings,M,17,29
 new1,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Pair of Broodlings,M,18,34
-new1,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Rogue Marine,F,0,878
+new1,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Rogue Marine,F,0,877
 new1,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Rogue Marine,F,1,106
 new1,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Rogue Marine,F,2,107
 new1,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Rogue Marine,F,3,100
@@ -13075,7 +13068,7 @@ new1,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Rogue Mar
 new1,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Rogue Marine,M,14,82
 new1,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Rogue Marine,M,15,77
 new1,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Rogue Marine,M,16,68
-new1,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Zergling,F,0,2386
+new1,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Zergling,F,0,2384
 new1,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Zergling,M,4,151
 new1,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Zergling,M,5,184
 new1,Recruit,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Zergling,M,6,169
@@ -13246,7 +13239,7 @@ new1,Private,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Overlord,
 new1,Private,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Overlord,R,15,3
 new1,Private,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Overlord,R,17,1
 new1,Private,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Overlord,R,18,1
-new1,Private,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Zergling,F,0,413
+new1,Private,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Zergling,F,0,412
 new1,Private,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Zergling,M,4,30
 new1,Private,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Zergling,M,5,33
 new1,Private,C-10 Canister Rifle,Advanced Combat Armor,No item,Level 1 Zergling,M,6,34
@@ -16070,7 +16063,6 @@ new2,Private First Class,Standard Weapon,Standard Armor,No item,Level 2 Zergling
 new2,Private First Class,Standard Weapon,Standard Armor,No item,Level 2 Zergling,R,5,1
 new2,Private First Class,Standard Weapon,Standard Armor,No item,Level 2 Zergling,R,6,3
 new2,Private First Class,Standard Weapon,Standard Armor,No item,Level 3 Hydralisk,F,27,1
-new2,Private First Class,Standard Weapon,Standard Armor,No item,Level 3 Hydralisk,F,33,1
 new2,Private First Class,Standard Weapon,Standard Armor,No item,Level 3 Hydralisk,M,0,1
 new2,Private First Class,Standard Weapon,Standard Armor,No item,Level 3 Hydralisk,R,21,1
 new2,Private First Class,Standard Weapon,Standard Armor,No item,Level 3 Hydralisk,R,28,2
@@ -16126,7 +16118,6 @@ second,Corporal,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Rogue Wrai
 second,Corporal,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Rogue Wraith Fighter,M,21,17
 second,Corporal,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Rogue Wraith Fighter,M,22,11
 second,Corporal,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 1 Rogue Wraith Fighter,M,23,3
-second,Corporal,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 2 Dragoon,F,23,1
 second,Corporal,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 2 Dragoon,F,28,1
 second,Corporal,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 2 Dragoon,F,31,1
 second,Corporal,Vulcan Cannon S-F2,Goliath Mech Armor,No item,Level 2 Dragoon,F,37,1
@@ -16871,7 +16862,6 @@ second,Staff Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Turkey Dinner w/ Potat
 second,Master Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Light Stimpak,Level 3 Dragoon,F,49,1
 second,Master Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Light Stimpak,Level 3 Dragoon,F,59,1
 second,Master Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Light Stimpak,Level 3 Dragoon,F,64,1
-second,Master Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Light Stimpak,Level 3 Dragoon,F,67,1
 second,Master Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Light Stimpak,Level 3 Dragoon,M,14,1
 second,Master Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Light Stimpak,Level 3 Dragoon,M,15,1
 second,Master Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Light Stimpak,Level 3 Dragoon,M,16,1
@@ -17063,7 +17053,6 @@ second,Master Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Light Stimpak,Level 6
 second,Master Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Light Stimpak,Level 6 Hydralisk,R,8,1
 second,Master Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Light Stimpak,Level 6 Hydralisk,R,9,1
 second,Master Sergeant,Vulcan Cannon S-F2,Seige Tank Armor,Light Stimpak,Level 6 Hydralisk,R,11,3
-second,Sergeant Major,Vulcan Cannon S-F2,Level 1 Energy Shield,No item,Level 3 Dragoon,F,102,1
 second,Sergeant Major,Vulcan Cannon S-F2,Level 1 Energy Shield,No item,Level 3 Dragoon,R,90,1
 second,Sergeant Major,Vulcan Cannon S-F2,Level 1 Energy Shield,No item,Level 3 Dragoon,R,92,2
 second,Sergeant Major,Vulcan Cannon S-F2,Level 1 Energy Shield,No item,Level 3 Dragoon,R,93,3

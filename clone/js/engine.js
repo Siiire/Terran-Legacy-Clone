@@ -271,6 +271,9 @@
   let state = null;
   let screenMode = "login";   // "login" | "captcha" | "game"
   let loginSubView = "login"; // "login" | "create" | "info"
+  let tsSynced = false;        // the Text Sidebars box has been set from the marine's save since the last login
+  let adminUid = null;         // admin.php: the account that signed in (null = its sign-in step)
+  let joinDraft = null;        // what was typed on the join page, for the way back from its error page
   let captchaCode = "";
   let captchaMessage = "";
   let captchaNextScreen = "game";
@@ -368,7 +371,7 @@
 
   // === ANTI-BOT CAPTCHA ===
   function generateCaptchaCode() {
-    const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+    const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";   // v3.49: the original uses all 26 (I and O were met on the live game)
     const len = CFG.captchaLength || 8;
     let out = "";
     for (let i = 0; i < len; i++) {
@@ -377,49 +380,82 @@
     return out;
   }
 
+  // v3.49, from thirteen saved originals (2026-12-18), read pixel by pixel: a 200 x 50 picture on #404060; eight or
+  // nine rectangle outlines, one pixel thick, in dull colours (each part 96-127), all around the picture's centre
+  // and running on inward through the text; the 8 letters in ONE row, 18 pixels apart, in a bitmap face 10 high and
+  // up to 8 wide with strokes two pixels thick, in one light colour, every pixel of a letter keeping the lines one
+  // pixel away. Places and colours change at every drawing; the code stays until it is answered.
+  // The 26 letters are the ones the project's bot learned from the live game (tools/captcha-letters.json), checked
+  // against four saved pictures. A letter narrower than 8 stands in the middle of its place.
+  const CAPTCHA_FONT = {
+    A: ["...##...", "..####..", ".##..##.", "##....##", "##....##", "##....##", "########", "##....##", "##....##", "##....##"],
+    B: ["######..", "##...##.", "##....##", "##...##.", "######..", "##...##.", "##....##", "##....##", "##...##.", "######.."],
+    C: ["..#####.", ".##...##", "##.....#", "##......", "##......", "##......", "##......", "##.....#", ".##...##", "..#####."],
+    D: ["######..", "##...##.", "##....##", "##....##", "##....##", "##....##", "##....##", "##....##", "##...##.", "######.."],
+    E: ["#######.", "##......", "##......", "##......", "######..", "##......", "##......", "##......", "##......", "#######."],
+    F: ["########", "##......", "##......", "##......", "######..", "##......", "##......", "##......", "##......", "##......"],
+    G: ["..#####.", ".##...##", "##......", "##......", "##......", "##...###", "##....##", "##....##", ".##...##", "..#####."],
+    H: ["##....##", "##....##", "##....##", "##....##", "########", "##....##", "##....##", "##....##", "##....##", "##....##"],
+    I: [".######.", "...##...", "...##...", "...##...", "...##...", "...##...", "...##...", "...##...", "...##...", ".######."],
+    J: ["...####.", ".....##.", ".....##.", ".....##.", ".....##.", ".....##.", ".....##.", ".#...##.", ".##.##..", "..###..."],
+    K: ["##....##", "##...##.", "##..##..", "##.##...", "####....", "####....", "##.##...", "##..##..", "##...##.", "##....##"],
+    L: ["##......", "##......", "##......", "##......", "##......", "##......", "##......", "##......", "##......", "#######."],
+    M: ["##....##", "###..###", "########", "##.##.##", "##.##.##", "##.##.##", "##....##", "##....##", "##....##", "##....##"],
+    N: ["##....##", "###...##", "####..##", "####..##", "##.##.##", "##.##.##", "##..####", "##...###", "##...###", "##....##"],
+    O: ["..####..", ".##..##.", "##....##", "##....##", "##....##", "##....##", "##....##", "##....##", ".##..##.", "..####.."],
+    P: ["#######.", "##....##", "##....##", "##....##", "#######.", "##......", "##......", "##......", "##......", "##......"],
+    Q: ["..####..", ".##..##.", "##....##", "##....##", "##....##", "##....##", "##.##.##", "##..####", ".##..##.", "..####.#"],
+    R: ["#######.", "##....##", "##....##", "##....##", "#######.", "#####...", "##..##..", "##...##.", "##....##", "##....##"],
+    S: [".######.", "##....##", "##......", "##......", ".######.", "......##", "......##", "......##", "##....##", ".######."],
+    T: ["########", "...##...", "...##...", "...##...", "...##...", "...##...", "...##...", "...##...", "...##...", "...##..."],
+    U: ["##....##", "##....##", "##....##", "##....##", "##....##", "##....##", "##....##", "##....##", ".##..##.", "..####.."],
+    V: ["##....##", "##....##", "##....##", ".##..##.", ".##..##.", ".##..##.", "..####..", "..####..", "...##...", "...##..."],
+    W: ["##....##", "##....##", "##....##", "##....##", "##.##.##", "##.##.##", "##.##.##", "########", "###..###", "##....##"],
+    X: ["##....##", "##....##", ".##..##.", "..####..", "...##...", "...##...", "..####..", ".##..##.", "##....##", "##....##"],
+    Y: ["##....##", "##....##", ".##..##.", "..####..", "...##...", "...##...", "...##...", "...##...", "...##...", "...##..."],
+    Z: ["#######.", ".....##.", ".....##.", "....##..", "...##...", "..##....", ".##.....", "##......", "##......", "#######."]
+  };
+  window.TL_DATA.captchaFont = CAPTCHA_FONT;
   function drawCaptchaCanvas(code) {
     const canvas = document.getElementById("tl-captcha-canvas");
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
-    const w = canvas.width;
-    const h = canvas.height;
-
-    ctx.fillStyle = "#484a5e";
+    const w = canvas.width, h = canvas.height;
+    const BG = "#404060";
+    const dull = () => `rgb(${randInt(96, 127)},${randInt(96, 127)},${randInt(96, 127)})`;
+    const box = (x0, y0, x1, y1, colour) => {   // a one-pixel outline
+      if (x1 <= x0 || y1 < y0) return;   // a box one pixel high is a line
+      ctx.fillStyle = colour;
+      ctx.fillRect(x0, y0, x1 - x0 + 1, 1); ctx.fillRect(x0, y1, x1 - x0 + 1, 1);
+      ctx.fillRect(x0, y0, 1, y1 - y0 + 1); ctx.fillRect(x1, y0, 1, y1 - y0 + 1);
+    };
+    ctx.fillStyle = BG;
     ctx.fillRect(0, 0, w, h);
-
-    const rings = [
-      { inset: 7,  color: "#6b5a7d" },
-      { inset: 11, color: "#526a59" },
-      { inset: 15, color: "#786958" },
-      { inset: 19, color: "#5b5c74" },
-      { inset: 23, color: "#687a58" },
-      { inset: 27, color: "#7e6858" }
-    ];
-    ctx.lineWidth = 2;
-    for (const r of rings) {
-      ctx.strokeStyle = r.color;
-      ctx.strokeRect(r.inset, r.inset, w - r.inset * 2, h - r.inset * 2);
+    const pitch = 18, n = code.length;
+    const span = pitch * (n - 1) + 8;
+    const tx = randInt(22, 39), ty = randInt(17, 25);
+    // Eight or nine outlines, each its own dull colour, from (k, k) to (200 - k, 50 - k) with k growing by 1 to 6:
+    // the first may lie half outside the picture, the last ones are flat boxes inside the row of letters (measured
+    // on thirteen saved pictures: the same k from the top and from the left, the bottom and right edges at 50 - k
+    // and 200 - k).
+    let k = randInt(0, 2);
+    for (let ring = randInt(8, 9); ring > 0 && k <= 27; ring--) {
+      box(k, Math.min(k, h - k), w - k, Math.max(k, h - k), dull());
+      k += randInt(1, 6);
     }
-
-    ctx.fillStyle = "rgba(0, 0, 0, 0.14)";
-    for (let y = 0; y < h; y += 3) {
-      ctx.fillRect(0, y, w, 1);
-    }
-
-    ctx.font = "bold 20px 'Courier New', monospace";
-    ctx.textBaseline = "middle";
-    const startX = 34;
-    const stepX = 26;
-    for (let i = 0; i < code.length; i++) {
-      const ch = code[i];
-      const jitterY = randInt(-2, 2);
-      const x = startX + i * stepX + randInt(-1, 1);
-      const y = Math.floor(h / 2) + jitterY;
-
-      ctx.fillStyle = "#181a24";
-      ctx.fillText(ch, x + 2, y + 2);
-      ctx.fillStyle = "#d9deeb";
-      ctx.fillText(ch, x, y);
+    // the letters: first a clear pixel all round every pixel of a letter, then the letter itself
+    const inks = ["#edb2f1", "#fc829d", "#92e1c2", "#e2debe", "#de89b4", "#ebdcb4", "#b9b99b", "#d6bb98", "#dcbec7", "#d580c9"];
+    const ink = inks[randInt(0, inks.length - 1)];
+    for (const pass of [0, 1]) {
+      ctx.fillStyle = pass ? ink : BG;
+      for (let i = 0; i < n; i++) {
+        const g = CAPTCHA_FONT[code[i]] || CAPTCHA_FONT.X;
+        for (let gy = 0; gy < 10; gy++) for (let gx = 0; gx < 8; gx++) {
+          if (g[gy][gx] !== "#") continue;
+          const x = tx + i * pitch + gx, y = ty + gy;
+          if (pass) ctx.fillRect(x, y, 1, 1); else ctx.fillRect(x - 1, y - 1, 3, 3);
+        }
+      }
     }
   }
 
@@ -435,6 +471,36 @@
     screenMode = "captcha";
     render();
   }
+  // v3.49: a reload of the page never logs out, as in the original (its pages carry the login with them). The tab
+  // remembers who is playing and, during an anti-bot check, its letters; they are drawn anew after a reload.
+  function noteSession() {
+    try {
+      if (state && activeUserId && screenMode !== "login") sessionStorage.setItem("tl-session", JSON.stringify({ uid: activeUserId, mode: screenMode, code: screenMode === "captcha" ? captchaCode : "" }));
+      else sessionStorage.removeItem("tl-session");
+    } catch (err) { /* no storage */ }
+  }
+  function resumeSession() {
+    let ses = null;
+    try { ses = JSON.parse(sessionStorage.getItem("tl-session") || "null"); } catch (err) { ses = null; }
+    if (!ses || !ses.uid || !accounts[ses.uid]) return;
+    const acct = accounts[ses.uid];
+    activeUserId = ses.uid;
+    state = Object.assign(createDefaultState(ses.uid, acct.name, acct.password), acct);
+    if (CFG.vipEnabled && !state.vip) state.vip = true;
+    (state.pendingNotices || []).forEach((line) => log(line, "white"));
+    state.pendingNotices = [];
+    if (state.pendingSelfCredit) { state.bank = (state.bank || 0) + state.pendingSelfCredit; state.pendingSelfCredit = 0; }
+    accounts[ses.uid] = state;
+    saveAccounts();   // so that a second reload does not show the waiting lines again
+    tsSynced = false;
+    if (ses.mode === "captcha" && CFG.captchaEnabled && /^[A-Z]{4,12}$/.test(ses.code || "")) {
+      captchaCode = ses.code; captchaMessage = ""; captchaNextScreen = "game";
+      screenMode = "captcha";
+    } else {
+      screenMode = "game";
+      checkStasisTransition(false);
+    }
+  }
 
   function submitCaptcha() {
     const inp = document.getElementById("tl-captcha-input");
@@ -449,13 +515,14 @@
       saveAccounts();
       render();
     } else {
-      captchaMessage = "Incorrect code. Please try again.";
-      captchaCode = generateCaptchaCode();
+      captchaMessage = "The text you entered does not match that in the database!"; // VERIFIED live wording (2026-12-18)
+      // the same letters stay until they are answered; render() draws them anew (other rings, other colour)
       render();
     }
   }
 
   function recordTurn() {
+    if (state) state.lastPlayed = Date.now();
     // lines waiting for this marine (a bank transfer sent to yourself) appear on the next page, as in the original
     if (state && state.pendingNotices && state.pendingNotices.length) {
       state.pendingNotices.forEach((line) => log(line, "white"));
@@ -486,7 +553,7 @@
       setLoginFeedback(`User ID "${userIdRaw.trim()}" not found. Click "Create a new character" first.`, false);
       return;
     }
-    if ((acct.password || "") !== (password || "")) {
+    if ((acct.password || "").toLowerCase() !== (password || "").toLowerCase()) {   // "NOT case sensitive" (join.html)
       setLoginFeedback("Incorrect password.", false);
       return;
     }
@@ -495,6 +562,9 @@
     state = Object.assign(createDefaultState(uid, acct.name, acct.password), acct);
     if (CFG.vipEnabled && !state.vip) state.vip = true;
     state.textSidebars = Boolean(useTextSidebars);
+    state.lastPlayed = Date.now();
+    delete state.textSidebarsSeen;   // an older v3.49 preview kept this in the save
+    tsSynced = false;
     // lines that arrived while this marine was away (bank transfers): shown on the first page, as in the original
     (state.pendingNotices || []).forEach((line) => log(line, "white"));
     state.pendingNotices = [];
@@ -513,17 +583,27 @@
     }
   }
 
+  const ID_RULE = /^[a-z0-9_.-]{2,24}$/;
   function createCharacter(userIdRaw, marineNameRaw, password, vipChecked) {
     const uid = (userIdRaw || "").trim().toLowerCase();
     const marineName = (marineNameRaw || "").trim() || (userIdRaw || "").trim();
-    if (!uid || !/^[a-z0-9_.-]{2,24}$/.test(uid)) {
-      setLoginFeedback("User ID must be 2–24 letters, numbers, or _ . -", false);
+    // The original answers a bad form with a white page (screenshot, 2026-12-18): "Please use the back button on your
+    // browser, and re-submit, after you've fixed the following items." and a list. "Your ID is already in use. Please
+    // choose another." is its own line; the line for an ID the clone cannot use is the clone's. The original also
+    // wants an e-mail address with a '@'; this copy keeps no address and does not ask for one (DIFFERENCES.md, C8).
+    const errors = [];
+    if (!ID_RULE.test(uid)) errors.push("Your ID must be 2 to 24 letters, numbers, or _ . -");
+    else if (accounts[uid]) errors.push("Your ID is already in use. Please choose another.");
+    // The original prints this complaint twice in two wordings ("Your password cannot be the same as your username"
+    // and "Username and password cannot be the same"): two checks for one mistake. The clone says it once (B2).
+    if (uid && (password || "").toLowerCase() === uid) errors.push("Your password cannot be the same as your username");
+    if (errors.length) {
+      featurePage = { title: "", white: true, bodyHtml: `<b>Please use the back button on your browser, and re-submit, after you've fixed the following items.</b>
+        <ul>${errors.map((e) => `<li><b>${escapeHtml(e)}</b></li>`).join("")}</ul>` };
+      render();
       return;
     }
-    if (accounts[uid]) {
-      setLoginFeedback(`User ID "${uid}" already exists. Choose another or log in.`, false);
-      return;
-    }
+    joinDraft = null;
     const newAcct = createDefaultState(uid, marineName.slice(0, 64), password || "");
     newAcct.vip = Boolean(vipChecked || CFG.vipEnabled);
     accounts[uid] = newAcct;
@@ -537,6 +617,9 @@
 
   function logoutToTitle() {
     saveAccounts();
+    tsSynced = false;
+    adminUid = null;
+    joinDraft = null;
     activeUserId = null;
     state = null;
     screenMode = "login";
@@ -1713,36 +1796,62 @@
   }
 
   // === TOP MARINES & VERBATIM OFFICIAL FAQ MODALS ===
+  // top.php, from its recorded HTML (2026-12-14) and screenshots: "Top 25 in something...", the number of active
+  // marines, the link to the Hall of Fame, then four lists of 25 - Most Experienced, $ Richest $, Most Kills, Most MP
+  // Kills - each a table 500 wide (place 35, figure 120, "rank name"), and for a marine who is logged in the line
+  // "You are ranked N with X" over each; at the foot "Marines listed as active have played since <90 days back>".
+  // HoF.html ("Top 25 Hall of Fame", screenshots of 2026-12-18) has the same four lists for everybody who ever
+  // played. Here the lists hold the marines saved in this browser; a marine counts as active who has played in the
+  // last 90 days. "Richest" is taken as credits plus bank (ASSUMED). This copy has no arena, so MP kills are all 0.
+  const ACTIVE_MS = 90 * 86400000;
+  function topLists(people, me) {
+    const who = (m) => `${escapeHtml(getRank(m.rankIndex || 0).name)} ${formatMarineName(m.name, Boolean(m.vip))}`;
+    const num = (n) => Math.floor(n || 0).toLocaleString("en-US");
+    const list = (title, value, show) => {
+      const sorted = people.slice().sort((a, b) => value(b) - value(a));
+      const rows = sorted.slice(0, 25).map((m, k) => `<tr><td width="35" align="right">${k + 1}</td><td width="120" align="right">${show(value(m))}</td><td>${who(m)}</td></tr>`).join("");
+      const mine = me && sorted.includes(me) ? `<br>You are ranked ${sorted.indexOf(me) + 1} with ${show(value(me))}<br>` : "<br>";
+      return `<div class="tl-top-list"><font size="+1">${title}</font> ${mine}
+        <table border="1" cellpadding="2" cellspacing="0" width="500" align="center" class="tl-top-table"><tbody>${rows}</tbody></table></div>`;
+    };
+    return list("Most Experienced", (m) => m.exp || 0, num) + list("$ Richest $", (m) => (m.credits || 0) + (m.bank || 0), (v) => "$" + num(v))
+      + list("Most Kills", (m) => m.kills || 0, num) + list("Most MP Kills", (m) => m.mpKills || 0, num);
+  }
   function openTopMarinesModal() {
-    const list = Object.values(accounts).sort((a, b) => (b.exp || 0) - (a.exp || 0));
-    const rows = list
-      .map(
-        (m, i) => `
-      <tr>
-        <td>#${i + 1}</td>
-        <td>${escapeHtml(getRank(m.rankIndex || 0).name)}</td>
-        <td>${formatMarineName(m.name, Boolean(m.vip))}</td>
-        <td style="text-align:right">${m.kills || 0}-${m.deaths || 0}</td>
-      </tr>`
-      )
-      .join("");
-    openModal(
-      "Top Marines (Local Hall of Fame)",
-      `<table class="tl-fee-table" style="width:100%">
-        <tr><th>#</th><th>Rank</th><th>Marine</th><th>Kills</th></tr>
-        ${rows}
-      </table>`
-    );
+    if (state) accounts[activeUserId] = state;
+    const now = Date.now();
+    const active = Object.values(accounts).filter((m) => !m.lastPlayed || now - m.lastPlayed <= ACTIVE_MS);
+    const since = new Date(now - ACTIVE_MS);
+    const ymd = `${since.getFullYear()}-${String(since.getMonth() + 1).padStart(2, "0")}-${String(since.getDate()).padStart(2, "0")}`;
+    featurePage = { title: "Top Marines", raw: true, bodyHtml: `<div class="tl-top">
+      <h1>Top 25 in something...</h1>
+      <br>There are ${active.length} active marines<br>
+      <hr>
+      <center>
+      <a href="#" id="tl-link-hof">View the Hall of Fame here!</a><br><br><br>
+      ${topLists(active, state)}
+      </center>
+      Marines listed as active have played since ${ymd}<br>
+      </div>` };
+    render();
+  }
+  function openHallOfFame() {
+    if (state) accounts[activeUserId] = state;
+    featurePage = { title: "Hall of Fame", raw: true, bodyHtml: `<div class="tl-top">
+      <h1>Top 25 Hall of Fame</h1>
+      <center>${topLists(Object.values(accounts), null)}</center>
+      </div>` };
+    render();
   }
 
   function openQaModal() {
     const renderedKidcool = formatMarineName("[c=red][f=impact]Kid[e][b][c=AAAAFF]cool", true);
-    openModal(
+    openPage(
       "Terran Legacy FAQ",
       `<div class="tl-faq">
-        <p>I decided that TL has needed a FAQ for long enough.. So here it is! Any additions you'd like to see can be emailed to me at tom@netnexus.com</p>
-        <h3>Table of contents</h3>
-        <ul>
+        <p>I decided that TL has needed a FAQ for long enough.. So here it is! Any additions you'd like to see can be emailed to me at <a href="#" class="tl-inert" title="The original's e-mail link; switched off in this copy">tom@netnexus.com</a></p>
+        <p>Table of contents</p>
+        <ul class="tl-faq-toc">
           <li><a href="#faq-play">How do I play?</a></li>
           <li><a href="#faq-customs">Can you explain custom weapons and armor?</a></li>
           <li><a href="#faq-get-customs">I'm a VIP, how do I get my customs?</a></li>
@@ -1760,11 +1869,11 @@
         <p>Custom weapons and armor can be renamed by the person who owns them. To get a custom, you must be a netnexus VIP (for a small monthly fee). The weapons and armor are slightly better than the best armor and weapons available to all other players.</p>
 
         <h3 id="faq-get-customs">I'm a VIP, how do I get my customs?</h3>
-        <ol>
+        <ul>
           <li>Click on the "change your info online" link and login with your TL username and password.</li>
           <li>Towards the bottom there is a section entitled "Netnexus account information"; Enter your netnexus username and password and hit "save".</li>
           <li>You should see two boxes labeled "Custom Weapon" and "Custom Armor"; Name your weapons and armor here, and your character will automatically be equiped with the customs you specified.</li>
-        </ol>
+        </ul>
 
         <h3 id="faq-colors">How do I use colors in my name?</h3>
         <p>Colors are only available to VIP members at this time. Changing colors and fonts is similar to using HTML. The codes are not case sensitive. Any tags open at the end of your name will be automatically closed. The following codes are accepted by Terran Legacy:</p>
@@ -1774,7 +1883,7 @@
           <li>[B] = Makes text bold.</li>
           <li>[E] = Ends any of the other tags.</li>
         </ul>
-        <p><strong>Example:</strong></p>
+        <p>Example:</p>
         <div class="tl-faq-code">[c=red][f=impact]Kid[e][b][c=AAAAFF]cool<br>${renderedKidcool}</div>
 
         <h3 id="faq-items">What are items?</h3>
@@ -1795,146 +1904,156 @@
   // === RENDER LOGIN SCREEN ===
   function renderLoginScreen() {
     const host = document.getElementById("tl-login-screen");
-    const count = Object.keys(accounts).length;
+    // The original's figure moves between 1 and 12 while about 140 marines are active: players seen lately, by a
+    // rule the page does not show. Here: marines that played in this browser in the last 15 minutes.
+    const count = Object.values(accounts).filter((m) => m.lastPlayed && Date.now() - m.lastPlayed <= 15 * 60000).length;
     const savedIds = Object.keys(accounts);
 
     let leftPaneHtml = "";
-    if (loginSubView === "login") {
+    if (loginSubView === "create") {
+      // join.html. The original asks for a name and an e-mail address as well; an offline copy has no use for them, so
+      // they are shown and not kept. "Check ID" says whether the ID is free. The VIP box is the clone's own (C4).
       leftPaneHtml = `
-        <div class="tl-login-pane-title">Login</div>
-        <div class="tl-login-online">Players in Terran Legacy Classic: ${count}</div>
-        <form id="tl-login-form">
-          <div class="tl-login-form-row">
-            <label for="tl-login-uid">Your User ID</label>
-            <input id="tl-login-uid" type="text" list="tl-saved-uids" value="${escapeHtml(savedIds[0] || "")}" autocomplete="username">
-            <datalist id="tl-saved-uids">
-              ${savedIds.map((id) => `<option value="${escapeHtml(id)}">`).join("")}
-            </datalist>
-          </div>
-          <div class="tl-login-form-row">
-            <label for="tl-login-pw">Your Password</label>
-            <input id="tl-login-pw" type="password" autocomplete="current-password">
-          </div>
-          <div class="tl-login-form-row">
-            <label for="tl-login-textsb">Text Sidebars</label>
-            <input id="tl-login-textsb" type="checkbox">
-          </div>
-          <div class="tl-login-submit-row">
-            <button type="submit" class="tl-btn">Login</button>
-          </div>
-          <div class="tl-login-msg" id="tl-login-msg"></div>
-        </form>
-      `;
-    } else if (loginSubView === "create") {
-      leftPaneHtml = `
-        <div class="tl-login-pane-title">Create a new character</div>
-        <div class="tl-login-online">Local offline Marine profile</div>
+        <div class="tl-join">
+        <font size="4">Join The Fight..</font>
+        <p>After you submit your application for the Marine Corps, you will be able to login and play, using the username and password you give us.</p>
+        <p>The ID and Password are NOT case sensitive. That means FIBERnet is the same as fiberNET.</p>
         <form id="tl-create-form">
-          <div class="tl-login-form-row">
-            <label for="tl-new-uid">User ID</label>
-            <input id="tl-new-uid" type="text" placeholder="e.g. jimraynor">
-          </div>
-          <div class="tl-login-form-row">
-            <label for="tl-new-name">Marine Name</label>
-            <input id="tl-new-name" type="text" placeholder="Displayed in HUD">
-          </div>
-          <div class="tl-login-form-row">
-            <label for="tl-new-pw">Password</label>
-            <input id="tl-new-pw" type="password" placeholder="(optional)">
-          </div>
-          <div class="tl-login-form-row">
-            <label for="tl-new-vip">Enable VIP</label>
-            <input id="tl-new-vip" type="checkbox" ${CFG.vipEnabled ? "checked" : ""}>
-          </div>
-          <div class="tl-login-submit-row">
-            <button type="submit" class="tl-btn">Create</button>
-            <button type="button" class="tl-btn" id="tl-back-login" style="margin-left:6px;">Back</button>
-          </div>
+          <table border="0" class="tl-join-table"><tbody>
+            <tr><td><b>Your Name</b></td><td><input type="text" size="20" id="tl-new-realname"></td></tr>
+            <tr><td><b>Your Email Address</b></td><td><input type="text" size="25" id="tl-new-email"></td></tr>
+            <tr><td><b>Character Name</b></td><td><input id="tl-new-name" type="text" size="25"></td></tr>
+            <tr><td><b>Desired ID</b></td><td><input id="tl-new-uid" type="text" size="8" maxlength="24"></td></tr>
+            <tr><td><b>Password</b></td><td><input id="tl-new-pw" type="password" size="8" maxlength="24">
+              <label class="tl-own-inline" title="This copy's own switch (the original's VIP was a paid status)"><input id="tl-new-vip" type="checkbox" ${CFG.vipEnabled ? "checked" : ""}> VIP <small>(this copy only)</small></label></td></tr>
+            <tr><td colspan="2">
+              <button type="button" id="tl-check-id">Check ID</button>
+              <button type="submit">Join Now</button>
+              <button type="reset">Reset Form</button>
+              <button type="button" id="tl-back-login">Cancel</button><br>
+              <font size="1"><b>Only click once, as it can take up to a minute to process your submition.</b></font>
+            </td></tr>
+          </tbody></table>
           <div class="tl-login-msg" id="tl-login-msg"></div>
         </form>
+        </div>
       `;
     } else if (loginSubView === "info") {
-      const firstAcct = accounts[savedIds[0]];
-      leftPaneHtml = `
-        <div class="tl-login-pane-title">Change your info</div>
-        <div class="tl-login-online">Local Marine &amp; Netnexus VIP Options</div>
-        <div class="tl-login-form-row">
-          <label for="tl-info-uid">Account</label>
-          <select id="tl-info-uid" class="tl-select" style="width:142px">
-            ${savedIds.map((id) => `<option value="${escapeHtml(id)}">${escapeHtml(id)} (${escapeHtml(stripNameTags(accounts[id].name))})</option>`).join("")}
-          </select>
-        </div>
-        <div class="tl-login-form-row">
-          <label for="tl-info-name">Marine Name</label>
-          <input id="tl-info-name" type="text" value="${escapeHtml(firstAcct.name)}">
-        </div>
-        <div class="tl-login-form-row">
-          <label for="tl-info-pw">New Password</label>
-          <input id="tl-info-pw" type="password" value="${escapeHtml(firstAcct.password || "")}">
-        </div>
-        <div class="tl-login-form-row">
-          <label for="tl-info-vip">Netnexus VIP</label>
-          <input id="tl-info-vip" type="checkbox" ${firstAcct.vip ? "checked" : ""}>
-        </div>
-        <div id="tl-info-vip-box" class="tl-vip-section" style="display:${firstAcct.vip ? "block" : "none"};">
-          <div class="tl-login-form-row">
-            <label for="tl-info-cweapon">Custom Weapon</label>
-            <input id="tl-info-cweapon" type="text" placeholder="Auto-equips if set" value="${escapeHtml(firstAcct.customWeaponName || "")}">
-          </div>
-          <div class="tl-login-form-row">
-            <label for="tl-info-carmor">Custom Armor</label>
-            <input id="tl-info-carmor" type="text" placeholder="Auto-equips if set" value="${escapeHtml(firstAcct.customArmorName || "")}">
-          </div>
-          <div style="font-size:11px;color:#aaccff;margin-bottom:4px;">
-            VIP Name Tags: [C=color], [F=font], [B], [E]<br>
-            Preview: <span id="tl-info-preview" class="tl-vip-preview">${formatMarineName(firstAcct.name, Boolean(firstAcct.vip))}</span>
-          </div>
-        </div>
-        <div class="tl-login-submit-row">
-          <button type="button" class="tl-btn" id="tl-info-save">Save</button>
-          <button type="button" class="tl-btn" id="tl-back-login" style="margin-left:6px;">Back</button>
-        </div>
+      // admin.php ("Account Administration"), laid out from screenshots of 2026-12-18. Step 1 asks for the username
+      // and password; step 2 shows the account. Real name and e-mail address are shown and not kept. The Netnexus
+      // boxes attached a paying VIP user; here a tick box does that (DIFFERENCES.md, C4), and the two custom boxes
+      // appear for a VIP, as the FAQ describes. The lines for a wrong password or unequal new passwords are GUESSES.
+      const a = adminUid ? accounts[adminUid] : null;
+      if (!a) {
+        adminUid = null;
+        leftPaneHtml = `
+        <center class="tl-admin">
+        <form id="tl-admin-login">
+        <font size="4">Account Administration</font>
+        <p>Please enter your username and password to continue</p>
+        <table border="0" cellpadding="0" cellspacing="2"><tbody>
+          <tr><td>Username</td><td><input id="tl-admin-uid" type="text" size="20" value="${escapeHtml(savedIds[0] || "")}"></td></tr>
+          <tr><td>Password</td><td><input id="tl-admin-pw" type="password" size="20"></td></tr>
+          <tr><td colspan="2"><button type="submit">Login</button> <button type="reset">Clear</button></td></tr>
+        </tbody></table>
         <div class="tl-login-msg" id="tl-login-msg"></div>
-      `;
+        <p><a href="#" id="tl-back-login">Logout to main page</a></p>
+        </form>
+        </center>`;
+      } else {
+        leftPaneHtml = `
+        <center class="tl-admin">
+        <font size="4">Account Administration</font>
+        <p>Username and password verified</p>
+        <table border="0" cellpadding="0" cellspacing="2"><tbody>
+          <tr><td>Username</td><td>${escapeHtml(adminUid.toUpperCase())}</td></tr>
+          <tr><td>Password</td><td>****</td></tr>
+          <tr><td>Enter New Password</td><td><input id="tl-info-pw" type="password" size="20" maxlength="24"></td></tr>
+          <tr><td>Re-Enter New Password</td><td><input id="tl-info-pw2" type="password" size="20" maxlength="24"></td></tr>
+          <tr><td valign="top">Character Name</td><td><span id="tl-info-preview">${formatMarineName(a.name, Boolean(a.vip))}</span><br>
+            <input id="tl-info-name" type="text" size="20" value="${escapeHtml(a.name)}"></td></tr>
+          <tr><td>Real Name</td><td><input type="text" size="20"></td></tr>
+          <tr><td>Email Address</td><td><input type="text" size="20"></td></tr>
+        </tbody></table>
+        <p><font size="4">Netnexus account information</font><br>
+        <span id="tl-info-attached">${a.vip ? "This account is attached to a netnexus VIP user." : "This account is not attached to a netnexus user."}</span></p>
+        <table border="0" cellpadding="0" cellspacing="2"><tbody>
+          <tr><td>Netnexus username</td><td><input type="text" size="20"></td></tr>
+          <tr><td>Netnexus password</td><td><input type="password" size="20"></td></tr>
+          <tr class="tl-own"><td>VIP <small>(this copy only)</small></td><td><input id="tl-info-vip" type="checkbox" ${a.vip ? "checked" : ""}></td></tr>
+          <tr class="tl-info-vip-row" style="display:${a.vip ? "table-row" : "none"}"><td>Custom Weapon</td><td><input id="tl-info-cweapon" type="text" size="20" value="${escapeHtml(a.customWeaponName || "")}"></td></tr>
+          <tr class="tl-info-vip-row" style="display:${a.vip ? "table-row" : "none"}"><td>Custom Armor</td><td><input id="tl-info-carmor" type="text" size="20" value="${escapeHtml(a.customArmorName || "")}"></td></tr>
+          <tr><td colspan="2" align="center"><button type="button" id="tl-info-save">Save</button> <button type="button" id="tl-info-cancel">Cancel</button></td></tr>
+        </tbody></table>
+        <div class="tl-login-msg" id="tl-login-msg"></div>
+        <p><a href="#" id="tl-back-login">Logout to main page</a><br>
+        <a href="#" id="tl-info-play">Go directly to Terran Legacy</a></p>
+        </center>`;
+      }
     }
 
-    host.innerHTML = `
-      <div class="tl-title-banner-img-wrap">
-        ${window.TL_ART.getTitleBanner()}
-      </div>
-
-      <h1 class="tl-welcome-h1">Welcome to Terran Legacy Classic.</h1>
-      <div class="tl-welcome-sub">The only RPG based in the StarCraft Universe that you can play in your browser.</div>
-
-      <div class="tl-login-outer">
-        <div class="tl-login-grid">
-          <div class="tl-login-pane">${leftPaneHtml}</div>
-          <div class="tl-login-links">
-            <a id="tl-link-qa">Questions/Answers</a>
-            <a id="tl-link-create">Create a new character</a>
-            <a id="tl-link-info">Change your info</a>
-            <a id="tl-link-top">Top Marines</a>
-            <a id="tl-link-contact">Contact the admin</a>
-            <a id="tl-link-forums">Visit the forums</a>
-            <a id="tl-link-home">Netnexus Home</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="tl-news-pill" id="tl-news-pill">
-        <span>NEWS</span>
-        <span>&#9660;</span>
-      </div>
-
-      <div class="tl-news-block" id="tl-news-block">
-        <div class="tl-news-bar">07/29/2003 - Welcome to Terran Legacy Classic</div>
-        <div class="tl-news-body">
+    // v3.49: the login page as recorded (login.php): the 450 x 200 logo, the welcome lines, one table 468 wide (#000080,
+    // cells #222244, border 1, cell spacing 8, cell padding 3) with the form on the left and the links on the right in
+    // small bold Arial, then the NEWS picture (a link to the news below it; nothing visibly happens on a click) and
+    // the news itself.
+    if (loginSubView !== "login") {
+      // join.html and admin.php are pages of their own in the original
+      const banner = loginSubView === "create" ? `<img src="images/banner.gif" width="458" height="60" alt="StarCraft Terran Legacy"><br>` : "";
+      // join.html ends with a rule across the whole frame and, at the frame's left edge, the copyright line in small
+      // Arial with the author's name as a green link (screenshot, 2026-12-18)
+      const joinFoot = loginSubView === "create" ? `<hr class="tl-join-hr"><font size="1" face="arial" class="tl-join-copy">Copyrighted 2000, <a href="#" class="tl-inert" title="The original's e-mail link; switched off in this copy">Tom Brown</a></font>` : "";
+      host.innerHTML = `<div class="tl-page tl-page-form">${banner}<div class="tl-login-pane">${leftPaneHtml}</div></div>${joinFoot}`;
+    } else host.innerHTML = `
+      <center>
+      <p>${window.TL_ART.getTitleBanner()}</p>
+      <p>
+        <font size="+2" face="xenotron,arial" class="tl-welcome-h1">Welcome to Terran Legacy Classic.</font><br>
+        <font face="arial">The only RPG based in the StarCraft Universe that you can play in your browser.</font>
+      </p>
+      <form id="tl-login-form">
+      <table border="1" cellpadding="3" cellspacing="8" bgcolor="#000080" width="468" class="tl-login-table">
+        <tbody><tr bgcolor="#222244">
+          <td valign="top" align="center">
+            <font size="3"><b>Login</b></font><br>
+            <font size="2" color="BBBBFF">Players in Terran Legacy Classic: ${count}</font><br>
+            <table border="0" cellpadding="0" cellspacing="0" width="100%"><tbody>
+              <tr><td align="left"><font size="-1"> <b>Your User ID</b> </font></td>
+                  <td align="right"> <input id="tl-login-uid" type="text" size="11" maxlength="24" list="tl-saved-uids" value="${escapeHtml(savedIds[0] || "")}" autocomplete="username">&nbsp;
+                    <datalist id="tl-saved-uids">${savedIds.map((id) => `<option value="${escapeHtml(id)}">`).join("")}</datalist></td></tr>
+              <tr><td align="left"><font size="-1"> <b>Your Password</b> </font></td>
+                  <td align="right"> <input id="tl-login-pw" type="password" size="11" maxlength="24" autocomplete="current-password">&nbsp;</td></tr>
+              <tr><td align="left"><font size="-1"> <b>Text Sidebars</b> </font></td>
+                  <td align="right"> <input id="tl-login-textsb" type="checkbox">&nbsp;</td></tr>
+            </tbody></table>
+            <button type="submit">Login</button><br>
+            <div class="tl-login-msg" id="tl-login-msg"></div>
+          </td>
+          <td align="right" valign="top">
+            <font face="arial" size="-1"><b>
+              <a href="#" id="tl-link-qa">Questions/Answers</a><br>
+              <a href="#" id="tl-link-create">Create a new character</a><br>
+              <a href="#" id="tl-link-info">Change your info</a><br>
+              <a href="#" id="tl-link-top">Top Marines</a><br>
+              <a href="mailto:siiire@pm.me" id="tl-link-contact">Contact the admin</a><br>
+              <a href="https://github.com/Siiire/Terran-Legacy-Clone" target="_blank" rel="noopener" id="tl-link-forums">Visit the forums</a><br>
+              <a href="http://www.netnexus.com/" target="_blank" rel="noopener" id="tl-link-home">Netnexus Home</a><br>
+            </b></font>
+          </td>
+        </tr></tbody>
+      </table>
+      </form>
+      <p><a href="#news" id="tl-news-pill"><img src="images/news.gif" width="216" height="22" border="0" alt="News"></a></p>
+      <a name="news" id="news"></a>
+      <table border="0" width="468" class="tl-news-block" id="tl-news-block"><tbody>
+        <tr><td valign="top" width="100%" bgcolor="#000080" colspan="3"><b>07/29/2003 - Welcome to Terran Legacy Classic</b></td></tr>
+        <tr><td valign="top" colspan="3" width="100%"><font size="2">
           Welcome to the new Terran Legacy Classic! This version will no longer be
           updated (except to fix the worst bugs). I have modified the bounty feature to
           work properly. I have also deleted some of the money on the accounts with the
           most claimed bounties.
-        </div>
-      </div>
+        </font><br><br></td></tr>
+      </tbody></table>
+      </center>
     `;
 
     if (loginSubView === "login") {
@@ -1947,8 +2066,12 @@
         );
       });
     } else if (loginSubView === "create") {
+      const joinIds = ["tl-new-realname", "tl-new-email", "tl-new-name", "tl-new-uid", "tl-new-pw"];
+      if (joinDraft) { joinIds.forEach((id) => { document.getElementById(id).value = joinDraft[id] || ""; }); document.getElementById("tl-new-vip").checked = Boolean(joinDraft.vip); }
+      document.getElementById("tl-create-form").addEventListener("reset", () => { joinDraft = null; });
       document.getElementById("tl-create-form").addEventListener("submit", (e) => {
         e.preventDefault();
+        joinDraft = { vip: document.getElementById("tl-new-vip").checked }; joinIds.forEach((id) => { joinDraft[id] = document.getElementById(id).value; });
         createCharacter(
           document.getElementById("tl-new-uid").value,
           document.getElementById("tl-new-name").value,
@@ -1957,104 +2080,114 @@
         );
       });
       document.getElementById("tl-back-login").addEventListener("click", () => {
+        joinDraft = null;
         loginSubView = "login";
         render();
       });
-    } else if (loginSubView === "info") {
-      const sel = document.getElementById("tl-info-uid");
-      const nameInp = document.getElementById("tl-info-name");
-      const pwInp = document.getElementById("tl-info-pw");
-      const vipCb = document.getElementById("tl-info-vip");
-      const vipBox = document.getElementById("tl-info-vip-box");
-      const cwInp = document.getElementById("tl-info-cweapon");
-      const caInp = document.getElementById("tl-info-carmor");
-      const previewEl = document.getElementById("tl-info-preview");
-
-      const refreshPreview = () => {
-        vipBox.style.display = vipCb.checked ? "block" : "none";
-        previewEl.innerHTML = formatMarineName(nameInp.value, vipCb.checked);
-      };
-
-      sel.addEventListener("change", () => {
-        const a = accounts[sel.value];
-        if (!a) return;
-        nameInp.value = a.name;
-        pwInp.value = a.password || "";
-        vipCb.checked = Boolean(a.vip);
-        cwInp.value = a.customWeaponName || "";
-        caInp.value = a.customArmorName || "";
-        refreshPreview();
+    } else if (loginSubView === "info" && !adminUid) {
+      document.getElementById("tl-admin-login").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const uid = (document.getElementById("tl-admin-uid").value || "").trim().toLowerCase();
+        const acct = accounts[uid];
+        if (!acct || (acct.password || "").toLowerCase() !== (document.getElementById("tl-admin-pw").value || "").toLowerCase()) {
+          setLoginFeedback("Username or password incorrect.", false);   // GUESS: the original's line was not recorded
+          return;
+        }
+        adminUid = uid;
+        render();
       });
+      document.getElementById("tl-back-login").addEventListener("click", (e) => { e.preventDefault(); adminUid = null; loginSubView = "login"; render(); });
+    } else if (loginSubView === "info") {
+      const a = accounts[adminUid];
+      const nameInp = document.getElementById("tl-info-name");
+      const vipCb = document.getElementById("tl-info-vip");
+      const refreshPreview = () => {
+        document.querySelectorAll(".tl-info-vip-row").forEach((r) => { r.style.display = vipCb.checked ? "table-row" : "none"; });
+        document.getElementById("tl-info-preview").innerHTML = formatMarineName(nameInp.value, vipCb.checked);
+        document.getElementById("tl-info-attached").textContent = vipCb.checked ? "This account is attached to a netnexus VIP user." : "This account is not attached to a netnexus user.";
+      };
       nameInp.addEventListener("input", refreshPreview);
       vipCb.addEventListener("change", refreshPreview);
-
       document.getElementById("tl-info-save").addEventListener("click", () => {
-        const a = accounts[sel.value];
-        if (!a) return;
+        const p1 = document.getElementById("tl-info-pw").value, p2 = document.getElementById("tl-info-pw2").value;
+        if (p1 !== p2) { setLoginFeedback("The new passwords do not match.", false); return; }   // GUESS (wording)
         const nm = nameInp.value.trim();
         if (nm) a.name = nm.slice(0, 120);
-        a.password = pwInp.value;
+        if (p1) a.password = p1;
         a.vip = vipCb.checked;
-        a.customWeaponName = cwInp.value.trim().slice(0, 48);
-        a.customArmorName = caInp.value.trim().slice(0, 48);
+        a.customWeaponName = document.getElementById("tl-info-cweapon").value.trim().slice(0, 48);
+        a.customArmorName = document.getElementById("tl-info-carmor").value.trim().slice(0, 48);
         applyCustomGearSync(a);
         saveAccounts();
-        setLoginFeedback("Character info & custom gear updated.", true);
-      });
-      document.getElementById("tl-back-login").addEventListener("click", () => {
-        loginSubView = "login";
         render();
+        setLoginFeedback("Saved.", true);
+      });
+      document.getElementById("tl-back-login").addEventListener("click", (e) => { e.preventDefault(); adminUid = null; loginSubView = "login"; render(); });
+      document.getElementById("tl-info-play").addEventListener("click", (e) => {
+        e.preventDefault();
+        const uid = adminUid, cb = document.getElementById("tl-text-sidebars-cb");
+        adminUid = null; loginSubView = "login";
+        attemptLogin(uid, accounts[uid].password || "", Boolean(cb && cb.checked));
       });
     }
 
-    document.getElementById("tl-link-qa").addEventListener("click", openQaModal);
-    document.getElementById("tl-link-create").addEventListener("click", () => {
-      loginSubView = "create";
-      render();
+    // the links exist on the login view only
+    const on = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener("click", (e) => { e.preventDefault(); fn(e); }); };
+    on("tl-check-id", () => {
+      // From a screenshot (2026-12-18): a small window titled "ID Availability Checker" with a white frame, the ID in
+      // yellow and "is available" in bold white, and a Close button. The line for a taken ID is a GUESS.
+      // The original's checker says "is available" for every ID, taken or not, and the join then fails on its error
+      // page. That is a bug of the original and is not copied (DIFFERENCES.md, A8): the clone's checker tells the truth.
+      const id = (document.getElementById("tl-new-uid").value || "").trim();
+      if (!id) { setLoginFeedback("Enter the ID you would like first.", false); return; }
+      const free = ID_RULE.test(id.toLowerCase()) && !accounts[id.toLowerCase()];
+      const bg = new URL("images/darkblue2.gif", document.baseURI).href;
+      const html = `<html><head><title>ID Availability Checker</title></head>
+        <body bgcolor="000020" background="${bg}" text="FFFFFF" style="margin:20px">
+        <table border="1" bordercolor="white" cellspacing="0" width="100%" height="160"><tr><td align="center">
+          <font face="arial" size="2"><b><font color="yellow">${escapeHtml(id)}</font> ${free ? "is available" : "is not available"}</b></font>
+          <p><button onclick="window.close()">Close</button></p>
+        </td></tr></table></body></html>`;
+      let w = null;
+      try { w = window.open("", "tlCheckId", "width=300,height=240"); } catch (err) { w = null; }
+      if (w && w.document) { w.document.open(); w.document.write(html); w.document.close(); }
+      else setLoginFeedback(`${id} ${free ? "is available" : "is not available"}`, free);   // the browser refused the window
     });
-    document.getElementById("tl-link-info").addEventListener("click", () => {
-      loginSubView = "info";
-      render();
-    });
-    document.getElementById("tl-link-top").addEventListener("click", openTopMarinesModal);
-    document.getElementById("tl-link-contact").addEventListener("click", () => {
-      openModal("Contact the Admin", "Running in local single-player mode. Edit <code>data/config.js</code> or other files in <code>data/</code> to customize your colony!");
-    });
-    document.getElementById("tl-link-forums").addEventListener("click", () => {
-      openModal("NetNexus Forums", "Offline mode — the original NetNexus forums are archived externally.");
-    });
-    document.getElementById("tl-link-home").addEventListener("click", () => {
-      loginSubView = "login";
-      render();
-    });
-    document.getElementById("tl-news-pill").addEventListener("click", () => {
-      const nb = document.getElementById("tl-news-block");
-      nb.style.display = nb.style.display === "none" ? "block" : "none";
-    });
+    on("tl-info-cancel", () => { render(); });
+    on("tl-link-qa", openQaModal);
+    on("tl-link-create", () => { loginSubView = "create"; render(); });
+    on("tl-link-info", () => { loginSubView = "info"; render(); });
+    on("tl-link-top", openTopMarinesModal);
+    const lcb = document.getElementById("tl-login-textsb"), bcb = document.getElementById("tl-text-sidebars-cb");
+    if (lcb && bcb) {   // the login page's box only clicks the one in the bottom-left frame (onclick="top.BotNav...UseText.click()")
+      lcb.checked = bcb.checked;
+      lcb.addEventListener("click", () => { bcb.checked = lcb.checked; });
+      bcb.onchange = () => { const l = document.getElementById("tl-login-textsb"); if (l) l.checked = bcb.checked; };
+    }
   }
 
   // === RENDER ANTI-BOT CAPTCHA SCREEN ===
   function renderCaptchaScreen() {
     const host = document.getElementById("tl-captcha-screen");
+    // v3.49: the page as recorded (nobots.php): the message box, then the red line of a wrong answer, the picture, and
+    // "There are 8 characters to enter." with a plain text box and a Compare button. The box takes small letters too.
     host.innerHTML = `
       <div class="tl-terminal-frame">
-        <div class="tl-terminal" style="justify-content: flex-end; height: 174px;">
+        <div class="tl-terminal">
           <div class="tl-terminal-inner">
-            <div class="tl-captcha-terminal-title">Anti-Bot</div>
-            <div class="tl-log-line tl-log-white">
+            <div class="tl-log-line tl-log-white">&nbsp;<span class="tl-captcha-terminal-title">Anti-Bot</span><br>
               To prevent the use of bots in Terran Legacy, this new 'bot-killer' has been installed. You should see an image below, containing some text. Enter that text into the box below it and press 'submit'. If you have any problems, contact Kidcool and they will be resolved. This check will occur on login and every ~800 turns.
             </div>
-            ${captchaMessage ? `<div class="tl-log-line tl-log-red" style="margin-top:4px;">${escapeHtml(captchaMessage)}</div>` : ""}
           </div>
         </div>
       </div>
-
-      <canvas id="tl-captcha-canvas" class="tl-captcha-canvas" width="272" height="74"></canvas>
-
+      <br>
+      ${captchaMessage ? `<div class="tl-captcha-wrong">${escapeHtml(captchaMessage)}</div>` : ""}
+      <canvas id="tl-captcha-canvas" class="tl-captcha-canvas" width="200" height="50"></canvas>
       <form id="tl-captcha-form" class="tl-captcha-prompt">
         <label for="tl-captcha-input">There are ${CFG.captchaLength || 8} characters to enter.</label>
-        <input id="tl-captcha-input" class="tl-captcha-input" type="text" maxlength="${CFG.captchaLength || 8}" autocomplete="off" autofocus>
-        <button type="submit" class="tl-btn">Compare</button>
+        <input id="tl-captcha-input" class="tl-captcha-input" type="text" size="8" maxlength="${CFG.captchaLength || 8}" autocomplete="off" autofocus>
+        <button type="submit">Compare</button>
       </form>
     `;
 
@@ -2079,10 +2212,8 @@
     if (loc === "stasis") {
       titleEl.textContent = "";
       artEl.classList.add("hidden");
-      footerEl.style.visibility = "hidden";
-      return;
+      return;   // v3.49: the Nav frame shows blank.html in stasis; the bottom frame (BotNav) stays as it is
     }
-    footerEl.style.visibility = "visible";
 
     const titles = {
       base: "MAIN BASE",
@@ -2213,12 +2344,28 @@
       ]
     };
 
+    // v3.49: the original's buttons are pictures (224 x 28, graphics/*_btn.gif), stacked without a gap. With "Text
+    // Sidebars" on, each is a one-cell table (border 1, #0C48CC, 224 x 28) around a plain green link in mixed case.
+    const BTN_IMG = {"WASTELANDS": "forest", "HOSPITAL": "heal", "BOB'S GUNS": "weapons", "ARMOR": "armor", "TRAINING": "train", "BANK": "bank", "MP ARENA": "mp_arena", "BARRACKS": "bar", "DARK CORNER": "assassin", "SEARCH": "search", "BASE": "base", "ATTACK": "attack", "UNTIL DEATH": "untildeath", "RUN": "run", "HEAL ME": "healme", "SELL": "sell", "BUY LIFE": "buy_hp", "PROMOTION": "promo", "DEPOSIT": "deposit", "WITHDRAW": "withdraw", "HISTORY": "history", "FLIRT": "flirt", "NEWS": "news", "TOP MARINES": "lb", "PAGER": "pager", "CASINO": "casino", "GAMBLE": "gamble"};
+    const TEXT_LABEL = { "BOB'S GUNS": "Bob's Guns", "MP ARENA": "MP Arena", "DARK CORNER": "A Dark Corner" };
+    const textMode = document.body.classList.contains("text-sidebars") || loc === "item_find";
     for (const item of menus[loc] || menus.base) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "tl-nav-btn";
-      btn.textContent = item.label;
-      btn.addEventListener("click", item.action);
+      const pic = BTN_IMG[item.label];
+      if (pic && !textMode) {
+        btn.classList.add("tl-nav-img");
+        btn.innerHTML = `<img src="images/btn/${pic}_btn.gif" width="224" height="28" alt=""><span class="tl-sr">${escapeHtml(item.label)}</span>`;
+      } else if (textMode) {
+        const t = TEXT_LABEL[item.label] || item.label.toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase());
+        btn.innerHTML = `<span class="tl-nav-text">&nbsp;${escapeHtml(t)}&nbsp;</span><span class="tl-sr">${escapeHtml(item.label)}</span>`;
+        btn.classList.add("tl-nav-textbtn");
+      } else {
+        btn.textContent = item.label;
+      }
+      // v3.49 fix: a click in the menu always leaves a page (Top Marines, forums note) that was open over the game
+      btn.addEventListener("click", () => { featurePage = null; item.action(); });
       navEl.appendChild(btn);
     }
 
@@ -2326,7 +2473,7 @@
           <td class="label-col">Health</td>
           <td class="value-col">
             <div class="tl-hp-wrap">
-              <div class="tl-hp-bar-track"><div class="tl-hp-bar-fill" style="width:${hpPct}%"></div></div>
+              <div class="tl-hp-bar-track"><div class="tl-hp-bar-fill" style="width:${Math.round(hpPct * 1.5)}px"></div></div>
               <span class="tl-hp-text">(${fmtInt(state.hp)}/${fmtInt(state.maxHp)})</span>
             </div>
           </td>
@@ -2363,7 +2510,7 @@
             <td class="label-col">Health</td>
             <td class="value-col">
               <div class="tl-hp-wrap">
-                <div class="tl-hp-bar-track"><div class="tl-hp-bar-fill" style="width:${ePct}%"></div></div>
+                <div class="tl-hp-bar-track"><div class="tl-hp-bar-fill" style="width:${Math.round(ePct * 1.5)}px"></div></div>
                 <span class="tl-hp-text">(${fmtInt(e.hp)}/${fmtInt(e.maxHp)})</span>
               </div>
             </td>
@@ -2426,19 +2573,17 @@
       }
 
       const grid = document.createElement("div");
-      grid.className = "tl-shop-grid";
+      const cards = [];
       for (const w of list) {
-        const tbl = document.createElement("table");
-        tbl.className = "tl-shop-card";
         const vipBadge = w.vip ? ` <span class="tl-vip-tag">(VIP)</span>` : "";
         const costStr = isContraband ? fmtContrabandCost(w.cost) : fmtMoney(w.cost);
-        tbl.innerHTML = `
-          <tr><th colspan="2">${escapeHtml(w.name)}${vipBadge}</th></tr>
-          <tr><td>Cost: ${costStr}</td><td>Damage: ${w.minDmg}-${w.maxDmg}</td></tr>
-          <tr><td colspan="2">${w.note}</td></tr>
-        `;
-        grid.appendChild(tbl);
+        cards.push(`<table border="1" cellspacing="0" cellpadding="0" width="200" height="50" class="tl-card49">
+          <tbody><tr bgcolor="#000060"><td colspan="2" width="200" height="25">${escapeHtml(w.name)}${vipBadge}</td></tr>
+          <tr><td width="100" height="25" class="s2">Cost: ${costStr}</td>
+          <td width="100" height="25" class="s2">Damage: ${w.minDmg}-${w.maxDmg}</td></tr>
+          <tr><td colspan="2">${w.note}</td></tr></tbody></table>`);
       }
+      grid.innerHTML = cardGrid(cards);
       host.appendChild(grid);
     }
 
@@ -2458,18 +2603,16 @@
       });
 
       const grid = document.createElement("div");
-      grid.className = "tl-shop-grid";
+      const cards = [];
       for (const a of list) {
-        const tbl = document.createElement("table");
-        tbl.className = "tl-shop-card";
         const vipBadge = a.vip ? ` <span class="tl-vip-tag">(VIP)</span>` : "";
-        tbl.innerHTML = `
-          <tr><th colspan="2">${escapeHtml(a.name)}${vipBadge}</th></tr>
-          <tr><td>Cost: ${state.location === "forbidden" ? fmtLockerCost(a.cost) : fmtMoney(a.listedCost != null ? a.listedCost : a.cost)}</td><td>Armor: ${a.armor}</td></tr>
-          ${a.note ? `<tr><td colspan="2">${escapeHtml(a.note)}</td></tr>` : ""}
-        `;
-        grid.appendChild(tbl);
+        cards.push(`<table border="1" cellspacing="0" cellpadding="0" width="200" height="${a.note ? 75 : 50}" class="tl-card49">
+          <tbody><tr bgcolor="#000060"><td colspan="2" width="200" height="25">${escapeHtml(a.name)}${vipBadge}</td></tr>
+          <tr><td width="100" height="25" class="s2">Cost: ${state.location === "forbidden" ? fmtLockerCost(a.cost) : fmtMoney(a.listedCost != null ? a.listedCost : a.cost)}</td>
+          <td width="100" height="25" class="s2">Armor: ${a.listedArmor != null ? a.listedArmor : a.armor}</td></tr>
+          ${a.note ? `<tr><td colspan="2" width="200" height="25" class="s2">${escapeHtml(a.note)}</td></tr>` : ""}</tbody></table>`);
       }
+      grid.innerHTML = cardGrid(cards);
       host.appendChild(grid);
     }
 
@@ -2543,6 +2686,9 @@
         </div>
       `;
       host.appendChild(dc);
+      ["tl-bounty-name", "tl-bounty-amount"].forEach((id) => document.getElementById(id).addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); document.getElementById("tl-bounty-mark").click(); }
+      }));
       document.getElementById("tl-bounty-mark").addEventListener("click", () => {
         // VERIFIED 2026-12-14 (all four answers seen live at Sergeant):
         //  - price under 10,000: "Sir! My minimum.. price.. is 10,000 credits!" (nothing charged)
@@ -2577,27 +2723,27 @@
       const bankDiv = document.createElement("div");
       bankDiv.className = "tl-bank-panel";
       bankDiv.innerHTML = `
-        <div class="tl-bank-row">
-          <label for="tl-bank-recip">Transfer recipient</label>
-          <input id="tl-bank-recip" class="tl-input" type="text" style="width:165px" placeholder="User ID">
-        </div>
-        <div class="tl-bank-row">
-          <label for="tl-bank-amount">Amount</label>
-          <input id="tl-bank-amount" class="tl-input" type="number" min="0" value="0" style="width:92px">
-        </div>
-        <div class="tl-bank-buttons">
-          <button type="button" class="tl-btn" id="tl-bank-dep">Deposit</button>
-          <button type="button" class="tl-btn" id="tl-bank-wit">Withdraw</button>
-          <button type="button" class="tl-btn" id="tl-bank-trf">Transfer</button>
-        </div>
-        <table class="tl-fee-table">
-          <tr><th colspan="2">Transfer fees</th></tr>
-          <tr><td>Vip to Vip</td><td>1%</td></tr>
-          <tr><td>Vip to User</td><td>7.5%</td></tr>
-          <tr><td>User to Anybody</td><td>15%</td></tr>
-        </table>
+        <table class="tl-bank49"><tbody>
+          <tr><td>Transfer recipient</td><td><input id="tl-bank-recip" type="text" size="15" maxlength="24"></td></tr>
+          <tr><td>Amount</td><td><input id="tl-bank-amount" type="text" value="0" size="6" maxlength="12"></td></tr>
+          <tr><td colspan="2">
+            <button type="button" id="tl-bank-dep">Deposit</button>
+            <button type="button" id="tl-bank-wit">Withdraw</button>
+            <button type="button" id="tl-bank-trf">Transfer</button>
+          </td></tr>
+        </tbody></table>
+        <table border="1" cellpadding="2" cellspacing="0" class="tl-fee49"><tbody>
+          <tr><td colspan="2" align="center"><b>Transfer fees</b></td></tr>
+          <tr><td>Vip to Vip</td><td align="right">1%</td></tr>
+          <tr><td>Vip to User</td><td align="right">7.5%</td></tr>
+          <tr><td>User to Anybody</td><td align="right">15%</td></tr>
+        </tbody></table>
       `;
       host.appendChild(bankDiv);
+      // Enter in either box sends the form with its first button, Deposit, as a browser does with the original's form
+      ["tl-bank-recip", "tl-bank-amount"].forEach((id) => document.getElementById(id).addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); document.getElementById("tl-bank-dep").click(); }
+      }));
 
       if (state.showBankHistory) {
         const hist = document.createElement("div");
@@ -2645,6 +2791,9 @@
           <button type="button" class="tl-btn" id="tl-casino-btn">Gamble!</button>
         </div>
       `;
+      document.getElementById("tl-casino-bet").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); document.getElementById("tl-casino-btn").click(); }
+      });
       document.getElementById("tl-casino-btn").addEventListener("click", () => {
         gambleSlots(document.getElementById("tl-casino-bet").value);
       });
@@ -2654,35 +2803,131 @@
   function render() {
     const loginEl = document.getElementById("tl-login-screen");
     const captchaEl = document.getElementById("tl-captcha-screen");
+    const pageEl = document.getElementById("tl-page-screen");
     const gameEl = document.getElementById("tl-game-shell");
+    const page = Boolean(featurePage);
 
     document.body.classList.toggle("login-mode", screenMode === "login");
+    loginEl.classList.toggle("hidden", page || screenMode !== "login");
+    captchaEl.classList.toggle("hidden", page || screenMode !== "captcha");
+    pageEl.classList.toggle("hidden", !page);
+    gameEl.classList.toggle("hidden", page || screenMode !== "game");
 
-    loginEl.classList.toggle("hidden", screenMode !== "login");
-    captchaEl.classList.toggle("hidden", screenMode !== "captcha");
-    gameEl.classList.toggle("hidden", screenMode !== "game");
+    // The left frame: blank.html (the manifesto badge) on the login, captcha and stasis pages, the menu otherwise.
+    const inPlay = screenMode === "game" && state && state.location !== "stasis";
+    document.getElementById("tl-blank-nav").classList.toggle("hidden", inPlay);
+    document.getElementById("tl-game-nav").classList.toggle("hidden", !inPlay);
 
-    if (screenMode === "login") {
-      document.body.classList.remove("text-sidebars");
-      renderLoginScreen();
-      return;
-    }
-
-    if (screenMode === "captcha") {
-      document.body.classList.remove("text-sidebars");
-      renderCaptchaScreen();
-      return;
-    }
-
-    document.body.classList.toggle("text-sidebars", Boolean(state.textSidebars));
+    // "Text Sidebars": the box is only read when a page is built, so a click shows at the next page, as in the original.
     const cb = document.getElementById("tl-text-sidebars-cb");
-    if (cb) cb.checked = Boolean(state.textSidebars);
+    if (state && cb) {
+      if (!tsSynced) { cb.checked = Boolean(state.textSidebars); tsSynced = true; }
+      state.textSidebars = cb.checked;
+    }
+    document.body.classList.toggle("text-sidebars", Boolean(cb && cb.checked));
+    document.getElementById("tl-open-settings").style.visibility = state && screenMode === "game" ? "visible" : "hidden";
+
+    // faq2.html, join.html and admin.php have a background that repeats every 1195 pixels; the error page is white
+    const frame = document.querySelector(".tl-featureframe");
+    frame.classList.toggle("tl-white", Boolean(featurePage && featurePage.white));
+    frame.classList.toggle("tl-pagebg", Boolean(featurePage && !featurePage.white) || (!featurePage && screenMode === "login" && loginSubView !== "login"));
+    noteSession();
+    noteHistory();
+    if (page) { renderPageScreen(); return; }
+    if (screenMode === "login") { renderLoginScreen(); return; }
+    if (screenMode === "captcha") { renderCaptchaScreen(); return; }
+
     renderSidebar();
     renderTerminal();
     renderHudAndContext();
   }
 
+  // The shop pages list their goods as small tables, two to a row, inside a borderless table (recorded markup).
+  function cardGrid(cards) {
+    let rows = "";
+    for (let k = 0; k < cards.length; k += 2) rows += `<tr><td>${cards[k]}</td>${cards[k + 1] ? `<td>${cards[k + 1]}</td>` : ""}</tr>`;
+    return `<table border="0" class="tl-grid49"><tbody>${rows}</tbody></table>`;
+  }
+
+  // === BROWSER HISTORY (v3.49) ===
+  const HISTORY_PLACES = ["base", "wastelands", "hospital", "bobs", "armor", "dark_corner", "mp_arena", "training", "bank", "barracks", "casino"];
+  let historyKey = null, historyRestoring = false;
+  function currentViewKey() {
+    if (featurePage) return "page:" + (featurePage.white ? "error" : featurePage.title);
+    if (screenMode === "login") return "login:" + loginSubView + (loginSubView === "info" && adminUid ? ":in" : "");
+    if (screenMode === "captcha") return "captcha";
+    return "game:" + (state ? state.location : "");
+  }
+  function noteHistory() {
+    const key = currentViewKey();
+    if (key === historyKey) return;
+    const first = historyKey === null;
+    historyKey = key;
+    if (historyRestoring) return;
+    const snap = { tlView: key, page: featurePage, sub: loginSubView };
+    try { if (first) history.replaceState(snap, ""); else history.pushState(snap, ""); } catch (err) { /* no history here */ }
+  }
+  window.addEventListener("popstate", (e) => {
+    const snap = e.state;
+    if (!snap || !snap.tlView) return;
+    const key = snap.tlView;
+    historyRestoring = true;
+    try {
+      const locked = screenMode === "captcha" || (screenMode === "game" && state && !HISTORY_PLACES.includes(state.location));
+      if (locked) {
+        // a fight, stasis, the item-find page, a hidden shop, the anti-bot check: Back can only close a page lying over it
+        featurePage = null;
+      } else if (key.startsWith("page:")) {
+        featurePage = snap.page;
+      } else if (key.startsWith("login:")) {
+        featurePage = null;
+        if (state) { saveAccounts(); activeUserId = null; state = null; tsSynced = false; }
+        screenMode = "login"; adminUid = null;
+        loginSubView = snap.sub || "login";
+        if (loginSubView !== "create") joinDraft = null;
+      } else if (key.startsWith("game:") && state && screenMode === "game") {
+        featurePage = null;
+        const loc = key.slice(5);
+        if (HISTORY_PLACES.includes(loc) && HISTORY_PLACES.includes(state.location) && loc !== state.location) {
+          state.location = loc;
+          state.showFlirtPanel = false; state.showBankHistory = false;
+          if (loc !== "mp_arena") state.arenaWaiting = false;
+          saveAccounts();
+        }
+      } else {
+        featurePage = null;
+      }
+      historyKey = null;
+      render();
+    } finally { historyRestoring = false; }
+  });
+
   // === MODALS ===
+  // v3.49: the original opens the FAQ, Top Marines, the join form and the account pages as whole pages in the Feature
+  // frame, not as pop-ups. featurePage holds the page being shown; "Home" at its foot goes back.
+  let featurePage = null;
+  function openPage(title, bodyHtml) {
+    featurePage = { title, bodyHtml };
+    render();
+  }
+  function closePage() {
+    featurePage = null;
+    render();
+  }
+  function renderPageScreen() {
+    const host = document.getElementById("tl-page-screen");
+    if (featurePage.white) { host.innerHTML = `<div class="tl-page-white">${featurePage.bodyHtml}</div>`; return; }
+    if (featurePage.raw) {   // a page of the game itself: no title, no foot
+      host.innerHTML = featurePage.bodyHtml;
+      const hof = document.getElementById("tl-link-hof");
+      if (hof) hof.addEventListener("click", (e) => { e.preventDefault(); openHallOfFame(); });
+      return;
+    }
+    host.innerHTML = `<div class="tl-page"><h2 class="tl-page-title">${escapeHtml(featurePage.title)}</h2>${featurePage.bodyHtml}
+      <hr><div class="tl-page-foot"><a href="#" id="tl-page-home">TL Home</a></div></div>`;
+    document.getElementById("tl-page-home").addEventListener("click", (e) => { e.preventDefault(); closePage(); });
+  }
+
   function openModal(title, bodyHtml) {
     document.getElementById("tl-modal-title").textContent = title;
     document.getElementById("tl-modal-body").innerHTML = bodyHtml;
@@ -2790,16 +3035,18 @@
   // === INIT ===
   window.addEventListener("DOMContentLoaded", () => {
     loadAccounts();
+    resumeSession();
 
+    // v3.49: no redraw on the click itself: the original reads the box when the next page loads
     document.getElementById("tl-text-sidebars-cb").addEventListener("change", (e) => {
       if (!state) return;
       state.textSidebars = e.target.checked;
       saveAccounts();
-      render();
     });
 
+    document.addEventListener("click", (e) => { const t = e.target.closest && e.target.closest("a.tl-inert"); if (t) e.preventDefault(); });
     document.getElementById("tl-open-settings").addEventListener("click", openSettingsModal);
-    document.getElementById("tl-logout-btn").addEventListener("click", logoutToTitle);
+    document.getElementById("tl-logout-btn").addEventListener("click", (e) => { e.preventDefault(); featurePage = null; logoutToTitle(); });
     document.getElementById("tl-modal-close").addEventListener("click", closeModal);
     document.getElementById("tl-modal-backdrop").addEventListener("click", (e) => {
       if (e.target.id === "tl-modal-backdrop") closeModal();

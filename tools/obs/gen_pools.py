@@ -5,7 +5,7 @@ Reads obs_rank.json (built from the logs) and the clone's data/enemies.js; write
   gen/pools_report.md          : where the clone's hand-typed pools differ from the table
 usage: python3 gen_pools.py <clone dir>"""
 import json, re, sys, os
-RANKS = ["Recruit","Private","Private First Class","Specialist","Corporal","Sergeant","Staff Sergeant","Master Sergeant","Sergeant Major","Warrant Officer"]
+RANKS = ["Recruit","Private","Private First Class","Specialist","Corporal","Sergeant","Staff Sergeant","Master Sergeant","Sergeant Major","Warrant Officer","Lieutenant"]
 clone = sys.argv[1]; obs = json.load(open("obs_rank.json")); src = open(os.path.join(clone, "data/enemies.js")).read()
 pools = {}; cur = None
 for line in src.split("\n"):

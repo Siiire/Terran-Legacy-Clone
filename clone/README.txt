@@ -1,4 +1,4 @@
-TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.48, ZERO NODE)
+TERRAN LEGACY CLASSIC — 1:1 LOCAL SINGLE-PLAYER WEB CLONE (v3.49, ZERO NODE)
 ==========================================================================
 
 HOW TO RUN
@@ -7,6 +7,60 @@ Extract this ZIP and double-click `index.html` in any browser.
 No Node, Python, or web server required!
 Default account: User ID `marine` (blank password), or click "Create a new character".
 Any v1 or v2 localStorage saves are migrated automatically.
+
+WHAT'S NEW IN v3.49 (the original's look)
+-----------------------------------------
+No rule of the game changes in this version. It rebuilds the pages from the original's own HTML and pictures:
+- The layout of the frameset: the menu on the left (245 wide, the original striped background), the game page beside
+  it on the dark blue background, the bottom bar with the Text Sidebars box and the Forums / GameQuest / Log Out
+  pictures. The browser tab reads "Terran Legacy".
+- Menu buttons are the original pictures (224 x 28). With Text Sidebars ticked they become plain green links in
+  boxes, and - as in the original - the change shows at the next page, not at the click.
+- The message box is the original 400 x 150 picture with its text in the browser's serif face; the marine's card is
+  the plain 260-wide table with the original health-bar picture. Shop, bank and hospital boxes are ordinary browser
+  boxes and buttons.
+- Login page as recorded: the welcome lines, the blue table with ID and password, the links, and the news post always
+  shown (the "news" picture does nothing more than point at it).
+- Questions and answers, Top Marines, the join page ("Join The Fight..") and the account page ("Account
+  Administration", in its two steps: sign in, then the form) are pages of their own, not pop-ups. "Check ID" opens
+  the original's small "ID Availability Checker" window.
+- The browser's Back and Forward buttons work: they move between the views that were shown (never undoing an action).
+- The original's e-mail links in the FAQ and on the join page (Tom Brown) are shown and switched off.
+- Shop tables, the bank's form (Amount starts at 0) and the "Transfer fees" table use the original's own markup, so
+  they size and wrap as the original does (the Flak Cannon's price takes two lines).
+- The anti-bot picture is drawn pixel by pixel in the original's manner: the same 8 x 10 bitmap letters 18 pixels
+  apart (all 26 are the shapes the project's bot learned on the live game; I and O are in use, as there), and eight or nine one-pixel rectangles in dull colours around one
+  centre, the innermost running through the row of letters and keeping one pixel clear of them.
+- A join form with a mistake is answered by the original's white page ("Please use the back button on your browser,
+  and re-submit..."); Back returns to the form as it was filled in.
+- Links that led out of the game lead somewhere again: "Contact the admin" writes to this project's keeper, "Visit
+  the forums" and the Forums button open the project on GitHub, "Netnexus Home" opens netnexus.com, and the GameQuest
+  button opens an archived copy of the GameQuest site (new tabs; they need the internet).
+- Top Marines is the original's page, built from its recorded HTML: "Top 25 in something...", the four lists (Most
+  Experienced, $ Richest $, Most Kills, Most MP Kills), "You are ranked N with X" over each for the marine who is
+  logged in, and the "active since" line. Its link opens the "Top 25 Hall of Fame". Both list the marines saved in
+  this browser.
+- Enter in the bank's boxes deposits; Enter in the Dark Corner's boxes sets the bounty; Enter in the casino bets.
+- "Players in Terran Legacy Classic" on the login page counts the marines that played in this browser in the last
+  15 minutes (the original's own rule is not known).
+- Reloading the page never logs out: the tab remembers who is playing (and, during an anti-bot check, its letters).
+- The questions and answers, the join page and the account page have the original's repeating background, and the
+  join and account pages their white text.
+- Fixed from the second preview: Back and Forward cannot leave a fight, stasis, the item-find page, a hidden shop
+  or the anti-bot check, and cannot lead back into a hidden shop; a password changed on the account page can be as
+  long as the login box takes; the bank's recipient box takes IDs of any allowed length; "Check ID" no longer calls
+  an ID available that the join form would refuse.
+- Fixed from the first preview of this version: a wrong anti-bot answer keeps the same letters; a menu click while
+  Top Marines or the forums note is open leaves that page; passwords are not case sensitive, as the join page says;
+  the two Text Sidebars boxes follow each other; the item-find page's four links are text links in either mode.
+- Anti-bot page as recorded: 8 letters in one row on a 200 x 50 picture whose rings and colours change with every
+  drawing; small letters are accepted; a wrong answer shows the red line "The text you entered does not match that in
+  the database!" and the same letters drawn anew.
+- The "libera manifesto" badge sits beside the login, anti-bot and stasis pages, as in the original, and links to
+  liberamanifesto.com.
+- The armor shop's table says "Armor: 55" for the Adamite Vest, as the original's does. What the vest does is
+  unchanged: 40 off a hit, then half of the rest, as measured.
+- DIFFERENCES.md lists what was changed on purpose (the outside links, the join and account pages, Check ID).
 
 WHAT'S NEW IN v3.48 (Warrant Officer's health limit corrected; Lieutenant's card; enemy lists generated from the logs)
 ---------------------------------------------------------------------------------------------------------------------
@@ -21,9 +75,10 @@ WHAT'S NEW IN v3.48 (Warrant Officer's health limit corrected; Lieutenant's card
   53,000 recorded fights) instead of typed in: how often each kind is met and the lowest and highest reward seen.
   No kind was missing or extra; about 80 reward ranges widened a little (largest: a Level 1 Overlord at Recruit paid
   32-156 experience, not a flat 90).
-- Checked by replaying the logs against the clone's rules: enemy hits on the marine in 363 of 364 combinations of
-  enemy kind and armor (the odd one is a single unflagged power hit), the marine's hits on enemies in all 281
-  combinations of weapon, damage item and enemy kind (212,626 hits).
+- Checked by replaying the logs against the clone's rules: enemy hits on the marine in all 363 combinations of
+  enemy kind and armor, the marine's hits on enemies in all 281 combinations of weapon, damage item and enemy kind
+  (212,626 hits). (CORRECTED in v3.49: this line first said 363 of 364 and blamed a power hit. The odd one was a hit
+  taken while running away that the log reader had filed as a fighting hit; the reader is fixed, the clone was right.)
 - Confirmed by hand on a new account: the MP Arena and the Dark Corner open at Corporal (already so in the clone).
 - An equal-rank arena kill at Warrant Officer paid 100 experience: 10 x the rank number, as coded.
 

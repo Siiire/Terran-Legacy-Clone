@@ -33,7 +33,7 @@ function tlDigestCore(records, sinceId, opts) {   // opts.byItem: group key gets
     const m = CARD.exec(r.text || "");
     return m ? r.text.slice(0, m.index).split("\n").map((l) => l.replace(/ /g, " ").trim()).filter(Boolean) : null;
   };
-  let prev = null, card = null, enemy = null, justMet = null;
+  let prev = null, card = null, enemy = null, justMet = null, fleeAt = -9;
   const G = () => { const k = card ? `${card.rank} | ${card.weapon} | ${card.armor}` + (opts.byItem ? ` | ${card.item || "?"}` : "") : "?"; return out.groups[k] || (out.groups[k] = { enemies: {} }); };
   const E = (name) => { const g = G(); return g.enemies[name] || (g.enemies[name] = { met: 0, kills: 0, fightFirst: 0, runFirst: 0, fight: {}, flee: {}, mine: {}, enemyPower: [], myPower: [], exp: [], credits: [] }); };
   for (const r of records) {
@@ -57,8 +57,17 @@ function tlDigestCore(records, sinceId, opts) {   // opts.byItem: group key gets
     if (prev) for (let kk = Math.min(prev.length, cur.length); kk > 0; kk--) {
       if ((kk >= 2 || kk === prev.length) && prev.slice(-kk).join("\n") === cur.slice(0, kk).join("\n")) { k = kk; break; }
     }
+    fleeAt = -9;
     for (let i = k; i < cur.length; i++) {
-      const l = cur[i], p = i > 0 ? cur[i - 1] : "", power = p === "**POWER HIT**", running = /too fast for you/.test(p);
+      const l = cur[i], p = i > 0 ? cur[i - 1] : "", power = p === "**POWER HIT**";
+      // a hit while running away: the line right after "...is too fast for you", and any further enemy hit lines that
+      // follow it directly (a second hit on the same failed escape used to be filed as a fight hit)
+      const running = /too fast for you/.test(p) || (fleeAt === i - 1 && /^The Level \d+ .+? (hits you with|misses you!|attacks, but does not hit you!)/.test(p));
+      if (running && /^The Level \d+ /.test(l)) fleeAt = i;
+      // an enemy line at the very top of the message box has lost the line above it (the box scrolled): if the marine's
+      // own shot does not follow, it cannot be told apart from a hit while running away - leave it out of both counts
+      if (i === 0 && /^The Level \d+ .+? (hits you with|misses you!|attacks, but does not hit you!)/.test(l) &&
+          !/^(You hit|You miss|\*\*POWER HIT\*\*)/.test(cur[1] || "")) { out.topLineSkipped = (out.topLineSkipped || 0) + 1; continue; }
       let x;
       if ((x = l.match(/^You encounter an? (Level \d+ .+?)!/))) { enemy = x[1]; E(enemy).met++; out.searches++; justMet = enemy; continue; }
       if (justMet && (/^You turn around to run away/.test(l) || /^You successfully escape!/.test(l))) { E(justMet).runFirst++; justMet = null; }

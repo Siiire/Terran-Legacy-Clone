@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Terran Legacy Recorder + Autoplayer
 // @namespace    tl-clone-research
-// @version      3.29
+// @version      3.30
 // @description  Saves every Terran Legacy page you load and can play the Wastelands loop for you (search, fight, heal, repeat) so the log fills up on its own. Reads the bot-killer captcha once it has learned the letters from you.
 // @match        *://netnexus.com/*
 // @match        *://*.netnexus.com/*
@@ -157,7 +157,7 @@
   const SETTINGS_KEY = "tl-bot-settings", PLAN_KEY = "tl-bot-plan", PLAN_STATE_KEY = "tl-bot-plan-state";
   const STATUS_KEY = "tl-bot-status", COMMAND_KEY = "tl-bot-command", COMMAND_DONE_KEY = "tl-bot-command-done";
   const GEAR_NAMES_KEY = "tl-gear-names";
-  const VERSION = "3.29";
+  const VERSION = "3.30";
   const BOT_DEFAULTS = JSON.parse(JSON.stringify(Object.fromEntries(
     Object.entries(BOT).filter(([k, v]) => k !== "labels" && !(v instanceof RegExp)))));
   const readJson = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
@@ -206,6 +206,10 @@
       if (text && !need && st.gearSince == null && gearParts(text).WEAPON) {
         st.gearSince = Date.now(); st.searchesAtStart = s.searches || 0; st.tries = 0; writeJson(PLAN_STATE_KEY, st);
       }
+      // 3.30: the bot's search counter lives in the tab (sessionStorage) and restarts at 0 in a new tab or after a browser
+      // reset; a starting point above it would never be reached. Only the tab that is playing may move it: another tab on
+      // the game's site (a check-in tab) has a counter of its own, always 0.
+      if (text && s.running && st.searchesAtStart != null && (s.searches || 0) < st.searchesAtStart) { st.searchesAtStart = s.searches || 0; writeJson(PLAN_STATE_KEY, st); }
       const timeUp = st.gearSince != null && step.minutes && Date.now() - st.gearSince >= step.minutes * 60000;
       const searchesUp = st.gearSince != null && step.searches && (s.searches || 0) - st.searchesAtStart >= step.searches;
       if (!timeUp && !searchesUp) return { plan, st, step, need };
@@ -243,7 +247,7 @@
     "General", "Commodore", "Admiral", "Prince", "Emperor", "Lesser Deity", "Deity", "Supreme Cosmic Force"];
   // maximum health once all Buy Life of the rank is bought (measured; ranks without a number are not known yet)
   const RANK_CAPS = { "Recruit": 65, "Private": 75, "Private First Class": 95, "Specialist": 155, "Corporal": 275, "Sergeant": 515, "Staff Sergeant": 995,
-    "Master Sergeant": 1955, "Sergeant Major": 3875, "Warrant Officer": 6053 };
+    "Master Sergeant": 1955, "Sergeant Major": 3875, "Warrant Officer": 7620, "Lieutenant": 15295 };   // 3.30: 7,620 (3.29 had 6,053, its own six-click limit)
   // 3.27: "tl-level-off" = "1" overrides the loader's "tl-level-on" (the loader sets it again at every page), so
   // the second account can be put on an ordinary gear plan for a while without touching Tampermonkey.
   const levelOn = () => { try { return localStorage.getItem(LEVEL_KEY) === "1" && localStorage.getItem("tl-level-off") !== "1"; } catch (e) { return false; } };
@@ -252,7 +256,8 @@
   function applyLevel(text, s) {
     if (!levelOn()) { levelPhase = null; return; }
     const rank = readRank(text), i = RANK_ORDER.indexOf(rank), t = RANK_ORDER.indexOf(BOT.levelTarget);
-    BOT.maxActions = 1e9; BOT.dropTest = false; BOT.useItems = true; BOT.findUseMax = 40; BOT.untilDeath = true; BOT.lotteryCardTest = true; BOT.cardUse = true;
+    BOT.maxActions = 1e9; BOT.dropTest = false; BOT.useItems = true; BOT.findUseMax = 40; BOT.lotteryCardTest = true;
+    if (t < 0 || t <= 6) BOT.untilDeath = true;   // 3.30: above Staff Sergeant the settings decide (it was forced on at every rank) BOT.cardUse = true;
     if (!(BOT.itemNoCardUse || []).length) BOT.itemNoCardUse = ["Lottery Ticket"];
     if (!rank || i < 0 || t < 0) return;
     BOT.lockerArmor = BOT.levelArmor || "";
@@ -1430,7 +1435,7 @@
       const lifeBtn = btn("buyLife");
       if (s.lifePending) {
         // 3.15: a Buy Life trip asked for with the "buylife" command (health left unbought at this rank)
-        patchBot({ lifePending: false, lifePendingAt: null, promoteCashTried: false, lifeSession: !!lifeBtn, lifeClicks: 1 });
+        patchBot({ lifePending: false, lifePendingAt: null, promoteCashTried: false, lifeSession: !!lifeBtn, lifeClicks: (s.lifeRefills ? (s.lifeClicks || 0) : 0) + 1 });
         if (lifeBtn) return go(lifeBtn, "Buy Life");
       }
       if (s.buyLifePending) {
@@ -1442,16 +1447,27 @@
       }
       if (s.lifeSession) {
         // 3.15: the last purchase left something to buy ("You can still buy N more HP for more C credits"):
-        // press again while the money on hand covers it, six presses at most
-        const pays = [...text.matchAll(/You pay [\d,]+ credits\./g)];
+        // press again while the money on hand covers it.
+        // 3.30: no six-press limit any more (a Lieutenant needs about 19 presses, a Warrant Officer 11): 80 presses
+        // at most, and when the money on hand runs out the bot fetches the rest from the bank and comes back (six
+        // such trips at most). The page's last word counts: "You pay N credits." or "You don't have enough credits (N)."
+        const pays = [...text.matchAll(/You pay [\d,]+ credits\.|You don't have enough credits \([\d,]+\)\./g)];
         const tail = pays.length ? text.slice(pays[pays.length - 1].index) : "";
         const more = tail.match(/You can still buy ([\d,]+) more HP for more ([\d,]+) credits/);
         const cost = more ? Number(more[2].replace(/,/g, "")) : 0;
-        if (more && lifeBtn && (s.lifeClicks || 0) < 6 && credits !== null && credits >= cost) {
+        if (more && lifeBtn && (s.lifeClicks || 0) < 80 && credits !== null && credits >= cost) {
           patchBot({ lifeClicks: (s.lifeClicks || 0) + 1 });
           return go(lifeBtn, "Buy Life (more)");
         }
-        patchBot({ lifeSession: false, lifeClicks: 0 });
+        const bankHere = readBank(text) || 0;
+        if (more && lifeBtn && (s.lifeClicks || 0) < 80 && credits !== null && credits < cost && bankHere > 0 && (s.lifeRefills || 0) < 6) {
+          // enough for twenty more presses, or whatever the bank holds
+          patchBot({ lifeSession: false, lifeRefills: (s.lifeRefills || 0) + 1, lifePending: true, lifePendingAt: Date.now(),
+            promoteCashTried: false, lifeCashWant: Math.min(bankHere + credits, cost * 20) });
+          const baseBtn = btn("base");
+          if (baseBtn) return go(baseBtn, "Buy Life: back to the bank for more money");
+        }
+        patchBot({ lifeSession: false, lifeClicks: 0, lifeRefills: 0, lifeCashWant: 0 });
       }
       const base = btn("base");
       if (base) return go(base, L.base);
@@ -1495,10 +1511,11 @@
       // (the bank step below would put the money straight back).
       if (s.lifePending && Date.now() - (s.lifePendingAt || 0) > 5 * 60000) { patchBot({ lifePending: false }); s.lifePending = false; }
       if ((s.promotePending || s.lifePending) && !need) {
-        if (BOT.promoteCash > 0 && credits !== null && credits < BOT.promoteCash && bankNow > 0 && !s.promoteCashTried) {
+        const cashWant = Math.max(BOT.promoteCash, s.lifeCashWant || 0);   // 3.30: a Buy Life session that ran out of money names its own amount
+        if (cashWant > 0 && credits !== null && credits < cashWant && bankNow > 0 && !s.promoteCashTried) {
           const bankBtn = btn("bank");
           if (bankBtn) {
-            patchBot({ withdrawFor: BOT.promoteCash, promoteCashTried: true });
+            patchBot({ withdrawFor: cashWant, promoteCashTried: true });
             return go(bankBtn, "Promotion: bank (money for Buy Life)");
           }
         }
@@ -1643,7 +1660,7 @@
     if (c.cmd === "start") patchBot({ running: true, repeats: 0, hist: [], lastSig: null, status: "Started remotely", deathLog: [] });
     else if (c.cmd === "stop") patchBot({ running: false, status: "Stopped remotely" });
     else if (c.cmd === "export") exportAll();
-    else if (c.cmd === "buylife") patchBot({ lifePending: true, lifePendingAt: Date.now(), promoteCashTried: false });   // 3.15
+    else if (c.cmd === "buylife") patchBot({ lifePending: true, lifePendingAt: Date.now(), promoteCashTried: false, lifeRefills: 0, lifeCashWant: 0 });   // 3.15
     refreshBadge();
     writeStatus();
   }

@@ -1023,3 +1023,207 @@ body.text-sidebars .tl-nav-btn {
 
 /* v3.46: the apology under the item-find page's links (small Arial in the original) */
 .tl-nav-note { font: 10px Arial, sans-serif; color: #ffffff; margin-top: 4px; }
+
+
+/* ===================== v3.49: THE ORIGINAL'S LOOK, FROM ITS OWN MARKUP AND PICTURES =====================
+   Frameset cols="245,*": Nav (blank.html / btn_*.html) over BotNav (navbar.html, 100 high) on the left, the Feature
+   frame on the right. <body bgcolor=000020 background=graphics/sideback.gif> left, graphics/darkblue2.gif right. */
+html, body { height: 100%; }
+body, body.login-mode { background: #000020; background-image: none; color: #f0f0f0; }
+.hidden { display: none !important; }
+.tl-frameset { display: flex; height: 100vh; }
+.tl-leftframe.tl-sidebar { width: 245px; min-width: 245px; height: 100vh; min-height: 0; display: flex; flex-direction: column;
+  background: #000020 url(../images/sideback.gif); color: #f0f0f0; }
+.tl-navframe { flex: 1; overflow: auto; padding: 10px 7px; box-sizing: border-box; }
+.tl-blank-nav { height: 100%; display: flex; align-items: center; justify-content: center; }
+.tl-botnav.tl-sidebar-footer { height: 100px; flex: none; box-sizing: border-box; padding: 5px 7px; margin: 0; border: 0;
+  text-align: center; font: 13px Arial, Helvetica, sans-serif; color: #f0f0f0; visibility: visible !important; overflow: hidden; }
+.tl-botnav .tl-checkbox-row { display: block; margin: 0; font: 13px Arial, Helvetica, sans-serif; color: #f0f0f0; }
+.tl-botnav .xenotron-hint { font-size: 10px; color: #00e800; }
+.tl-botnav-img { display: block; height: 20px; line-height: 0; }
+.tl-botnav-img img { display: inline-block; }
+.tl-botnav .tl-mini-btn { font: 9px Arial, sans-serif; padding: 0 3px; margin-top: 1px; opacity: .55; }
+.tl-featureframe { flex: 1; height: 100vh; overflow: auto; box-sizing: border-box; padding: 10px 7px;
+  background: #000020 url(../images/darkblue2.gif); color: #f0f0f0; font-family: "Times New Roman", Times, serif; font-size: 16px; }
+.tl-featureframe a, .tl-leftframe a { color: #00e800; }
+.tl-featureframe a:active, .tl-leftframe a:active { color: #00ff00; }
+.tl-shell { display: block; min-height: 0; padding: 0; gap: 0; }
+.tl-main { max-width: none; padding: 0; }
+
+/* the left menu */
+.tl-location-title { font: 16px Arial, Helvetica, sans-serif; letter-spacing: 0; margin: 0; color: #f0f0f0; text-transform: none; }
+.tl-nav-stack { display: block; padding: 0; margin: 0; border: 0; background: none; gap: 0; }
+.tl-nav-btn.tl-nav-img { display: block; width: 224px; height: 28px; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; line-height: 0; box-shadow: none; }
+.tl-nav-btn.tl-nav-img:hover, .tl-nav-btn.tl-nav-img:active { background: none; transform: none; box-shadow: none; }
+.tl-nav-btn.tl-nav-img img { display: block; }
+.tl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+body.text-sidebars .tl-nav-stack { display: block; gap: 0; padding: 0; }
+body.text-sidebars .tl-nav-btn, .tl-nav-btn.tl-nav-textbtn { display: block; width: 224px; height: 28px; box-sizing: border-box; margin: 2px 0 0 0; padding: 1px;
+  border: 1px solid #0C48CC; outline: 1px solid #0C48CC; outline-offset: -4px; background: none; text-align: left; cursor: pointer; box-shadow: none;
+  font: 15pt Arial, Helvetica, sans-serif; letter-spacing: 0; line-height: 22px; color: #00e800; text-transform: none; }
+body.text-sidebars .tl-nav-btn:hover { background: none; color: #00ff00; }
+.tl-nav-text { text-decoration: underline; }
+.tl-scene-art { margin: 12px 0 0 0; text-align: center; }
+.tl-scene-img { display: inline-block; }
+
+/* the message box: <table width=400 height=150 cellpadding=10><td valign=bottom background=statusback.gif><font size=2> */
+.tl-terminal-frame { width: 400px; height: 150px; border: 0; padding: 0; margin: 0; background: url(../images/statusback.gif) no-repeat; box-sizing: border-box; }
+.tl-terminal { height: 150px; box-sizing: border-box; border: 0; border-radius: 0; background: none; padding: 10px; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end; font: 13px/1.2 "Times New Roman", Times, serif; }
+.tl-log-line { margin: 0; padding: 0; }
+.tl-captcha-terminal-title { font-size: 18px; }
+
+/* cards: <table border=1 cellspacing=0 cellpadding=0 width=260>, header row bgcolor=000060, rows 20 high */
+.tl-hud-row { display: flex; align-items: flex-start; gap: 4px; flex-wrap: wrap; margin: 0 0 16px 0; }
+.tl-hud-table, .tl-stasis-box { width: 260px; border: 1px outset #e0e0e0; border-collapse: separate; border-spacing: 0; background: none;
+  font: 16px "Times New Roman", Times, serif; color: #f0f0f0; }
+.tl-hud-table th { background: #000060; color: #f0f0f0; font: 16px "Times New Roman", Times, serif; text-align: left; padding: 0; height: 20px;
+  border: 1px inset #e0e0e0; }
+.tl-hud-table td, .tl-hud-table td.label-col, .tl-hud-table td.value-col { padding: 0; height: 20px; border: 1px inset #e0e0e0; background: none;
+  width: auto; white-space: nowrap; color: #f0f0f0; font-size: 16px; }
+/* no widths on the cells: the browser shares the 260 pixels between the two columns as it does for the original table */
+.tl-hp-wrap { display: inline; }
+.tl-hp-bar-track { display: inline-block; width: auto; height: 5px; min-width: 0; flex: none; background: none; overflow: visible; vertical-align: middle; text-align: left; font-size: 0; }
+.tl-hp-bar-fill { display: inline-block; height: 5px; background: url(../images/life.gif); transition: none; }
+.tl-hp-text { font-size: 13px; }
+.tl-enemy-card { margin: 0 0 16px 0; }
+.tl-stasis-box { margin-bottom: 0; }
+.tl-stasis-header { background: #000060; padding: 0; height: 20px; border: 1px inset #e0e0e0; font-size: 16px; }
+.tl-stasis-body { padding: 0; height: 100px; border: 1px inset #e0e0e0; font-size: 16px; }
+.tl-shop-card, .tl-fee-table { border: 1px outset #e0e0e0; border-collapse: separate; border-spacing: 0; background: none; }
+.tl-shop-card th, .tl-shop-card td, .tl-fee-table th, .tl-fee-table td { border: 1px inset #e0e0e0; padding: 0 1px; }
+.tl-shop-card th { background: #000060; font-weight: normal; text-align: left; }
+/* forms: the browser's own controls */
+.tl-featureframe .tl-btn, .tl-featureframe button, .tl-featureframe .tl-select, .tl-featureframe .tl-input, .tl-featureframe select, .tl-featureframe input[type=text], .tl-featureframe input[type=password] {
+  all: revert; }
+.tl-bank-row { display: block; margin: 0 0 4px 0; }
+.tl-bank-row label { display: inline-block; width: 118px; white-space: nowrap; }
+
+/* login.php */
+.tl-login-screen { max-width: none; margin: 0; padding: 0; text-align: left; font-family: arial, helvetica, sans-serif; color: #FFFFDD; }
+.tl-login-screen a { color: #bbbbff; }
+.tl-login-screen a:active { color: #ccccff; }
+/* <font size="+2" face="xenotron,arial">: Xenotron only where the visitor had installed it; Arial for everybody else */
+.tl-welcome-h1 { font-family: arial, helvetica, sans-serif; font-size: 24px; font-weight: normal; margin: 0; letter-spacing: 0; text-transform: none; }
+.tl-login-table { color: #FFFFDD; }
+.tl-login-msg { font-size: 12px; min-height: 0; margin: 0; }
+.tl-news-block { display: block !important; max-width: 560px; margin: 0 auto; text-align: left; }
+
+/* nobots.php */
+.tl-captcha-screen { min-height: 0; padding: 0; }
+.tl-captcha-canvas { display: block; width: 200px; height: 50px; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: none; box-sizing: content-box; }
+.tl-captcha-wrong { color: #dd0000; font: 16px "Times New Roman", Times, serif; }
+.tl-captcha-prompt { display: block; margin: 0; padding: 0; font: 16px "Times New Roman", Times, serif; color: #f0f0f0; }
+.tl-captcha-input { text-transform: none !important; }
+
+/* faq2.html, join.html, admin.php, top.php */
+.tl-page-screen { color: #f0f0f0; }
+.tl-page { max-width: 760px; margin: 0 auto 0 120px; font: 13px arial, helvetica, sans-serif; color: #f0f0f0; }
+.tl-page a { color: #bbbbff; }
+.tl-page-title { font: bold 20px arial, helvetica, sans-serif; margin: 0 0 12px 0; }
+.tl-page-foot { text-align: center; }
+.tl-page .tl-faq h3 { font: 13px arial, helvetica, sans-serif; border-top: 1px solid #888; padding-top: 8px; margin: 12px 0 8px 0; color: #f0f0f0; }
+
+/* join.html / admin.php */
+.tl-page-form { max-width: 520px; margin: 0 auto; font: 13px arial, helvetica, sans-serif; color: #f0f0f0; text-align: left; }
+.tl-page-form .tl-login-pane { border: 0; background: none; padding: 0; }
+.tl-join p { font: 13px arial, helvetica, sans-serif; }
+.tl-join-table { margin-left: 28px; font: 13px arial, helvetica, sans-serif; }
+.tl-join-table td { padding: 1px 4px 1px 0; }
+.tl-join-table tr.tl-own td { color: #8f8fb8; }
+.tl-admin, .tl-admin-table { font: 13px arial, helvetica, sans-serif; color: #f0f0f0; }
+.tl-admin-table td { text-align: left; padding-right: 4px; }
+.tl-admin a, .tl-page-form a { color: #00e800; }
+
+/* shop item tables (v3.49): 200 wide, two equal columns, as on the shop pages */
+.tl-shop-card { width: 200px; table-layout: fixed; }
+.tl-hud-row { align-items: center; margin-bottom: 6px; }
+.tl-shop-card td { font-size: 13px; padding: 4px 1px; }
+.tl-shop-card th { padding: 2px 1px; }
+.tl-shop-grid { grid-template-columns: repeat(2, 200px); gap: 5px 4px; align-items: start; margin-top: 6px; }
+
+/* ===== v3.49, second pass ===== */
+.tl-location-title { font-size: 18px; }                       /* measured on a screenshot: Arial 18px */
+.tl-welcome-h1 { color: inherit; }                            /* body text of login.php: #FFFFDD */
+table.tl-news-block { display: table !important; max-width: none; margin: 0 auto; border: 0; color: #FFFFDD; font: 16px arial, helvetica, sans-serif; }
+table.tl-news-block td { padding: 1px; }
+/* faq2.html: body text #FFFFDD, links #bbbbff, 16px Arial across the whole frame */
+.tl-page { max-width: none; margin: 0; font: 16px arial, helvetica, sans-serif; color: #FFFFDD; }
+.tl-page .tl-page-title { font: bold 30px arial, helvetica, sans-serif; margin: 0 0 18px 0; color: #FFFFDD; letter-spacing: 0; text-transform: none; }
+.tl-page p, .tl-page li, .tl-page .tl-faq p { font: 16px arial, helvetica, sans-serif; color: #FFFFDD; }
+.tl-page .tl-faq h3 { font: 16px arial, helvetica, sans-serif; color: #FFFFDD; border-top: 2px groove #999; padding-top: 10px; margin: 16px 0; }
+.tl-page .tl-faq ul { margin: 16px 0; padding-left: 40px; list-style: disc; }
+.tl-page .tl-faq ul.tl-faq-toc { list-style: none; margin: 34px 0 16px 0; }
+.tl-page .tl-faq-code { margin: 16px 40px; padding: 0; border: 0; background: none; font: 16px arial, helvetica, sans-serif; color: #FFFFDD; }
+.tl-page a, .tl-page .tl-faq a { color: #bbbbff; }
+.tl-page hr { border: 0; border-top: 2px groove #999; }
+.tl-page-foot { text-align: center; }
+/* join.html (text 16px, centred block) and admin.php (centred, game-page colours) */
+.tl-page.tl-page-form { max-width: 540px; margin: 0 auto; font: 16px arial, helvetica, sans-serif; color: #FFFFDD; text-align: left; }
+.tl-join p, .tl-join-table { font: 16px arial, helvetica, sans-serif; }
+.tl-join-table { margin-left: 66px; }
+.tl-admin, .tl-admin td { font: 16px arial, helvetica, sans-serif; color: #f0f0f0; }
+.tl-admin td { text-align: left; padding: 0 2px 0 0; }
+.tl-admin tr.tl-own td { color: #9a9ac0; }
+.tl-admin a { color: #00e800; }
+.tl-login-msg:empty { display: none; }
+/* shop tables, bank form, fee table: the original's markup, only the line colour is set here */
+.tl-grid49 { border-collapse: separate; border-spacing: 2px; margin: 0; }
+.tl-grid49 > tbody > tr > td { padding: 1px; vertical-align: middle; }
+.tl-card49, .tl-fee49 { border: 1px outset #e0e0e0; border-collapse: separate; border-spacing: 0; background: none; font: 16px "Times New Roman", Times, serif; color: #f0f0f0; }
+.tl-card49 td, .tl-fee49 td { border: 1px inset #e0e0e0; }
+.tl-card49 td { padding: 0; }
+.tl-card49 td.s2 { font-size: 13px; }
+.tl-card49 small { font-size: 10px; }
+.tl-fee49 td { padding: 2px; }
+.tl-bank49 { border-collapse: separate; border-spacing: 2px; font: 16px "Times New Roman", Times, serif; color: #f0f0f0; }
+.tl-bank49 td { padding: 1px; }
+/* bottom frame: room for the clone's own small button */
+.tl-botnav.tl-sidebar-footer { height: 108px; }
+
+/* ===== v3.49, third pass ===== */
+.tl-featureframe.tl-pagebg { background-image: url(../images/darkblue-page.gif); }
+.tl-featureframe.tl-white { background: #ffffff; }
+.tl-page-white { font: 13px arial, helvetica, sans-serif; color: #000; }
+.tl-page-white ul { margin: 13px 0; padding-left: 40px; list-style: disc; }
+/* join.html: white 13px Arial in a centred block; admin.php: white */
+.tl-page.tl-page-form { max-width: 495px; font: 13px arial, helvetica, sans-serif; color: #ffffff; }
+.tl-join p, .tl-join-table, .tl-join-table td { font: 13px arial, helvetica, sans-serif; color: #ffffff; }
+.tl-join-table td b { font-weight: bold; }
+.tl-admin, .tl-admin td { color: #ffffff; }
+/* the anti-bot picture: every pixel as drawn, in the plain one-pixel frame of <img border=1> */
+.tl-captcha-canvas { border: 1px solid #f0f0f0; image-rendering: pixelated; image-rendering: crisp-edges; }
+.tl-captcha-wrong { color: #ff0000; }
+
+/* ===== v3.49, fourth pass ===== */
+/* admin.php: every line white */
+.tl-page.tl-page-form .tl-admin, .tl-page.tl-page-form .tl-admin p, .tl-page.tl-page-form .tl-admin td, .tl-page.tl-page-form .tl-admin font, .tl-page.tl-page-form .tl-admin span { color: #ffffff; }
+.tl-page.tl-page-form .tl-admin p { font: 16px arial, helvetica, sans-serif; }
+/* top.php: the game's own page colours and serif face */
+.tl-top { font: 16px "Times New Roman", Times, serif; color: #f0f0f0; }
+.tl-top h1 { font: bold 32px "Times New Roman", Times, serif; margin: 10px 0 22px 0; color: #f0f0f0; letter-spacing: 0; text-transform: none; }
+.tl-top hr { border: 0; border-top: 2px groove #999; margin: 8px 0; }
+.tl-top a { color: #00e800; }
+.tl-top p { margin: 16px 0; font: 16px "Times New Roman", Times, serif; color: #f0f0f0; }
+.tl-top-table { border: 1px outset #e0e0e0; border-collapse: separate; border-spacing: 0; margin-top: 0; font: 16px "Times New Roman", Times, serif; color: #f0f0f0; }
+.tl-top-table td { border: 1px inset #e0e0e0; padding: 1px; text-align: left; }
+.tl-top-table td[align=right] { text-align: right; }
+.tl-top-list { margin: 0 0 22px 0; }
+
+/* ===== v3.49, fifth pass ===== */
+.tl-top h1 { margin: 21px 0; }
+.tl-top-list { margin: 0 0 16px 0; }
+.tl-top-list font[size="+1"] { font-size: 18px; }
+.tl-top-table td { padding: 2px; }
+
+/* ===== v3.49, sixth pass: foot of join.html ===== */
+.tl-join > font[size="4"] { display: block; margin-top: 10px; }
+.tl-join p { margin: 16px 0; }
+.tl-join-table { margin-top: 19px; border-spacing: 2px; }
+.tl-join-table tr { height: 26px; }
+.tl-join-table td { padding: 1px 6px 1px 0; }
+.tl-own-inline { margin-left: 14px; font: 11px arial, helvetica, sans-serif; color: #8f8fb8; white-space: nowrap; }
+.tl-own-inline input { vertical-align: middle; }
+.tl-join-hr { border: 0; border-top: 2px groove #808080; margin: 33px 0 8px 0; width: auto; }
+.tl-join-copy { display: block; font: 10px arial, helvetica, sans-serif; color: #ffffff; text-align: left; }
+.tl-join-copy a { color: #00e800; }

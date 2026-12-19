@@ -3,7 +3,7 @@
 The clone copies Terran Legacy Classic as it was recorded in live play, down to its spelling. This file lists
 every place where the clone knowingly does something else, and why. It is updated with every clone version.
 
-Last updated for clone v3.47 (2026-12-18).
+Last updated for clone v3.49 (2026-12-18).
 
 Three kinds of entry:
 
@@ -70,6 +70,13 @@ old forum or the FAQ only and was not seen in play.
   words on the day it exists: "<Rank> <Name> has claimed the bounties on <Name> worth N credits!".
 - **Since:** noted with v3.46.
 
+### A8. "Check ID" tells the truth
+- **Live game:** the "ID Availability Checker" window says "is available" for every ID, also for one that is
+  taken; the join then fails on the error page ("Your ID is already in use. Please choose another.").
+- **Clone:** the same window says "is not available" for an ID that is taken or that the join form would refuse.
+  That wording is the clone's.
+- **Since:** v3.49.
+
 ## B. Display slips that are left out
 
 ### B1. The bank figure with two decimal points
@@ -77,6 +84,12 @@ old forum or the FAQ only and was not seen in play.
   page; the next page shows the rounded figure. Recorded on two accounts.
 - **Clone:** the card always shows the rounded figure.
 - **Since:** v3.42.
+
+### B2. One mistake, two complaints on the join page
+- **Live game:** a password equal to the ID is answered with two lines for the one mistake: "Your password cannot
+  be the same as your username" and "Username and password cannot be the same".
+- **Clone:** the same rule, said once, with the first line.
+- **Since:** v3.49.
 
 ## C. Offline: what cannot exist without the server, and the clone's own extras
 
@@ -86,6 +99,9 @@ old forum or the FAQ only and was not seen in play.
   here keeps nobody out who can open the browser's storage.
 
 ### C2. There are no other players
+- **Live game:** the login page shows "Players in Terran Legacy Classic: N", a figure that moved between 1 and 12
+  while about 140 marines were active: players seen lately, by a rule the page does not show.
+  **Clone:** the marines that played in this browser in the last 15 minutes.
 - **Live game:** other marines appear in Top Marines, the News, the Pager, the MP Arena and as bounty or transfer
   targets.
 - **Clone:**
@@ -104,26 +120,58 @@ old forum or the FAQ only and was not seen in play.
   - Bank transfers work between the accounts saved in this browser, with the recorded lines and fee.
 
 ### C3. The anti-bot check is drawn by the clone
-- **Live game:** an image with 8 characters, at login and about every 800 turns.
-- **Clone:** the same rule, with an image the clone draws itself. It can be switched off in `data/config.js`.
+- **Live game:** an image with 8 characters, at login and about every 800 turns. Small letters are accepted. A wrong
+  answer shows the same characters again, drawn differently, under a red line.
+- **Clone:** the same rule and the same page, with an image the clone draws itself. It can be switched off in
+  `data/config.js`.
 
 ### C4. VIP is a switch
 - **Live game:** VIP was a paid status of the site (FAQ: "for a small monthly fee").
-- **Clone:** VIP can be turned on per marine or for everyone in `data/config.js`. The custom weapon and armor
-  values follow the FAQ's description; the exact figures are unknown.
+- **Clone:** VIP can be turned on per marine (a box on the join page and on the account page) or for everyone in
+  `data/config.js`. The custom weapon and armor values follow the FAQ's description; the exact figures are unknown.
 
 ### C5. Links that led outside the game
-- **Live game:** "Contact the admin" and "Visit the forums" opened other pages of the site.
-- **Clone:** each opens a short notice.
+- **Live game:** "Contact the admin" is an e-mail link to the author. **Clone:** an e-mail link to the keeper of
+  this project.
+- **Live game:** "Visit the forums" and the Forums button opened the forums, a separate part of the site.
+  **Clone:** both open this project's page on GitHub, in a new tab.
+- **Live game:** "Netnexus Home" led to the site's front page. **Clone:** the same link, in a new tab.
+- **Live game:** the GameQuest button was a vote link to another site, which is gone. **Clone:** the button opens
+  a copy of that site kept by the Internet Archive (2004), in a new tab.
+- **Live game:** the address in the questions and answers and "Tom Brown" on the join page are e-mail links to
+  the author. **Clone:** they are shown as links and do nothing: a copy should not send mail to its author.
+- **Live game:** the "libera manifesto" badge beside the login, anti-bot and stasis pages linked to a page that no
+  longer exists. **Clone:** the badge links to the manifesto's present home, liberamanifesto.com.
 
 ### C6. The clone's own panel
-- **Clone only:** "Marine / Save / VIP" (reset a marine, export and import a save as JSON), and every number of
-  the game can be edited in the files under `data/`.
+- **Clone only:** "Marine / Save / VIP", a small link under the bottom buttons (reset a marine, export and import a
+  save as JSON), and every number of the game can be edited in the files under `data/`.
 
-### C7. One page, eight pictures
-- **Live game:** a frameset (menu, game page, bottom bar) with its artwork.
-- **Clone:** one page laid out the same way. It shows the eight original pictures that were saved (logo, base,
-  wastelands, hospital, Bob's Guns, armor shop, bank, barracks); other places show none.
+### C7. One page instead of a frameset
+- **Live game:** a frameset (menu, game page, bottom bar), with the questions and answers, the join page and the
+  account page as pages of their own.
+- **Clone:** one page laid out the same way, with the original backgrounds, button pictures and message box. Those
+  pages open in place of the game page and a "TL Home" link leads back. The browser's Back and Forward buttons
+  move between the views that were shown; they bring back a view, never an action (no fight, purchase or turn is
+  undone). They do nothing in a fight, in stasis, in a hidden shop and on the item-find and anti-bot pages, and
+  they never lead back into a hidden shop. Reloading the page does not log out: the tab remembers who is playing
+  and, during an anti-bot check, its letters. A click in the menu
+  while Top Marines is open leaves that page; in the original the menu does nothing until you go back. Top
+  Marines and the Hall of Fame list the marines saved in this browser (active: played in the last 90 days;
+  Hall of Fame: everybody); "Richest" counts credits and bank together (assumed), and every "MP Kills" figure is 0
+  because this copy has no arena opponents. Neither page has a link back, as in the original: the browser's Back
+  button or a click in the menu leaves it. Eight of the scene pictures were saved (logo,
+  base, wastelands, hospital, Bob's Guns, armor shop, bank, barracks); other places show none.
+
+### C8. The join page and the account page
+- **Live game:** joining asked for a name and an e-mail address; the account page first asked for the username and
+  password, then showed the real name and e-mail address as well.
+- **Clone:** the join page shows the same boxes and keeps only the character name, the ID and the password. The
+  account page has the same two steps and boxes; real name, e-mail address and the Netnexus boxes are shown and
+  not kept, and a "VIP" tick box (marked as this copy's own) stands in for attaching a paying Netnexus user.
+  The lines for a wrong password and for two new passwords that differ are guesses. A join form with a mistake
+  gets the original's white error page; the original also refuses an e-mail address without an "@", which this
+  copy does not ask for.
 
 ## D. Not differences: quirks copied on purpose
 

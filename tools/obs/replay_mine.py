@@ -8,7 +8,11 @@ lowest or highest value never showed.   usage: python3 replay_mine.py <clone dir
 import csv, json, subprocess, sys, collections, re, os, math
 clone = sys.argv[1]; D = json.loads(subprocess.check_output(["node", "dump_clone.js", clone]))
 norm = lambda x: re.sub(r"[^a-z0-9]", "", x.lower())
-weapons = {norm(re.sub(r"\(\dx\)", "", w["name"])): w for w in reversed(D["weapons"])}; weapons["doublenozzleflamethrower"] = weapons["doubleperdition"]   # worn name of the Double Perdition
+weapons = {}
+for w in D["weapons"]:                                  # first by list name (without "(2x)"), then by the worn name on the card
+    weapons.setdefault(norm(re.sub(r"\(\dx\)", "", w["name"])), w)
+for w in D["weapons"]:
+    if w.get("equippedName"): weapons.setdefault(norm(w["equippedName"]), w)
 items = {norm(i["name"]): i for i in D["items"]}; species = D["enemySpecies"]
 jsround = lambda x: math.floor(x + 0.5)
 def outcomes(w, sp, bonus):
